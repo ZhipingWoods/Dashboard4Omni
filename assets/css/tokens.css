@@ -9,8 +9,9 @@
   --paper: #ffffff;
   --mist: #f2f2f3;
   --fog: #fafafb;
-  --slate: #777b86;
-  --ash: #979799;
+  --slate: #62666d;   /* 6.4:1 on paper (was #777b86 = 4.23:1) */
+  --ash: #6b6f76;     /* 5.05:1 on paper, 4.51:1 on mist (was #979799 = 2.92:1) */
+  --ink-2: #565a61;   /* 6.93:1 on paper, 5.7:1+ on every board tint */
   --smoke: #a3a6af;
   --border: #ececec;
 

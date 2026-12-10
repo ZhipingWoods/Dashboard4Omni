@@ -4,6 +4,14 @@
  * Data contract lives in scripts/sync.mjs (benchmarks) and scripts/enrich-models.mjs (registry).
  */
 const SITE_REPO = "https://github.com/"; /* replace with your repo, or serve from *.github.io for auto-detect */
+/* Column layout that keeps near-duplicate hues apart: with four cards per row,
+   the vertical neighbours are what the eye compares. Board colours stay pinned to
+   the manifest index; only the reading order changes. */
+const DISPLAY_ORDER = [
+  "daily-omni", "timelens", "mmau", "embspatial",
+  "omnibench", "worldsense", "omnivideobench", "mmau-pro",
+];
+
 const state = {
   manifest: null,
   order: [],          /* benchmark ids in upstream index order */
@@ -158,6 +166,8 @@ function collectReveals(root) {
   if (!revealObserver || !root) return;
   root.querySelectorAll("[data-reveal]:not(.in)").forEach(function (el) {
     if (el.dataset.revealBound) return;
+    const box = el.getBoundingClientRect();
+    if (box.top < window.innerHeight && box.bottom > 0) { el.classList.add("in"); return; }
     el.dataset.revealBound = "1";
     el.classList.add("reveal");
     revealObserver.observe(el);
@@ -180,6 +190,10 @@ async function loadData() {
   state.manifest = manifest;
   state.benchIndex = {};
   manifest.benchmarks.forEach(function (b) { state.benchIndex[b.id] = b.index || 0; });
+  const byId = {};
+  manifest.benchmarks.forEach(function (b) { byId[b.id] = b; });
+  state.displayOrder = DISPLAY_ORDER.filter(function (id) { return byId[id]; })
+    .concat(manifest.benchmarks.map(function (b) { return b.id; }).filter(function (id) { return DISPLAY_ORDER.indexOf(id) === -1; }));
   state.order = manifest.benchmarks
     .slice()
     .sort(function (a, b) { return (a.index || 0) - (b.index || 0); })
@@ -234,6 +248,7 @@ function visibleRows(bench, view) {
 function columnMax(rows, key) {
   let max = 0;
   for (let i = 0; i < rows.length; i++) {
+    if (rows[i].baseline) continue; /* a human ceiling must not flatten the chart */
     const v = rows[i].values[key];
     if (typeof v === "number" && v > max) max = v;
   }
@@ -243,6 +258,7 @@ function columnMax(rows, key) {
 function columnRange(rows, key) {
   let min = Infinity, max = -Infinity;
   for (let i = 0; i < rows.length; i++) {
+    if (rows[i].baseline) continue;
     const v = rows[i].values[key];
     if (typeof v !== "number") continue;
     if (v < min) min = v;
@@ -349,15 +365,16 @@ function renderHero() {
 
 function renderOverview() {
   const grid = document.getElementById("overview-grid");
-  grid.innerHTML = state.manifest.benchmarks
+  const ordered = state.displayOrder.map(function (id) {
+    return state.manifest.benchmarks.filter(function (b) { return b.id === id; })[0];
+  }).filter(Boolean);
+  grid.innerHTML = ordered
     .map(function (b, idx) {
       const bench = state.benches[b.id];
       const view = bench.views[0];
       const list = view.rows
         .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
         .sort(function (a, b) { return b.values[view.primary] - a.values[view.primary]; });
-      const max = columnMax(view.rows, view.primary) || 1;
-      const top3 = list.slice(0, 3);
       const allScores = view.rows
         .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
         .map(function (r) { return r.values[view.primary]; });
@@ -373,28 +390,20 @@ function renderOverview() {
         })
         .join("");
 
-      const bars = top3
-        .map(function (r) {
-          const v = r.values[view.primary] || 0;
-          const w = Math.max(2, Math.min(100, (v / max) * 100));
-          return (
-            '<div class="ov-mini__row">' +
-            '<span class="ov-mini__track"><span class="ov-mini__fill" data-w="' + w.toFixed(1) + '" style="width:0%;--i:' + top3.indexOf(r) + '"></span></span>' +
-            '<span class="ov-mini__val">' + fmt(r.values[view.primary], view.digits) + "</span>" +
-            "</div>"
-          );
-        })
-        .join("");
-      const top = bars && list[0];
+      /* how far ahead is the leader? a number says more than three identical bars */
+      const gap = list.length > 1 ? list[0].values[view.primary] - list[1].values[view.primary] : null;
+      const total = view.rows.filter(function (r) { return !r.baseline; }).length;
+      const footText = gap === null
+        ? total + " 条成绩"
+        : "+" + fmt(gap, view.digits) + " 领先第二名";
       return (
-        '<a class="ov-card" href="#leaderboards" data-bench="' + esc(b.id) + '" data-reveal' + benchStyle(b.id, "--i:" + (idx % 4)) + ' aria-current="' + (b.id === state.active) + '">' +
+        '<a class="ov-card" href="#leaderboards" data-bench="' + esc(b.id) + '" data-reveal' + benchStyle(b.id, "--i:" + idx) + ' aria-current="' + (b.id === state.active) + '">' +
         '<div class="ov-card__top"><span class="ov-card__index">' + pad2(idx + 1) + '</span><span class="tag">' + esc(b.nameZh) + "</span></div>" +
         '<div><h3 class="ov-card__title">' + esc(b.name) + '</h3><p class="ov-card__tagline">' + esc(b.tagline) + "</p></div>" +
         '<div class="ov-card__top1"><b data-count="' + (list[0] ? list[0].values[view.primary] : 0) + '" data-digits="' + view.digits + '">0</b><span>' + esc(list[0] ? list[0].name : "") + "</span></div>" +
         '<div class="dist" aria-hidden="true">' + ticks + "</div>" +
         '<div class="dist__scale"><span>' + fmt(lo, view.digits) + "</span><span>全场分布 · " + allScores.length + " 个模型</span><span>" + fmt(hi, view.digits) + "</span></div>" +
-        '<div class="ov-mini">' + bars + "</div>" +
-        '<div class="ov-card__foot"><span>' + view.rows.filter(function (r) { return !r.baseline; }).length + " 条成绩</span>" +
+        '<div class="ov-card__foot"><span>' + footText + ' · ' + total + " 条</span>" +
         '<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></div>' +
         "</a>"
       );
@@ -406,7 +415,9 @@ function renderOverview() {
 }
 
 function renderTabs() {
-  document.getElementById("bench-tabs").innerHTML = state.manifest.benchmarks
+  document.getElementById("bench-tabs").innerHTML = state.displayOrder.map(function (id) {
+      return state.manifest.benchmarks.filter(function (b) { return b.id === id; })[0];
+    }).filter(Boolean)
     .map(function (b) {
       const bench = state.benches[b.id];
       const rows = bench.views[0].rows.filter(function (r) { return !r.baseline; }).length;
@@ -434,9 +445,12 @@ function currentView() {
   return view;
 }
 
-function renderPanel() {
+function renderPanelInner() {
   const bench = currentBench();
   const view = currentView();
+  const panelKey = bench.id + ":" + view.id;
+  const animateBars = state._lastPanelKey !== panelKey;
+  state._lastPanelKey = panelKey;
   const panel = document.getElementById("bench-panel");
   const data = visibleRows(bench, view);
   const rows = data.ranked;
@@ -448,9 +462,10 @@ function renderPanel() {
   const rangeByCol = {};
   const primaryCol = cols.filter(function (c) { return c.key === primary; })[0];
 
+  const rankedAll = view.rows.filter(function (r) { return !r.baseline; });
   cols.forEach(function (c) {
-    maxByCol[c.key] = columnMax(rows, c.key);
-    rangeByCol[c.key] = columnRange(rows, c.key);
+    maxByCol[c.key] = columnMax(rankedAll, c.key);
+    rangeByCol[c.key] = columnRange(rankedAll, c.key);
   });
 
   const freshness = bench.freshness
@@ -544,7 +559,9 @@ function renderPanel() {
           groupStart ? "grp-start" : "",
         ].filter(Boolean).join(" ");
         const w = scaleValue(v, rangeByCol[c.key]);
-        const attrs = c.key === primary ? ' style="--w:0" data-wv="' + w.toFixed(4) + '"' : "";
+        const attrs = c.key === primary
+          ? (animateBars ? ' style="--w:0" data-wv="' + w.toFixed(4) + '"' : ' style="--w:' + w.toFixed(4) + '"')
+          : "";
         const inner = c.key === primary
           ? '<span class="num__v">' + fmt(v, view.digits) + '</span><span class="num__bar" aria-hidden="true"></span>'
           : fmt(v, view.digits);
@@ -652,9 +669,8 @@ function renderPanel() {
     (notes ? '<ul class="ticks panel__notes">' + notes + "</ul>" : "") +
     "</div>";
 
-  const panelKey = bench.id + ":" + view.id;
-  const switched = state._lastPanelKey && state._lastPanelKey !== panelKey;
-  state._lastPanelKey = panelKey;
+  const switched = animateBars && state._hasRenderedOnce;
+  state._hasRenderedOnce = true;
   panel.innerHTML = head + toolbar +
     '<div class="table-wrap"><table class="table lt"><thead>' + groupRow + colRow + "</thead><tbody>" + body + baselineRows + "</tbody></table></div>" +
     foot;
@@ -665,6 +681,16 @@ function renderPanel() {
   }
   runMotion(panel);
   collectReveals(panel);
+}
+
+/** Sorting, filtering and expanding all rebuild the table; a view transition
+    cross-fades the old layout into the new one instead of swapping it. */
+function renderPanel() {
+  if (REDUCED_MOTION || typeof document.startViewTransition !== "function") {
+    renderPanelInner();
+    return;
+  }
+  document.startViewTransition(function () { renderPanelInner(); });
 }
 
 /* ----------------------------------------------------------------- models -- */
