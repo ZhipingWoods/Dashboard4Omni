@@ -33,6 +33,235 @@ const state = {
 };
 
 /* ------------------------------------------------------------------ utils -- */
+/* ------------------------------------------------------------------ i18n -- */
+/* English is the default. Chinese lives alongside under a `_zh` suffix, both in
+   this table and in the data files (label / label_zh, notes / notes_zh, ...). */
+const LANG_KEY = "omniboard-lang";
+function initialLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "zh") return q;
+  try { const saved = localStorage.getItem(LANG_KEY); if (saved === "en" || saved === "zh") return saved; } catch (e) { /* storage blocked */ }
+  return "en";
+}
+let LANG = initialLang();
+const isZh = function () { return LANG === "zh"; };
+
+const STR = {
+  justNow: "just now", justNow_zh: "刚刚",
+  minsAgo: "{n} min ago", minsAgo_zh: "{n} 分钟前",
+  hoursAgo: "{n} h ago", hoursAgo_zh: "{n} 小时前",
+  daysAgo: "{n} d ago", daysAgo_zh: "{n} 天前",
+  open: "Open", open_zh: "开源",
+  closed: "Closed", closed_zh: "闭源",
+  all: "All", all_zh: "全部",
+  homepageLink: "Homepage", homepageLink_zh: "官方主页",
+  homepageShort: "Home", homepageShort_zh: "主页",
+  paperLink: "arXiv paper", paperLink_zh: "arXiv 论文",
+  m_vision: "Vision", m_vision_zh: "视觉",
+  m_audio: "Audio", m_audio_zh: "音频",
+  m_text: "Text", m_text_zh: "文本",
+  m_video: "Video", m_video_zh: "视频",
+  m_space: "Spatial", m_space_zh: "空间",
+  syncedAgo: "Synced {t}", syncedAgo_zh: "同步于 {t}",
+  lastSync: "Last sync {t}", lastSync_zh: "最近同步 {t}",
+  heroBoards: "Leader score per board", heroBoards_zh: "各榜榜首分数",
+  heroBoardsCap: "Hover for the board · scale 0–100", heroBoardsCap_zh: "悬停查看榜单 · 纵轴 0–100",
+  heroLede: "{names} and {more} more: {n} boards on one page. Every score comes from the official release, with weights, code and data linked for each model.",
+  heroLede_zh: "{names} 等 {n} 个榜单，每条成绩都来自官方发布，并为模型附上权重、代码与数据入口。",
+  overviewTitle: "{n} directions, one overview", overviewTitle_zh: "{n} 个方向，一张总览",
+  statBoards: "Boards", statBoards_zh: "榜单",
+  statModels: "Models", statModels_zh: "模型",
+  statRows: "Score entries", statRows_zh: "成绩条目",
+  statLinks: "Verified links", statLinks_zh: "已验证入口",
+  unitModels: "", unitModels_zh: "个",
+  unitRows: "", unitRows_zh: "条",
+  leaderAria: "{b} leader {v}", leaderAria_zh: "{b} 榜首 {v}",
+  onlyEntry: "Only entry", onlyEntry_zh: "唯一上榜",
+  leadBy: "Leads #2 by <b>+{v}</b>", leadBy_zh: "领先第二名 <b>+{v}</b>",
+  entriesN: "{n} entries", entriesN_zh: "{n} 条成绩",
+  top3: "Top 3", top3_zh: "前三",
+  curveAria: "{b} score by rank", curveAria_zh: "{b} 各名次分数曲线",
+  rankSpan: "1 → {n}", rankSpan_zh: "1 → {n} 名",
+  viewBoard: "View board", viewBoard_zh: "查看榜单",
+  median: "Median {v}", median_zh: "中位 {v}",
+  condAV: "Visual + audio", condAV_zh: "视觉 + 音频",
+  condV: "Visual only", condV_zh: "仅视觉",
+  condA: "Audio only", condA_zh: "仅音频",
+  ablTitle: "Drop a modality, lose how much", ablTitle_zh: "少一种模态，掉多少分",
+  ablSub: "Same models under three input conditions; a longer rail means a bigger drop", ablSub_zh: "同一批模型在三种输入条件下的得分，横线越长说明掉得越狠",
+  ablAria: "Scores under three modality conditions", ablAria_zh: "三种模态条件的得分对比",
+  lagging: "Lagging", lagging_zh: "更新滞后",
+  liveSync: "Live sync", liveSync_zh: "在线同步",
+  viewSwitch: "View", viewSwitch_zh: "视图切换",
+  filterModels: "Filter models…", filterModels_zh: "筛选模型…",
+  filterAria: "Filter models on this board", filterAria_zh: "在榜单内筛选模型",
+  display: "Display", display_zh: "呈现方式",
+  chart: "Chart", chart_zh: "图表",
+  table: "Table", table_zh: "表格",
+  accessFilter: "Filter by access", accessFilter_zh: "按可见性筛选",
+  nModels: "{n} models", nModels_zh: "{n} 个模型",
+  modelsUnit: "models", modelsUnit_zh: "个模型",
+  model: "Model", model_zh: "模型",
+  openWeights: "Open weights", openWeights_zh: "开源权重",
+  closedApi: "Closed API", closedApi_zh: "闭源 API",
+  accessAria: "Access split", accessAria_zh: "权限分布",
+  rankCurve: "Rank curve", rankCurve_zh: "名次曲线",
+  rankCurveHint: "How scores fall with rank", rankCurveHint_zh: "分数随名次的下滑",
+  rankCurveAria: "Score by rank", rankCurveAria_zh: "名次与分数曲线",
+  dist: "Distribution", dist_zh: "分数分布",
+  distHint: "Models per score bin", distHint_zh: "各分数区间的模型数",
+  totalModels: "{n} models", totalModels_zh: "共 {n} 个模型",
+  expand: "Expand details for {m}", expand_zh: "展开 {m} 的详情",
+  x_affiliation: "Affiliation", x_affiliation_zh: "机构",
+  x_params: "Params", x_params_zh: "参数量",
+  x_modality: "Input modality", x_modality_zh: "输入模态",
+  x_kind: "Model type", x_kind_zh: "模型类型",
+  x_date: "Release date", x_date_zh: "发布日期",
+  x_frames: "Frames", x_frames_zh: "帧数",
+  x_audio: "Audio input", x_audio_zh: "音频输入",
+  noAudio: "No audio track", noAudio_zh: "未使用音轨",
+  withAudio: "Uses audio track", withAudio_zh: "使用音轨",
+  profile: "Skill profile", profile_zh: "能力形状",
+  radarAria: "{m} skill radar", radarAria_zh: "{m} 能力雷达图",
+  allMetrics: "{v} · all metrics", allMetrics_zh: "{v} · 全部指标",
+  modelLinks: "Model links", modelLinks_zh: "模型入口",
+  noLinks: "No public weights or repository for this model", noLinks_zh: "该模型暂无公开权重或仓库入口",
+  otherBoards: "Other boards", otherBoards_zh: "其他榜单",
+  officialRank: "Official rank", officialRank_zh: "官方榜位",
+  primaryMetric: "primary metric {v}", primaryMetric_zh: "主指标 {v}",
+  boardTags: "Board annotations", boardTags_zh: "榜单标注",
+  humanMark: "H", humanMark_zh: "人",
+  randomMark: "R", randomMark_zh: "随",
+  humanBase: "Human baseline", humanBase_zh: "人类基线",
+  randomBase: "Random / baseline", randomBase_zh: "随机 / 基线",
+  precision: "Precision matches the official release", precision_zh: "分数精度与官方一致",
+  bestHl: "Highlight = best in column", bestHl_zh: "高亮为该列最优",
+  syncedAt: "Synced {t}", syncedAt_zh: "同步 {t}",
+  matrixAria: "Most-listed models and their boards", matrixAria_zh: "上榜最多的模型与所在榜单",
+  tileModels: "models", tileModels_zh: "个模型",
+  tileMulti: "on 2+ boards", tileMulti_zh: "跨 2 个以上榜单",
+  tileOrgs: "organisations", tileOrgs_zh: "家机构",
+  matrixTitle: "Who shows up on several boards", matrixTitle_zh: "谁同时出现在多个榜单上",
+  matrixHint: "The {n} most-listed models × {b} boards; a filled dot means the model has a score there.", matrixHint_zh: "上榜最多的 {n} 个模型 × {b} 个榜单，实心点表示该模型在该榜有成绩。",
+  prev: "Previous", prev_zh: "上一页",
+  next: "Next", next_zh: "下一页",
+  pageOf: "Page {p} / {n} · {t} total", pageOf_zh: "第 {p} / {n} 页 · 共 {t} 个",
+  rankN: "rank #{n}", rankN_zh: "第 {n} 名",
+  aliases: "{n} aliases", aliases_zh: "{n} 个别名",
+  noOrg: "Unlisted org", noOrg_zh: "未标注机构",
+  noPublic: "No public links", noPublic_zh: "暂无公开入口",
+  k_html: "HTML table", k_html_zh: "HTML 表格",
+  k_json: "Official JSON", k_json_zh: "官方 JSON",
+  k_js: "Page constant", k_js_zh: "页面常量",
+  k_paper: "Paper table", k_paper_zh: "论文表格",
+  autoSync: "Auto-sync", autoSync_zh: "自动同步",
+  staticSnap: "Static snapshot", staticSnap_zh: "静态快照",
+  srcDomain: "Domain", srcDomain_zh: "方向",
+  srcDate: "Synced on", srcDate_zh: "同步日期",
+  srcRows: "Rows", srcRows_zh: "细项",
+  rowsN: "{n}", rowsN_zh: "{n} 条",
+  srcSummary: "{n} sources · {a} auto-synced · {s} static", srcSummary_zh: "{n} 个来源 · {a} 个自动同步 · {s} 个静态快照",
+  checking: "Checking for updates…", checking_zh: "正在检查更新…",
+  livePill: "Live · data updated {t} · official boards fetched every 6 h", livePill_zh: "实时同步 · 数据更新于 {t} · 每 6 小时抓取官方榜单",
+  updatedTo: "Boards updated to {t}", updatedTo_zh: "榜单已更新到 {t}",
+  newData: "New data from the official boards", newData_zh: "官方榜单有新数据",
+  refreshNow: "Refresh now", refreshNow_zh: "立即刷新",
+  /* static page text, keyed from data-i18n / data-i18n-attr in index.html */
+  s_skip: "Skip to main content", s_skip_zh: "跳到主内容",
+  s_mainNav: "Main", s_mainNav_zh: "主导航",
+  s_navOverview: "Overview", s_navOverview_zh: "总览",
+  s_navBoards: "Boards", s_navBoards_zh: "榜单",
+  s_navModels: "Models", s_navModels_zh: "模型",
+  s_navMethod: "Method", s_navMethod_zh: "方法",
+  s_source: "Source", s_source_zh: "源码",
+  s_enter: "Open board", s_enter_zh: "进入看板",
+  s_heroTitle: "Eight boards,<br>one <em>Atlas</em>.", s_heroTitle_zh: "八个榜单，<br>一册 <em>Atlas</em>。",
+  s_ctaBoards: "View the boards", s_ctaBoards_zh: "查看榜单",
+  s_ctaData: "Where the data comes from", s_ctaData_zh: "数据从哪来",
+  s_aTop3: "Top three", s_aTop3_zh: "榜首前三名",
+  s_aStats: "At a glance", s_aStats_zh: "看板概览",
+  s_aBoards: "Leader score per board", s_aBoards_zh: "各榜单榜首分数",
+  s_aTicker: "Current leader of each board", s_aTicker_zh: "各榜单当前第一名",
+  s_ovDesc: "Entries, leaders and the spread of each board.", s_ovDesc_zh: "收录条目、榜首与全场分布。",
+  s_aAbl: "Daily-Omni modality ablation", s_aAbl_zh: "Daily-Omni 模态消融对比",
+  s_lbTitle: "Leaderboards", s_lbTitle_zh: "榜单",
+  s_lbDesc: "Sorted by the primary metric; switch to the table for every metric.", s_lbDesc_zh: "默认按主指标降序；可切表格看全部指标。",
+  s_aTabs: "Boards", s_aTabs_zh: "榜单切换",
+  s_mdTitle: "Models", s_mdTitle_zh: "模型",
+  s_mdDesc: "Find models by board count, organisation or name.", s_mdDesc_zh: "按上榜次数、机构或名称查找。",
+  s_searchPh: "Search models, orgs or boards…", s_searchPh_zh: "搜索模型、机构或榜单…",
+  s_searchAria: "Search models", s_searchAria_zh: "搜索模型",
+  s_aAccess: "Filter by access", s_aAccess_zh: "按可见性筛选",
+  s_noMatch: "No matching models. Try another keyword.", s_noMatch_zh: "没有匹配的模型，换个关键词试试。",
+  s_aPager: "Model pages", s_aPager_zh: "模型分页",
+  s_meTitle: "How the data gets here", s_meTitle_zh: "数据是怎么来的",
+  s_meDesc: "Every score is taken from the official release; the scripts only carry it over.", s_meDesc_zh: "分数全部取自各基准的官方发布，脚本只做搬运。",
+  s_n1Label: "Auto-sync", s_n1Label_zh: "自动同步",
+  s_n1Title: "Eight adapters, each reading its own source", s_n1Title_zh: "八个适配器，各读各的源头",
+  s_n1Body: "HTML tables (Daily-Omni, WorldSense, EmbSpatial-Bench), a page constant (TimeLens-Bench) and official JSON (MMAU, OmniBench, MMAU-Pro, OmniVideoBench).", s_n1Body_zh: "HTML 表格（Daily-Omni、WorldSense、EmbSpatial-Bench）、页面常量（TimeLens-Bench）、官方 JSON（MMAU、OmniBench、MMAU-Pro、OmniVideoBench）。",
+  s_n1Link: "Sync pipeline", s_n1Link_zh: "同步流程",
+  s_n2Label: "Link checks", s_n2Label_zh: "链接校验",
+  s_n2Title: "Links are not guessed", s_n2Title_zh: "入口不靠猜",
+  s_n2Body: "Official repositories are looked up by name, then each link is checked. A 404 never reaches the page, and the check reruns on every sync.", s_n2Body_zh: "先按名称检索官方仓库，再逐个做存在性校验；404 的链接不会进入页面，每次同步都重跑一遍。",
+  s_n2Link: "Check rules", s_n2Link_zh: "校验规则",
+  s_n3Label: "Scope", s_n3Label_zh: "口径",
+  s_n3Title: "No composite score", s_n3Title_zh: "不造综合分",
+  s_n3Body: "Benchmarks differ too much in task and difficulty. This board only ranks within a board and counts appearances; it never weights across boards.", s_n3Body_zh: "不同基准的任务与难度差异极大，本看板只提供同榜内排名与上榜数量，不做跨榜加权。",
+  s_n3Link: "About scope", s_n3Link_zh: "口径说明",
+  s_acLabel: "One note", s_acLabel_zh: "一次说明",
+  s_acTitle: "Scores are carried over, not interpreted", s_acTitle_zh: "分数只做搬运，不做解释",
+  s_acBody: "Precision matches the official release: no padding, no rounding. Baseline rows (random guess, human ceiling) stay at the bottom, and boards that lag behind are flagged on the page.", s_acBody_zh: "精度与官方一致，不补零、不四舍五入；基线行（随机猜测、人类上界）留在表尾；更新滞后的榜单一律在页面上明示。",
+  s_srcTitle: "Upstream sources", s_srcTitle_zh: "上游来源",
+  s_footNote: "An omni-modal leaderboard that only carries scores over. Scores belong to each benchmark's authors; model names and trademarks belong to their organisations.", s_footNote_zh: "一个只做搬运的全模态评测看板。分数版权归各基准作者所有，模型名称与商标归各机构所有。",
+  s_footData: "Data sources", s_footData_zh: "数据来源",
+  docTitle: "OmniBoard · Omni-modal Model Leaderboards", docTitle_zh: "OmniBoard · 全模态模型评测看板",
+  langSwitch: "中文", langSwitch_zh: "EN",
+  langSwitchAria: "切换到中文", langSwitchAria_zh: "Switch to English",
+  loadFail: "Failed to load data: {e}<br>If you opened the file locally, start a static server first (<code>npm run serve</code>).",
+  loadFail_zh: "数据加载失败：{e}<br>如果你在本地打开，请先启动静态服务器（<code>npm run serve</code>）。",
+};
+/** UI string in the current language; {name} placeholders are filled from vars. */
+function t(key, vars) {
+  let out = (isZh() && STR[key + "_zh"] != null) ? STR[key + "_zh"] : STR[key];
+  if (out == null) out = key;
+  if (vars) out = out.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+  return out;
+}
+/** A data field in the current language: obj.field_zh when Chinese is on and present. */
+function L(obj, field) {
+  if (!obj) return "";
+  if (isZh() && obj[field + "_zh"] != null) return obj[field + "_zh"];
+  return obj[field];
+}
+/** Swap the static markup into the current language. */
+function applyStatic() {
+  document.documentElement.lang = isZh() ? "zh-CN" : "en";
+  document.title = t("docTitle");
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+    el.getAttribute("data-i18n-attr").split(",").forEach(function (pair) {
+      const parts = pair.split(":");
+      el.setAttribute(parts[0], t(parts[1]));
+    });
+  });
+  const btn = document.getElementById("lang-toggle");
+  if (btn) { btn.textContent = t("langSwitch"); btn.setAttribute("aria-label", t("langSwitchAria")); }
+}
+function setLang(next) {
+  if (next === LANG) return;
+  LANG = next;
+  try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { /* storage blocked */ }
+  applyStatic();
+  renderModelFilters();
+  if (state.manifest) { renderAll(); renderLivePill(false); }
+}
+function firstSentence(text) {
+  if (!text) return "";
+  if (isZh()) { const i = text.indexOf("。"); return i >= 0 ? text.slice(0, i + 1) : text; }
+  const m = text.match(/^.*?[.!?](\s|$)/);
+  return m ? m[0].trim() : text;
+}
+
 function esc(v) {
   return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -53,12 +282,12 @@ function timeAgo(iso) {
   const then = new Date(iso).getTime();
   if (!isFinite(then)) return "—";
   const mins = Math.round((Date.now() - then) / 60000);
-  if (mins < 1) return "刚刚";
-  if (mins < 60) return mins + " 分钟前";
+  if (mins < 1) return t("justNow");
+  if (mins < 60) return t("minsAgo", { n: mins });
   const hours = Math.round(mins / 60);
-  if (hours < 24) return hours + " 小时前";
+  if (hours < 24) return t("hoursAgo", { n: hours });
   const days = Math.round(hours / 24);
-  if (days < 30) return days + " 天前";
+  if (days < 30) return t("daysAgo", { n: days });
   return new Date(iso).toISOString().slice(0, 10);
 }
 function stamp(iso) {
@@ -72,8 +301,8 @@ function orgMark(org) {
   return esc(s.charAt(0).toUpperCase());
 }
 function accessTag(access) {
-  if (access === "open") return '<span class="tag tag--open">开源</span>';
-  if (access === "closed") return '<span class="tag tag--closed">闭源</span>';
+  if (access === "open") return '<span class="tag tag--open">' + t("open") + "</span>";
+  if (access === "closed") return '<span class="tag tag--closed">' + t("closed") + "</span>";
   return "";
 }
 
@@ -84,7 +313,7 @@ function pillRow(links, compact) {
     modelscope: ["i-layers", "ModelScope"],
     github: ["i-github", "GitHub"],
     paper: ["i-paper", "arXiv"],
-    homepage: ["i-link", "官方主页"],
+    homepage: ["i-link", t("homepageLink")],
   };
   let html = "";
   for (let i = 0; i < order.length; i++) {
@@ -132,7 +361,6 @@ const MODALITIES = {
   "mmau-pro": ["audio", "text"],
   omnivideobench: ["video", "audio"],
 };
-const MODALITY_LABEL = { vision: "视觉", audio: "音频", text: "文本", video: "视频", space: "空间" };
 const MODALITY_GLYPH = {
   vision: '<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/>',
   audio: '<path d="M4 14v-4M8 17V7M12 19V5M16 16V8M20 13v-2"/>',
@@ -145,7 +373,7 @@ function modalityGlyphs(id) {
   return list
     .map(function (m) {
       return '<span class="modality"><svg viewBox="0 0 24 24" aria-hidden="true">' +
-        MODALITY_GLYPH[m] + "</svg><em>" + MODALITY_LABEL[m] + "</em></span>";
+        MODALITY_GLYPH[m] + "</svg><em>" + t("m_" + m) + "</em></span>";
     })
     .join("");
 }
@@ -314,7 +542,7 @@ function scaleValue(v, range) {
 function groupsOf(columns) {
   const out = [];
   columns.forEach(function (c) {
-    const g = c.group || "";
+    const g = L(c, "group") || "";
     const last = out[out.length - 1];
     if (last && last.label === g) last.span += 1;
     else out.push({ label: g, span: 1 });
@@ -326,10 +554,10 @@ function groupsOf(columns) {
 function renderNav() {
   const m = state.manifest;
   const el = document.getElementById("nav-sync");
-  el.textContent = "同步于 " + timeAgo(m.generatedAt);
-  el.title = "最近同步：" + stamp(m.generatedAt);
+  el.textContent = t("syncedAgo", { t: timeAgo(m.generatedAt) });
+  el.title = t("lastSync", { t: stamp(m.generatedAt) });
   document.getElementById("repo-link").href = repoUrl();
-  document.getElementById("footer-sync").textContent = "最近同步 " + stamp(m.generatedAt);
+  document.getElementById("footer-sync").textContent = t("lastSync", { t: stamp(m.generatedAt) });
 }
 
 function repoUrl() {
@@ -381,7 +609,7 @@ function renderHeroArtifacts() {
       return { id: id, name: meta.name || id, v: v };
     }).filter(function (x) { return typeof x.v === "number"; });
     boardsEl.innerHTML =
-      '<p class="artifact__label">各榜榜首分数</p>' +
+      '<p class="artifact__label">' + t("heroBoards") + "</p>" +
       '<ul class="spark-cols" role="list">' +
       items.map(function (x) {
         return '<li' + benchStyle(x.id) + ' title="' + esc(x.name) + " · " + x.v + '">' +
@@ -389,11 +617,12 @@ function renderHeroArtifacts() {
           '<span class="spark-cols__val">' + Math.round(x.v) + "</span></li>";
       }).join("") +
       "</ul>" +
-      '<p class="artifact__caption">悬停查看榜单 · 纵轴 0–100</p>';
+      '<p class="artifact__caption">' + t("heroBoardsCap") + "</p>";
     runMotion(boardsEl);
   }
 }
 
+const EN_NUM = { 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve" };
 const ZH_NUM = { 4: "四", 5: "五", 6: "六", 7: "七", 8: "八", 9: "九", 10: "十", 11: "十一", 12: "十二" };
 
 function renderHero() {
@@ -411,19 +640,17 @@ function renderHero() {
   const names = state.manifest.benchmarks.map(function (b) { return b.name; });
   const lede = document.getElementById("hero-lede");
   if (lede) {
-    const shown = names.slice(0, 4).join("、");
-    lede.innerHTML =
-      esc(shown) + (names.length > 4 ? " 等 " + names.length + " 个" : " " + names.length + " 个") +
-      "榜单，每条成绩都来自官方发布，并为模型附上权重、代码与数据入口。";
+    const shown = names.slice(0, 4).join(isZh() ? "、" : ", ");
+    lede.innerHTML = esc(t("heroLede", { names: shown, more: Math.max(0, names.length - 4), n: names.length }));
   }
   const overviewTitle = document.getElementById("overview-title");
-  if (overviewTitle) overviewTitle.textContent = (ZH_NUM[state.order.length] || state.order.length) + " 个方向，一张总览";
+  if (overviewTitle) overviewTitle.textContent = t("overviewTitle", { n: isZh() ? (ZH_NUM[state.order.length] || state.order.length) : (EN_NUM[state.order.length] || state.order.length) });
 
   const stats = [
-    ["榜单", state.manifest.benchmarks.length, ""],
-    ["模型", modelList.length, "个"],
-    ["成绩条目", rows, "条"],
-    ["已验证入口", links, "个"],
+    [t("statBoards"), state.manifest.benchmarks.length, ""],
+    [t("statModels"), modelList.length, t("unitModels")],
+    [t("statRows"), rows, t("unitRows")],
+    [t("statLinks"), links, t("unitModels")],
   ];
   const statsEl = document.getElementById("hero-stats");
   statsEl.innerHTML = stats
@@ -473,41 +700,41 @@ function renderOverview() {
       const lead = ranked[0];
       const gap = ranked.length > 1 ? lead.values[key] - ranked[1].values[key] : null;
       const total = view.rows.filter(function (r) { return !r.baseline; }).length;
-      const metric = (view.columns.filter(function (c) { return c.key === key; })[0] || {}).short || key;
+      const metric = L(view.columns.filter(function (c) { return c.key === key; })[0] || {}, "short") || key;
 
       return (
         '<article class="bench-card" data-bench-id="' + esc(b.id) + '" data-reveal' + benchStyle(b.id, "--i:" + idx) + ' aria-current="' + (b.id === state.active) + '">' +
         '<header class="bench-card__head">' +
           '<span class="bench-card__dot"></span>' +
           '<h3 class="bench-card__name">' + esc(b.name) + "</h3>" +
-          '<span class="bench-card__zh">' + esc(b.nameZh) + "</span>" +
+          '<span class="bench-card__zh">' + esc(L(b, "category")) + "</span>" +
         "</header>" +
 
         '<div class="bench-card__main">' +
           '<div class="bench-card__ring">' +
-            ring(lead.values[key], { aria: b.name + " 榜首 " + fmt(lead.values[key], view.digits) }) +
+            ring(lead.values[key], { aria: t("leaderAria", { b: b.name, v: fmt(lead.values[key], view.digits) }) }) +
           "</div>" +
           '<div class="bench-card__meta">' +
             '<p class="bench-card__leader" title="' + esc(lead.name) + '">' + esc(lead.name) + "</p>" +
             '<p class="bench-card__delta">' +
-              (gap === null ? "唯一上榜" : "领先第二名 <b>+" + fmt(gap, view.digits) + "</b>") +
+              (gap === null ? t("onlyEntry") : t("leadBy", { v: fmt(gap, view.digits) })) +
             "</p>" +
-            '<p class="bench-card__unit">' + esc(metric) + " · " + total + " 条成绩</p>" +
+            '<p class="bench-card__unit">' + esc(metric) + " · " + t("entriesN", { n: total }) + "</p>" +
           "</div>" +
           '<div class="bench-card__top3">' +
-            '<p class="bench-card__top3-cap">前三</p>' +
+            '<p class="bench-card__top3-cap">' + t("top3") + "</p>" +
             topThree(ranked.slice(0, 3).map(function (r) { return { label: r.name, value: r.values[key] }; }), { digits: view.digits }) +
           "</div>" +
         "</div>" +
 
-        '<div class="bench-card__curve">' + curve(scores, { aria: b.name + " 各名次分数曲线" }) +
-          '<span class="bench-card__curve-cap">1 → ' + total + " 名</span></div>" +
+        '<div class="bench-card__curve">' + curve(scores, { aria: t("curveAria", { b: b.name }) }) +
+          '<span class="bench-card__curve-cap">' + t("rankSpan", { n: total }) + "</span></div>" +
 
         '<div class="bench-card__glyphs">' + modalityGlyphs(b.id) + "</div>" +
 
         '<footer class="bench-card__foot">' +
-          '<a class="text-link bench-card__go" href="#leaderboards" data-bench="' + esc(b.id) + '">查看榜单<span aria-hidden="true">→</span></a>' +
-          '<span class="bench-card__avg">中位 ' + fmt(scores.length ? scores[Math.floor(scores.length / 2)] : 0, view.digits) + "</span>" +
+          '<a class="text-link bench-card__go" href="#leaderboards" data-bench="' + esc(b.id) + '">' + t("viewBoard") + '<span aria-hidden="true">→</span></a>' +
+          '<span class="bench-card__avg">' + t("median", { v: fmt(scores.length ? scores[Math.floor(scores.length / 2)] : 0, view.digits) }) + "</span>" +
         "</footer>" +
         "</article>"
       );
@@ -575,19 +802,19 @@ function renderAblation() {
   });
 
   const legend = [
-    { label: "视觉 + 音频", color: colors[0] },
-    { label: "仅视觉", color: colors[1] },
-    { label: "仅音频", color: colors[2] },
+    { label: t("condAV"), color: colors[0] },
+    { label: t("condV"), color: colors[1] },
+    { label: t("condA"), color: colors[2] },
   ];
   host.innerHTML =
     '<figcaption class="figure-card__cap"><div>' +
-      '<span class="figure-card__title">少一种模态，掉多少分</span>' +
-      '<span class="figure-card__sub">同一批模型在三种输入条件下的得分，横线越长说明掉得越狠</span>' +
+      '<span class="figure-card__title">' + t("ablTitle") + "</span>" +
+      '<span class="figure-card__sub">' + t("ablSub") + "</span>" +
     "</div>" +
     '<ul class="figure-card__legend">' + legend.map(function (l) {
       return '<li><span style="background:' + l.color + '"></span>' + esc(l.label) + "</li>";
     }).join("") + "</ul></figcaption>" +
-    dumbbell(groups, { digits: 1, max: 100, colors: colors, legend: legend, labelW: 196, width: 940, aria: "三种模态条件的得分对比" });
+    dumbbell(groups, { digits: 1, max: 100, colors: colors, legend: legend, labelW: 196, width: 940, aria: t("ablAria") });
 }
 
 function currentBench() {
@@ -625,30 +852,30 @@ function renderPanelInner() {
   });
 
   const freshness = bench.freshness
-    ? '<span class="tag tag--warn" title="' + esc(bench.freshness.note) + '">更新滞后</span>'
-    : '<span class="tag tag--open"><svg class="ico" style="width:11px;height:11px" aria-hidden="true"><use href="#i-check"></use></svg>在线同步</span>';
+    ? '<span class="tag tag--warn" title="' + esc(L(bench.freshness, "note")) + '">' + t("lagging") + "</span>"
+    : '<span class="tag tag--open"><svg class="ico" style="width:11px;height:11px" aria-hidden="true"><use href="#i-check"></use></svg>' + t("liveSync") + "</span>";
 
   panel.style.setProperty("--bench", benchVar(bench.id));
   const head =
     '<div class="panel__head">' +
     "<div>" +
-    '<h3 class="panel__title"><span class="bench-dot"></span>' + esc(bench.name) + ' <span class="tag tag--brand">' + esc(bench.nameZh) + "</span>" + freshness + "</h3>" +
-    '<p class="panel__sub">' + esc(bench.description.split("。")[0]) + "。</p>" +
+    '<h3 class="panel__title"><span class="bench-dot"></span>' + esc(bench.name) + ' <span class="tag tag--brand">' + esc(L(bench, "category")) + "</span>" + freshness + "</h3>" +
+    '<p class="panel__sub">' + esc(firstSentence(L(bench, "description"))) + "</p>" +
     "</div>" +
     '<div class="panel__meta">' +
     (bench.sources || [])
       .map(function (s) {
-        return '<a class="tag" href="' + esc(s.url) + '" target="_blank" rel="noreferrer noopener">' + esc(s.label) + "</a>";
+        return '<a class="tag" href="' + esc(s.url) + '" target="_blank" rel="noreferrer noopener">' + esc(L(s, "label")) + "</a>";
       })
       .join("") +
     "</div>" +
     "</div>";
 
   const viewChips = bench.views.length > 1
-    ? '<div class="chips" role="group" aria-label="视图切换">' +
+    ? '<div class="chips" role="group" aria-label="' + t("viewSwitch") + '">' +
       bench.views
         .map(function (v) {
-          return '<button class="chip" type="button" data-view="' + esc(v.id) + '" aria-pressed="' + (v.id === view.id) + '">' + esc(v.label) + "</button>";
+          return '<button class="chip" type="button" data-view="' + esc(v.id) + '" aria-pressed="' + (v.id === view.id) + '">' + esc(L(v, "label")) + "</button>";
         })
         .join("") +
       "</div>"
@@ -657,23 +884,23 @@ function renderPanelInner() {
   const toolbar =
     '<div class="panel__toolbar">' +
     '<label class="field"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>' +
-    '<input type="search" id="bench-search" placeholder="筛选模型…" value="' + esc(state.query) + '" aria-label="在榜单内筛选模型"></label>' +
-    '<div class="chips" role="group" aria-label="呈现方式">' +
-    [["chart", "图表"], ["table", "表格"]]
+    '<input type="search" id="bench-search" placeholder="' + t("filterModels") + '" value="' + esc(state.query) + '" aria-label="' + t("filterAria") + '"></label>' +
+    '<div class="chips" role="group" aria-label="' + t("display") + '">' +
+    [["chart", t("chart")], ["table", t("table")]]
       .map(function (pair) {
         return '<button class="chip" type="button" data-chart="' + pair[0] + '" aria-pressed="' + (state.chartMode === pair[0]) + '">' + pair[1] + "</button>";
       })
       .join("") +
     "</div>" +
-    '<div class="chips" role="group" aria-label="按可见性筛选">' +
-    [["all", "全部"], ["open", "开源"], ["closed", "闭源"]]
+    '<div class="chips" role="group" aria-label="' + t("accessFilter") + '">' +
+    [["all", t("all")], ["open", t("open")], ["closed", t("closed")]]
       .map(function (pair) {
         return '<button class="chip" type="button" data-access="' + pair[0] + '" aria-pressed="' + (state.access === pair[0]) + '">' + pair[1] + "</button>";
       })
       .join("") +
     "</div>" +
     viewChips +
-    '<p class="toolbar__count">' + rows.length + " / " + view.rows.filter(function (r) { return !r.baseline; }).length + " 个模型</p>" +
+    '<p class="toolbar__count">' + t("nModels", { n: rows.length + " / " + view.rows.filter(function (r) { return !r.baseline; }).length }) + "</p>" +
     "</div>";
 
   /* grouped header */
@@ -685,7 +912,7 @@ function renderPanelInner() {
       .join("") +
     "<th></th></tr>";
 
-  const colRow = '<tr class="cols"><th scope="col">#</th><th scope="col">模型</th>' +
+  const colRow = '<tr class="cols"><th scope="col">#</th><th scope="col">' + t("model") + "</th>" +
     cols
       .map(function (c, i) {
         const isSorted = sortKey.key === c.key;
@@ -693,8 +920,8 @@ function renderPanelInner() {
         const groupStart = i === 0 || cols[i - 1].group !== c.group;
         const cls = ["sortable", c.key === primary ? "th-primary" : "", i > 3 && c.key !== primary ? "hide-sm" : "", c.key !== primary ? "hide-xs" : "", groupStart ? "grp-start" : ""].filter(Boolean).join(" ");
         const ariaSort = isSorted ? (sortKey.dir === "desc" ? "descending" : "ascending") : "none";
-        return '<th scope="col" class="' + cls + '" aria-sort="' + ariaSort + '" title="' + esc(c.label) + '">' +
-          '<button type="button" class="sort-btn" data-sort="' + esc(c.key) + '">' + esc(c.short || c.label) + mark + "</button></th>";
+        return '<th scope="col" class="' + cls + '" aria-sort="' + ariaSort + '" title="' + esc(L(c, "label")) + '">' +
+          '<button type="button" class="sort-btn" data-sort="' + esc(c.key) + '">' + esc(L(c, "short") || L(c, "label")) + mark + "</button></th>";
       })
       .join("") +
     "<th></th></tr>";
@@ -708,9 +935,9 @@ function renderPanelInner() {
   const donutBlock = (openCount || closedCount)
     ? '<div class="panel__split">' +
       donut([
-        { label: "开源权重", value: openCount, color: "var(--bench)" },
-        { label: "闭源 API", value: closedCount, color: "var(--bench-dark)" },
-      ], { unit: "个模型", aria: "权限分布" }) +
+        { label: t("openWeights"), value: openCount, color: "var(--bench)" },
+        { label: t("closedApi"), value: closedCount, color: "var(--bench-dark)" },
+      ], { unit: t("modelsUnit"), aria: t("accessAria") }) +
       "</div>"
     : "";
 
@@ -718,14 +945,14 @@ function renderPanelInner() {
   const rail =
     '<aside class="chart-rail">' +
       '<section class="rail-card">' +
-        '<h4 class="rail-card__title">名次曲线</h4>' +
-        '<p class="rail-card__hint">分数随名次的下滑</p>' +
-        curve(values, { width: 240, height: 72, aria: "名次与分数曲线" }) +
+        '<h4 class="rail-card__title">' + t("rankCurve") + "</h4>" +
+        '<p class="rail-card__hint">' + t("rankCurveHint") + "</p>" +
+        curve(values, { width: 240, height: 72, aria: t("rankCurveAria") }) +
       "</section>" +
       '<section class="rail-card">' +
-        '<h4 class="rail-card__title">分数分布</h4>' +
-        '<p class="rail-card__hint">各分数区间的模型数</p>' +
-        histogram(values, { bins: 9, digits: view.digits, unit: "个模型" }) +
+        '<h4 class="rail-card__title">' + t("dist") + "</h4>" +
+        '<p class="rail-card__hint">' + t("distHint") + "</p>" +
+        histogram(values, { bins: 9, digits: view.digits, unit: t("modelsUnit") }) +
       "</section>" +
       (donutBlock ? '<section class="rail-card rail-card--split">' + donutBlock + "</section>" : "") +
     "</aside>";
@@ -733,7 +960,7 @@ function renderPanelInner() {
   const chartBody =
     '<div class="chart-view">' +
     '<figure class="chart-figure">' +
-    '<figcaption class="chart-figure__cap"><span>' + esc(primaryCol ? primaryCol.label : primary) + "</span><span>共 " + chartItems.length + " 个模型</span></figcaption>" +
+    '<figcaption class="chart-figure__cap"><span>' + esc(primaryCol ? L(primaryCol, "label") : primary) + "</span><span>" + t("totalModels", { n: chartItems.length }) + "</span></figcaption>" +
     barRows(chartItems, { color: benchVar(bench.id), digits: view.digits }) +
     "</figure>" + rail + "</div>";
 
@@ -777,7 +1004,7 @@ function renderPanelInner() {
         (multi ? '<span class="mini">×' + (model.benchmarks || []).length + "</span>" : "") +
         '</span><span class="lt__sub">' + esc(org) + (params ? " · " + esc(params) : "") + (extra.modality ? " · " + esc(extra.modality) : "") + "</span></span></span></td>" +
         tds +
-        '<td><button class="row-toggle" type="button" data-row-toggle="' + esc(r.id) + '" aria-expanded="' + expanded + '" aria-label="展开 ' + esc(r.name) + ' 的详情"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button></td>' +
+        '<td><button class="row-toggle" type="button" data-row-toggle="' + esc(r.id) + '" aria-expanded="' + expanded + '" aria-label="' + esc(t("expand", { m: r.name })) + '"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button></td>' +
         "</tr>";
 
       if (!expanded) return mainRow;
@@ -786,7 +1013,7 @@ function renderPanelInner() {
         .map(function (c) {
           const v = r.values[c.key];
           return (
-            '<div class="metric"><span class="metric__k">' + esc(c.label) + "</span>" +
+            '<div class="metric"><span class="metric__k">' + esc(L(c, "label")) + "</span>" +
             '<span class="metric__v">' + fmt(v, view.digits) + "</span></div>"
           );
         })
@@ -804,14 +1031,14 @@ function renderPanelInner() {
         .join("");
 
       const EXTRA_LABELS = {
-        affiliation: "机构", params: "参数量", modality: "输入模态", kind: "模型类型",
-        date: "发布日期", frames: "帧数", audio: "音频输入",
+        affiliation: t("x_affiliation"), params: t("x_params"), modality: t("x_modality"), kind: t("x_kind"),
+        date: t("x_date"), frames: t("x_frames"), audio: t("x_audio"),
       };
       const extraRows = Object.keys(extra)
         .filter(function (k) { return k !== "upstreamLink" && extra[k] !== null && extra[k] !== undefined; })
         .map(function (k) {
           let value = extra[k];
-          if (k === "audio") value = value === false ? "未使用音轨" : "使用音轨";
+          if (k === "audio") value = value === false ? t("noAudio") : t("withAudio");
           const label = EXTRA_LABELS[k] || k;
           return '<div class="metric"><span class="metric__k">' + esc(label) + '</span><span class="metric__v">' + esc(value) + "</span></div>";
         })
@@ -825,28 +1052,28 @@ function renderPanelInner() {
         return rng.max > 0 ? Math.max(6, Math.min(100, (v / rng.max) * 100)) : 0;
       });
       const radarBlock = radarAxes.length >= 4
-        ? '<div><p class="detail__label">能力形状</p>' + radar(
+        ? '<div><p class="detail__label">' + t("profile") + "</p>" + radar(
             [{ label: r.name, values: radarValues, color: benchVar(bench.id) }],
-            radarAxes.map(function (c) { return c.short || c.label; }),
-            { aria: r.name + " 能力雷达图" }
+            radarAxes.map(function (c) { return L(c, "short") || L(c, "label"); }),
+            { aria: t("radarAria", { m: r.name }) }
           ) + "</div>"
         : "";
 
       const detail =
         '<tr class="detail' + (expanded ? "" : "") + '"><td colspan="' + (cols.length + 3) + '">' +
         '<div class="detail__grid"><div>' +
-        '<p class="detail__label">' + esc(view.label) + " · 全部指标</p>" +
+        '<p class="detail__label">' + esc(t("allMetrics", { v: L(view, "label") })) + "</p>" +
         '<div class="metrics">' + metricCells + "</div>" +
-        (model.note ? '<p class="detail__note" style="margin-top:16px">' + esc(model.note) + "</p>" : "") +
+        (model.note ? '<p class="detail__note" style="margin-top:16px">' + esc(L(model, "note")) + "</p>" : "") +
         "</div>" +
         '<div class="detail__side">' +
         radarBlock +
-        '<div><p class="detail__label">模型入口</p><div class="link-row">' +
-        (pillRow(model.links, false) || '<span class="detail__note">该模型暂无公开权重或仓库入口</span>') +
+        '<div><p class="detail__label">' + t("modelLinks") + '</p><div class="link-row">' +
+        (pillRow(model.links, false) || '<span class="detail__note">' + t("noLinks") + "</span>") +
         "</div></div>" +
-        (otherBenches ? '<div><p class="detail__label">其他榜单</p><div class="detail__bench">' + otherBenches + "</div></div>" : "") +
-        '<div><p class="detail__label">官方榜位</p><p class="detail__note">#' + (r.rank || "—") + " · 主指标 " + esc(primaryCol ? primaryCol.label : primary) + "</p></div>" +
-        (extraRows ? '<div><p class="detail__label">榜单标注</p><div class="metrics">' + extraRows + "</div></div>" : "") +
+        (otherBenches ? '<div><p class="detail__label">' + t("otherBoards") + '</p><div class="detail__bench">' + otherBenches + "</div></div>" : "") +
+        '<div><p class="detail__label">' + t("officialRank") + '</p><p class="detail__note">#' + (r.rank || "—") + " · " + esc(t("primaryMetric", { v: primaryCol ? L(primaryCol, "label") : primary })) + "</p></div>" +
+        (extraRows ? '<div><p class="detail__label">' + t("boardTags") + '</p><div class="metrics">' + extraRows + "</div></div>" : "") +
         "</div></div></td></tr>";
 
       return mainRow + detail;
@@ -865,24 +1092,24 @@ function renderPanelInner() {
       return (
         '<tr class="lt__row" data-row="' + esc(r.id) + '">' +
         '<td class="lt__rank">—</td>' +
-        '<td class="lt__model"><span class="cell"><span class="org-mark">' + (r.baseline === "human" ? "人" : "随") + "</span>" +
+        '<td class="lt__model"><span class="cell"><span class="org-mark">' + (r.baseline === "human" ? t("humanMark") : t("randomMark")) + "</span>" +
         '<span><span class="lt__name">' + esc(r.name) + "</span>" +
-        '<span class="lt__sub">' + (r.baseline === "human" ? "人类基线" : "随机 / 基线") + "</span></span></span></td>" +
+        '<span class="lt__sub">' + (r.baseline === "human" ? t("humanBase") : t("randomBase")) + "</span></span></span></td>" +
         tds +
         "<td></td></tr>"
       );
     })
     .join("");
 
-  const notes = (bench.notes || [])
+  const notes = (L(bench, "notes") || [])
     .map(function (n) { return "<li>" + esc(n) + "</li>"; })
     .join("");
 
   const foot =
     '<div class="panel__foot">' +
-    '<div class="legend"><span>分数精度与官方一致</span><span class="dot"></span><span>高亮为该列最优</span>' +
-    (bench.freshness ? '<span class="dot"></span><span class="warn">' + esc(bench.freshness.note) + "</span>" : "") +
-    '<span class="dot"></span><span>同步 ' + stamp(bench.syncedAt) + "</span></div>" +
+    '<div class="legend"><span>' + t("precision") + '</span><span class="dot"></span><span>' + t("bestHl") + "</span>" +
+    (bench.freshness ? '<span class="dot"></span><span class="warn">' + esc(L(bench.freshness, "note")) + "</span>" : "") +
+    '<span class="dot"></span><span>' + t("syncedAt", { t: stamp(bench.syncedAt) }) + "</span></div>" +
     (notes ? '<ul class="ticks panel__notes">' + notes + "</ul>" : "") +
     "</div>";
 
@@ -965,7 +1192,7 @@ function modelBenchStats(slug) {
         id: id,
         name: bench.name,
         viewId: hit.view.id,
-        viewLabel: hit.isPrimary ? null : hit.view.label,
+        viewLabel: hit.isPrimary ? null : L(hit.view, "label"),
         score: hit.row.values[hit.view.primary],
         digits: hit.view.digits,
         rank: hit.row.rank,
@@ -1047,19 +1274,19 @@ function renderModelAnalysis() {
     }),
     cols,
     function (r, c) { return has(r.group, c); },
-    { aria: "上榜最多的模型与所在榜单", cell: 58, rowH: 30, labelW: 230, headH: 104 }
+    { aria: t("matrixAria"), cell: 58, rowH: 30, labelW: 230, headH: 104 }
   );
 
   host.innerHTML =
     '<div class="analysis-grid">' +
     '<div class="analysis-tiles">' +
-      '<div class="analysis-tile"><b>' + groups.length + '</b><span>个模型</span></div>' +
-      '<div class="analysis-tile"><b>' + multi + '</b><span>跨 2 个以上榜单</span></div>' +
-      '<div class="analysis-tile"><b>' + Object.keys(orgs).length + '</b><span>家机构</span></div>' +
+      '<div class="analysis-tile"><b>' + groups.length + '</b><span>' + t("tileModels") + "</span></div>" +
+      '<div class="analysis-tile"><b>' + multi + '</b><span>' + t("tileMulti") + "</span></div>" +
+      '<div class="analysis-tile"><b>' + Object.keys(orgs).length + '</b><span>' + t("tileOrgs") + "</span></div>" +
     "</div>" +
     '<div class="analysis-matrix">' +
-      '<h3 class="analysis-matrix__title">谁同时出现在多个榜单上</h3>' +
-      '<p class="analysis-matrix__hint">上榜最多的 14 个模型 × 8 个榜单，实心点表示该模型在该榜有成绩。</p>' +
+      '<h3 class="analysis-matrix__title">' + t("matrixTitle") + "</h3>" +
+      '<p class="analysis-matrix__hint">' + t("matrixHint", { n: top.length, b: cols.length }) + "</p>" +
       '<div class="dm-scroll">' + matrix + "</div>" +
     "</div></div>";
   /* clicking a matrix row filters the index to that model */
@@ -1090,7 +1317,7 @@ function renderPager(pageCount) {
   }
   host.innerHTML =
     '<div class="pager">' +
-    btn(page - 1, "上一页", page === 1) + nums + btn(page + 1, "下一页", page === pageCount) +
+    btn(page - 1, t("prev"), page === 1) + nums + btn(page + 1, t("next"), page === pageCount) +
     "</div>";
 }
 
@@ -1121,7 +1348,7 @@ function renderModels() {
   const pageItems = groups.slice((state.modelPage - 1) * pageSize, state.modelPage * pageSize);
 
   document.getElementById("model-count").textContent =
-    "第 " + state.modelPage + " / " + pageCount + " 页 · 共 " + groups.length + " 个";
+    t("pageOf", { p: state.modelPage, n: pageCount, t: groups.length });
   renderModelAnalysis();
   renderPager(pageCount);
   const grid = document.getElementById("models-grid");
@@ -1135,7 +1362,7 @@ function renderModels() {
       const chips = g.benches
         .map(function (b) {
           return (
-            '<a class="bench-chip" href="#leaderboards" data-bench="' + esc(b.id) + '"' + benchStyle(b.id) + ' data-bench-view="' + esc(b.viewId) + '" title="' + esc(b.name) + (b.viewLabel ? "（" + esc(b.viewLabel) + "）" : "") + " · 第 " + b.rank + ' 名">' +
+            '<a class="bench-chip" href="#leaderboards" data-bench="' + esc(b.id) + '"' + benchStyle(b.id) + ' data-bench-view="' + esc(b.viewId) + '" title="' + esc(b.name) + (b.viewLabel ? " (" + esc(b.viewLabel) + ")" : "") + " · " + t("rankN", { n: b.rank }) + '">' +
             '<span class="bench-dot"></span>' + esc(b.name) + " <b>" + fmt(b.score, b.digits) + "</b></a>"
           );
         })
@@ -1145,10 +1372,10 @@ function renderModels() {
         hf: ["i-hub", "HuggingFace"],
         modelscope: ["i-layers", "ModelScope"],
         github: ["i-github", "GitHub"],
-        paper: ["i-paper", "arXiv 论文"],
-        homepage: ["i-link", "官方主页"],
+        paper: ["i-paper", t("paperLink")],
+        homepage: ["i-link", t("homepageLink")],
       };
-      const shortLabels = { hf: "HuggingFace", modelscope: "ModelScope", github: "GitHub", paper: "arXiv", homepage: "主页" };
+      const shortLabels = { hf: "HuggingFace", modelscope: "ModelScope", github: "GitHub", paper: "arXiv", homepage: t("homepageShort") };
       const linkHtml = order
         .map(function (key) {
           const url = g.links[key];
@@ -1164,17 +1391,17 @@ function renderModels() {
         ((m.params || g.count > 1)
           ? '<p class="model-card__meta">' + (m.params ? esc(m.params) : "") +
             (m.params && g.count > 1 ? " · " : "") +
-            (g.count > 1 ? '<span class="mini-plural">' + g.count + " 个别名</span>" : "") + "</p>"
+            (g.count > 1 ? '<span class="mini-plural">' + t("aliases", { n: g.count }) + "</span>" : "") + "</p>"
           : "") +
         "</div>" +
         "</header>" +
         '<div class="model-card__who">' +
-        '<p class="model-card__org">' + esc(m.org || "未标注机构") + "</p>" +
+        '<p class="model-card__org">' + esc(L(m, "org") || t("noOrg")) + "</p>" +
         accessTag(access) +
         "</div>" +
         '<div class="model-card__benches">' + chips + "</div>" +
         '<footer class="model-card__links">' +
-        (linkHtml || '<span class="model-card__none">暂无公开入口</span>') +
+        (linkHtml || '<span class="model-card__none">' + t("noPublic") + "</span>") +
         "</footer></article>"
       );
     })
@@ -1190,10 +1417,10 @@ function renderSources() {
   }).filter(Boolean);
 
   const KIND = {
-    html: { label: "HTML 表格", glyph: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>' },
-    json: { label: "官方 JSON", glyph: '<path d="M8 4H7a3 3 0 0 0-3 3v3l-1 2 1 2v3a3 3 0 0 0 3 3h1M16 4h1a3 3 0 0 1 3 3v3l1 2-1 2v3a3 3 0 0 1-3 3h-1"/>' },
-    js: { label: "页面常量", glyph: '<path d="m9 8-4 4 4 4M15 8l4 4-4 4"/>' },
-    paper: { label: "论文表格", glyph: '<path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>' },
+    html: { label: t("k_html"), glyph: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>' },
+    json: { label: t("k_json"), glyph: '<path d="M8 4H7a3 3 0 0 0-3 3v3l-1 2 1 2v3a3 3 0 0 0 3 3h1M16 4h1a3 3 0 0 1 3 3v3l1 2-1 2v3a3 3 0 0 1-3 3h-1"/>' },
+    js: { label: t("k_js"), glyph: '<path d="m9 8-4 4 4 4M15 8l4 4-4 4"/>' },
+    paper: { label: t("k_paper"), glyph: '<path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>' },
   };
   const kindOf = function (bench) {
     const a = (bench.upstream && bench.upstream.adapter) || "";
@@ -1216,7 +1443,7 @@ function renderSources() {
           '<header class="source-card__head">' +
             '<span class="bench-card__dot"></span>' +
             '<h4 class="source-card__name">' + esc(bench.name) + "</h4>" +
-            '<span class="source-card__zh">' + esc(bench.nameZh) + "</span>" +
+            '<span class="source-card__zh">' + esc(L(bench, "category")) + "</span>" +
           "</header>" +
 
           '<div class="source-card__body">' +
@@ -1226,13 +1453,13 @@ function renderSources() {
               '<p class="source-card__adapter">' + esc((bench.upstream && bench.upstream.adapter) || "—") + "</p>" +
             "</div>" +
             '<span class="source-card__status' + (live ? " is-live" : " is-static") + '">' +
-              (live ? "自动同步" : "静态快照") + "</span>" +
+              (live ? t("autoSync") : t("staticSnap")) + "</span>" +
           "</div>" +
 
           '<dl class="source-card__dl">' +
-            "<div><dt>方向</dt><dd>" + esc(bench.domain || "—") + "</dd></div>" +
-            "<div><dt>同步日期</dt><dd>" + esc(bench.asOf || "—") + "</dd></div>" +
-            "<div><dt>细项</dt><dd>" + fmtInt((bench.views || []).reduce(function (n, v) { return n + v.rows.length; }, 0)) + " 条</dd></div>" +
+            "<div><dt>" + t("srcDomain") + "</dt><dd>" + esc(bench.domain || "—") + "</dd></div>" +
+            "<div><dt>" + t("srcDate") + "</dt><dd>" + esc(bench.asOf || "—") + "</dd></div>" +
+            "<div><dt>" + t("srcRows") + "</dt><dd>" + t("rowsN", { n: fmtInt((bench.views || []).reduce(function (n, v) { return n + v.rows.length; }, 0)) }) + "</dd></div>" +
           "</dl>" +
 
           (src ? '<a class="source-card__link" href="' + esc(src.url) + '" target="_blank" rel="noreferrer noopener">' +
@@ -1248,7 +1475,7 @@ function renderSources() {
       const bench = state.benches[b.id];
       return !(bench.upstream && bench.upstream.static) && !bench.freshness;
     }).length;
-    summary.textContent = ordered.length + " 个来源 · " + auto + " 个自动同步 · " + (ordered.length - auto) + " 个静态快照";
+    summary.textContent = t("srcSummary", { n: ordered.length, a: auto, s: ordered.length - auto });
   }
   collectReveals(host);
 }
@@ -1447,8 +1674,8 @@ function renderLivePill(checking) {
   if (!pill || !text || !state.manifest) return;
   pill.classList.toggle("is-checking", !!checking);
   text.textContent = checking
-    ? "正在检查更新…"
-    : "实时同步 · 数据更新于 " + timeAgo(state.manifest.generatedAt) + " · 每 6 小时抓取官方榜单";
+    ? t("checking")
+    : t("livePill", { t: timeAgo(state.manifest.generatedAt) });
 }
 
 function showToast(message, actionLabel, onAction) {
@@ -1467,7 +1694,7 @@ async function applyUpdate() {
   await loadData(Date.now());
   pendingUpdate = false;
   renderAll();
-  if (state.manifest.generatedAt !== before) showToast("榜单已更新到 " + stamp(state.manifest.generatedAt));
+  if (state.manifest.generatedAt !== before) showToast(t("updatedTo", { t: stamp(state.manifest.generatedAt) }));
 }
 
 async function checkForUpdate() {
@@ -1480,7 +1707,7 @@ async function checkForUpdate() {
     if (next.generatedAt && next.generatedAt !== state.manifest.generatedAt) {
       pendingUpdate = true;
       if (document.hidden) await applyUpdate();
-      else showToast("官方榜单有新数据", "立即刷新", function () { applyUpdate().catch(function () {}); });
+      else showToast(t("newData"), t("refreshNow"), function () { applyUpdate().catch(function () {}); });
     }
   } catch (err) {
     /* offline or mid-deploy: try again on the next tick */
@@ -1521,19 +1748,26 @@ function initNavState() {
   });
 }
 
-/* ------------------------------------------------------------------- boot -- */
-async function init() {
-  document.getElementById("model-filters").innerHTML = [["all", "全部"], ["open", "开源"], ["closed", "闭源"]]
+function renderModelFilters() {
+  document.getElementById("model-filters").innerHTML = [["all", t("all")], ["open", t("open")], ["closed", t("closed")]]
     .map(function (p) {
-      return '<button class="chip" type="button" data-model-access="' + p[0] + '" aria-pressed="' + (p[0] === "all") + '">' + p[1] + "</button>";
+      return '<button class="chip" type="button" data-model-access="' + p[0] + '" aria-pressed="' + (p[0] === state.modelAccess) + '">' + p[1] + "</button>";
     })
     .join("");
+}
+
+/* ------------------------------------------------------------------- boot -- */
+async function init() {
+  applyStatic();
+  const langBtn = document.getElementById("lang-toggle");
+  if (langBtn) langBtn.addEventListener("click", function () { setLang(isZh() ? "en" : "zh"); });
+  renderModelFilters();
 
   try {
     await loadData();
   } catch (err) {
     document.getElementById("bench-panel").innerHTML =
-      '<p class="empty">数据加载失败：' + esc(err.message) + "<br>如果你在本地打开，请先启动静态服务器（<code>npm run serve</code>）。</p>";
+      '<p class="empty">' + t("loadFail", { e: esc(err.message) }) + "</p>";
     return;
   }
 

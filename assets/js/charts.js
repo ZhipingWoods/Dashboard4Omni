@@ -70,7 +70,7 @@ export function radar(series, axes, opts) {
     })
     .join("");
   return (
-    '<svg class="radar" viewBox="0 0 260 236" role="img" aria-label="' + esc(o.aria || "能力雷达图") + '">' +
+    '<svg class="radar" viewBox="0 0 260 236" role="img" aria-label="' + esc(o.aria || "Skill radar") + '">' +
     rings + spokes + shapes + labels + "</svg>" +
     (series.length > 1
       ? '<ul class="radar__legend">' + series.map(function (s) {
@@ -106,10 +106,10 @@ export function donut(parts, opts) {
     .join("");
   return (
     '<div class="donut">' +
-    '<svg viewBox="0 0 140 140" role="img" aria-label="' + esc(o.aria || "占比环图") + '">' +
+    '<svg viewBox="0 0 140 140" role="img" aria-label="' + esc(o.aria || "Share donut") + '">' +
     '<circle r="' + R + '" cx="70" cy="70" fill="none" stroke="var(--mist)" stroke-width="20"/>' + arcs +
     '<text class="donut__total" x="70" y="66" text-anchor="middle">' + total + "</text>" +
-    '<text class="donut__unit" x="70" y="86" text-anchor="middle">' + esc(o.unit || "项") + "</text></svg>" +
+    '<text class="donut__unit" x="70" y="86" text-anchor="middle">' + esc(o.unit || "") + "</text></svg>" +
     '<ul class="donut__legend">' + legend + "</ul></div>"
   );
 }
@@ -161,7 +161,7 @@ export function iso3d(groups, opts) {
     .join("");
   return (
     '<div class="iso">' +
-    '<svg viewBox="0 0 ' + width + " " + (height + 70) + '" role="img" aria-label="' + esc(o.aria || "三维柱状图") + '">' +
+    '<svg viewBox="0 0 ' + width + " " + (height + 70) + '" role="img" aria-label="' + esc(o.aria || "3D bar chart") + '">' +
     axis + solids + labels + "</svg>" +
     (legend ? '<ul class="donut__legend">' + legend + "</ul>" : "") +
     "</div>"
@@ -181,7 +181,7 @@ export function ring(value, opts) {
   const R = 30, C = 2 * Math.PI * R;
   const dash = ((pct / 100) * C).toFixed(2);
   return (
-    '<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="' + esc(o.aria || pct + " 分") + '">' +
+    '<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="' + esc(o.aria || String(pct)) + '">' +
     '<circle class="ring__track" cx="40" cy="40" r="' + R + '" fill="none" stroke-width="7"/>' +
     '<circle class="ring__fill" cx="40" cy="40" r="' + R + '" fill="none" stroke-width="7" ' +
     'stroke-dasharray="' + dash + " " + (C - Number(dash)).toFixed(2) + '" ' +
@@ -210,7 +210,7 @@ export function curve(values, opts) {
   const last = pts[pts.length - 1] || [w - pad, h / 2];
   const first = pts[0] || [pad, h / 2];
   return (
-    '<svg class="curve" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.aria || "分数曲线") + '">' +
+    '<svg class="curve" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.aria || "Score curve") + '">' +
     '<path class="curve__area" d="' + d + " L" + last[0].toFixed(1) + " " + h + " L" + first[0].toFixed(1) + " " + h + ' Z"/>' +
     '<path class="curve__line" d="' + d + '"/>' +
     '<circle class="curve__dot" cx="' + first[0].toFixed(1) + '" cy="' + first[1].toFixed(1) + '" r="3"/>' +
@@ -237,7 +237,7 @@ export function histogram(values, opts) {
       const lo = min + (span * i) / bins;
       const hi = min + (span * (i + 1)) / bins;
       return '<span class="hist__bar" data-h="' + hpct.toFixed(1) + '" style="height:0" title="' +
-        lo.toFixed(digits) + "–" + hi.toFixed(digits) + "：" + c + ' 个模型"></span>';
+        lo.toFixed(digits) + "–" + hi.toFixed(digits) + ": " + c + " " + esc(o.unit || "") + '"></span>';
     })
     .join("");
   return (
@@ -287,7 +287,7 @@ export function dotMatrix(rows, cols, has, opts) {
       '<text class="dm__count" x="' + (labelW - 14) + '" y="' + (y + 4) + '" text-anchor="end">' + count + "</text>" +
       dots + "</g>";
   });
-  return '<svg class="dot-matrix" width="' + svgW + '" height="' + h + '" viewBox="0 0 ' + svgW + " " + h + '" role="img" aria-label="' + esc(o.aria || "模型与榜单覆盖矩阵") + '">' +
+  return '<svg class="dot-matrix" width="' + svgW + '" height="' + h + '" viewBox="0 0 ' + svgW + " " + h + '" role="img" aria-label="' + esc(o.aria || "Model × board coverage matrix") + '">' +
     heads + body + "</svg>";
 }
 
@@ -347,7 +347,7 @@ export function dumbbell(rows, opts) {
     })
     .join("");
 
-  return '<svg class="dumbbell" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(o.aria || "条件对比哑铃图") + '">' + grid + body + "</svg>";
+  return '<svg class="dumbbell" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(o.aria || "Condition dumbbell chart") + '">' + grid + body + "</svg>";
 }
 
 /** Compact ranked list for the empty corner of an overview card. */

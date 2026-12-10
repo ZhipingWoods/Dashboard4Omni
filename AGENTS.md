@@ -12,7 +12,8 @@ OmniBoard：一个静态的全模态模型评测看板。8 个榜单、236 条�
 2. **图表全部手写 SVG**，统一放在 `assets/js/charts.js`，每个函数返回 HTML 字符串。新增图表也放这里，保持零依赖。
 3. **数据只在脚本里改。** `data/benchmarks/*.json` 与 `data/models.json` 由 `scripts/` 生成；要修正数据就改适配器或 `scripts/model-overrides.mjs`，不要手改 JSON。
 4. **样式只用 token。** 颜色/间距/圆角/投影一律用 `assets/css/tokens.css` 里的变量，不要在组件里写裸 hex 或魔法 px。
-5. **动效必须尊重 `prefers-reduced-motion`**，且只解释变化，不做装饰。
+5. **双语：英文是默认字段，中文放 `*_zh`。** 数据里写 `label` + `label_zh`、`notes` + `notes_zh` 等；界面文案写进 `app.js` 的 `STR`（`key` + `key_zh`），用 `t(key)` 取；读数据字段用 `L(obj, "field")`；`index.html` 的静态文案用 `data-i18n` / `data-i18n-attr` 标记。不要在组件里硬编码中文。
+6. **动效必须尊重 `prefers-reduced-motion`**，且只解释变化，不做装饰。
 
 ## 文件地图
 

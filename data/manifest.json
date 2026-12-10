@@ -1,45 +1,53 @@
 {
-  "generatedAt": "2026-12-10T12:55:17.373Z",
-  "elapsedMs": 2062,
+  "generatedAt": "2026-12-10T13:44:42.034Z",
+  "elapsedMs": 4602,
   "benchmarks": [
     {
       "id": "daily-omni",
       "index": 1,
       "name": "Daily-Omni",
-      "nameZh": "全模态理解",
+      "category": "Omni-modal understanding",
+      "category_zh": "全模态理解",
       "domain": "Omni-modal Understanding",
-      "tagline": "音视频跨模态时序对齐与推理",
+      "tagline": "Temporal alignment and reasoning across audio and video",
+      "tagline_zh": "音视频跨模态时序对齐与推理",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/daily-omni.json",
       "views": [
         {
           "id": "omni-av",
-          "label": "全模态 · 视觉 + 音频",
+          "label": "Omni · visual + audio",
+          "label_zh": "全模态 · 视觉 + 音频",
           "rows": 22
         },
         {
           "id": "omni-visual",
-          "label": "全模态模型 · 仅视觉",
+          "label": "Omni models · visual only",
+          "label_zh": "全模态模型 · 仅视觉",
           "rows": 8
         },
         {
           "id": "omni-audio",
-          "label": "全模态模型 · 仅音频",
+          "label": "Omni models · audio only",
+          "label_zh": "全模态模型 · 仅音频",
           "rows": 4
         },
         {
           "id": "vision-only",
-          "label": "纯视觉模型",
+          "label": "Vision models",
+          "label_zh": "纯视觉模型",
           "rows": 6
         },
         {
           "id": "audio-only",
-          "label": "纯音频模型",
+          "label": "Audio models",
+          "label_zh": "纯音频模型",
           "rows": 2
         },
         {
           "id": "text-only",
-          "label": "纯文本模型",
+          "label": "Text-only models",
+          "label_zh": "纯文本模型",
           "rows": 3
         }
       ],
@@ -64,7 +72,8 @@
       },
       "source": {
         "type": "leaderboard",
-        "label": "官方榜单",
+        "label": "Official leaderboard",
+        "label_zh": "官方榜单",
         "url": "https://lliar-liar.github.io/Daily-Omni/#leaderboard"
       }
     },
@@ -72,15 +81,18 @@
       "id": "timelens",
       "index": 2,
       "name": "TimeLens-Bench",
-      "nameZh": "视频时序定位",
+      "category": "Video temporal grounding",
+      "category_zh": "视频时序定位",
       "domain": "Video Temporal Grounding",
-      "tagline": "视频时序定位 · 带质量校验的 VTG 基准",
+      "tagline": "Video temporal grounding with quality-checked data",
+      "tagline_zh": "视频时序定位 · 带质量校验的 VTG 基准",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/timelens.json",
       "views": [
         {
           "id": "all",
-          "label": "全部模型",
+          "label": "All models",
+          "label_zh": "全部模型",
           "rows": 24
         }
       ],
@@ -111,7 +123,8 @@
       },
       "source": {
         "type": "leaderboard",
-        "label": "官方榜单",
+        "label": "Official leaderboard",
+        "label_zh": "官方榜单",
         "url": "https://timelens-arc-lab.github.io/#leaderboard"
       }
     },
@@ -119,15 +132,18 @@
       "id": "mmau",
       "index": 3,
       "name": "MMAU",
-      "nameZh": "音频理解",
+      "category": "Audio understanding",
+      "category_zh": "音频理解",
       "domain": "Audio Understanding & Reasoning",
-      "tagline": "大规模多任务音频理解与推理",
+      "tagline": "Large-scale multi-task audio understanding and reasoning",
+      "tagline_zh": "大规模多任务音频理解与推理",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/mmau.json",
       "views": [
         {
           "id": "all",
-          "label": "全部模型",
+          "label": "All models",
+          "label_zh": "全部模型",
           "rows": 23
         }
       ],
@@ -153,7 +169,8 @@
       },
       "source": {
         "type": "leaderboard",
-        "label": "官方榜单",
+        "label": "Official leaderboard",
+        "label_zh": "官方榜单",
         "url": "https://mmaubench.github.io/#leaderboard"
       }
     },
@@ -161,15 +178,18 @@
       "id": "embspatial",
       "index": 4,
       "name": "EmbSpatial-Bench",
-      "nameZh": "具身空间理解",
+      "category": "Embodied spatial understanding",
+      "category_zh": "具身空间理解",
       "domain": "Embodied Spatial Understanding",
-      "tagline": "具身场景下的自我中心空间关系理解",
+      "tagline": "Egocentric spatial relations in embodied scenes",
+      "tagline_zh": "具身场景下的自我中心空间关系理解",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/embspatial.json",
       "views": [
         {
           "id": "all",
-          "label": "全部模型",
+          "label": "All models",
+          "label_zh": "全部模型",
           "rows": 13
         }
       ],
@@ -194,15 +214,18 @@
       "id": "worldsense",
       "index": 5,
       "name": "WorldSense",
-      "nameZh": "真实世界理解",
+      "category": "Real-world understanding",
+      "category_zh": "真实世界理解",
       "domain": "Real-world Omni Understanding",
-      "tagline": "真实场景下的音视频世界知识与常识推理",
+      "tagline": "World knowledge and commonsense from real audio-visual footage",
+      "tagline_zh": "真实场景下的音视频世界知识与常识推理",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/worldsense.json",
       "views": [
         {
           "id": "all",
-          "label": "全部领域",
+          "label": "All domains",
+          "label_zh": "全部领域",
           "rows": 30
         }
       ],
@@ -230,7 +253,8 @@
       },
       "source": {
         "type": "leaderboard",
-        "label": "官方榜单",
+        "label": "Official leaderboard",
+        "label_zh": "官方榜单",
         "url": "https://jaaackhongggg.github.io/WorldSense/#leaderboard"
       }
     },
@@ -238,20 +262,24 @@
       "id": "omnibench",
       "index": 6,
       "name": "OmniBench",
-      "nameZh": "三模态理解",
+      "category": "Tri-modal understanding",
+      "category_zh": "三模态理解",
       "domain": "Tri-modal (Image + Audio + Text) Understanding",
-      "tagline": "图像、音频、文本三种模态的联合理解",
+      "tagline": "Joint understanding of image, audio and text",
+      "tagline_zh": "图像、音频、文本三种模态的联合理解",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/omnibench.json",
       "views": [
         {
           "id": "conditions",
-          "label": "模态条件对比",
+          "label": "Input conditions",
+          "label_zh": "模态条件对比",
           "rows": 34
         },
         {
           "id": "tasks",
-          "label": "全模态任务细分",
+          "label": "Omni task breakdown",
+          "label_zh": "全模态任务细分",
           "rows": 14
         }
       ],
@@ -288,7 +316,8 @@
       },
       "source": {
         "type": "leaderboard",
-        "label": "官方榜单",
+        "label": "Official leaderboard",
+        "label_zh": "官方榜单",
         "url": "https://m-a-p.ai/OmniBench/#leaderboard"
       }
     },
@@ -296,15 +325,18 @@
       "id": "mmau-pro",
       "index": 7,
       "name": "MMAU-Pro",
-      "nameZh": "音频通用智能",
+      "category": "General audio intelligence",
+      "category_zh": "音频通用智能",
       "domain": "Audio General Intelligence",
-      "tagline": "MMAU 的升级版：更难的音频推理与专项能力",
+      "tagline": "The harder successor to MMAU: audio reasoning and specialist skills",
+      "tagline_zh": "MMAU 的升级版：更难的音频推理与专项能力",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/mmau-pro.json",
       "views": [
         {
           "id": "all",
-          "label": "全部能力",
+          "label": "All skills",
+          "label_zh": "全部能力",
           "rows": 34
         }
       ],
@@ -332,7 +364,8 @@
       },
       "source": {
         "type": "leaderboard",
-        "label": "官方榜单",
+        "label": "Official leaderboard",
+        "label_zh": "官方榜单",
         "url": "https://sonalkum.github.io/mmau-pro/#leaderboard"
       }
     },
@@ -340,15 +373,18 @@
       "id": "omnivideobench",
       "index": 8,
       "name": "OmniVideoBench",
-      "nameZh": "长视频音视频理解",
+      "category": "Long-video audio-visual understanding",
+      "category_zh": "长视频音视频理解",
       "domain": "Audio-Visual Long-Video Understanding",
-      "tagline": "把「看画面」和「听声音」同时推到长视频上",
+      "tagline": "Watching and listening at once, pushed to long videos",
+      "tagline_zh": "把「看画面」和「听声音」同时推到长视频上",
       "asOf": "2026-12-10",
       "file": "data/benchmarks/omnivideobench.json",
       "views": [
         {
           "id": "all",
-          "label": "全部时长",
+          "label": "All lengths",
+          "label_zh": "全部时长",
           "rows": 19
         }
       ],
@@ -372,7 +408,8 @@
       },
       "source": {
         "type": "leaderboard",
-        "label": "官方榜单",
+        "label": "Official leaderboard",
+        "label_zh": "官方榜单",
         "url": "https://omnivideobench.github.io/omnivideobench_home/#leaderboard"
       }
     }

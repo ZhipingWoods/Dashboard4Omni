@@ -15,18 +15,21 @@
 | `id` | string | ✓ | 榜单唯一标识（slug），与适配器 `meta.id` 一致 |
 | `index` | number | ✓ | 展示序号 1–8，决定 manifest 里的顺序 |
 | `name` | string | ✓ | 英文名，如 `Daily-Omni` |
-| `nameZh` | string | ✓ | 中文短标签，如 `全模态理解`，用于卡片右上角 |
+| `category` / `category_zh` | string | ✓ | 短分类标签，如 `Omni-modal understanding` / `全模态理解`，用于卡片右上角 |
 | `domain` | string | ✓ | 领域全称，显示在来源卡片 |
-| `tagline` | string | ✓ | 一句话定位 |
-| `description` | string | ✓ | 两句话介绍；前端只取第一句，见 `app.js` 的 `split("。")[0]` |
+| `tagline` / `tagline_zh` | string | ✓ | 一句话定位 |
+| `description` / `description_zh` | string | ✓ | 两句话介绍；前端只取第一句，见 `app.js` 的 `firstSentence()` |
 | `sources` | array | ✓ | 来源链接，见下表 |
 | `upstream` | object | ✓ | 抓取目标，见下表 |
-| `notes` | string[] | — | 口径备注，渲染在面板脚注 |
+| `notes` / `notes_zh` | string[] | — | 口径备注，渲染在面板脚注 |
 | `freshness` | object | — | 更新滞后标注，见下表 |
 | `primaryMetric` | object | ✓ | `{ key, label, unit }`，主指标 |
 | `views` | array | ✓ | 一张或多张表，见下节 |
 | `asOf` | string | ✓ | 数据日期（`YYYY-MM-DD`），由 sync 写入 |
 | `syncedAt` | string | ✓ | 同步时刻（ISO 8601），由 sync 写入 |
+
+> **双语约定**：英文是默认字段，页面默认显示英文；中文放在同名加 `_zh` 后缀的字段里（`category` / `category_zh`、`tagline` / `tagline_zh`、`description` / `description_zh`、`notes` / `notes_zh`，以及 `sources[].label_zh`、`upstream.note_zh`、`freshness.note_zh`、`views[].label_zh` / `subtitle_zh`、`columns[].label_zh` / `short_zh` / `group_zh`、模型注册表的 `org_zh` / `note_zh`）。英文本身就是英文时（如 `Speech`、`R1@0.3`）不必写 `_zh`，前端会回退到英文字段。
+
 
 ### `sources[]`
 

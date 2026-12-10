@@ -23,14 +23,17 @@ export async function run(ctx) { /* 抓取并归一化 */ return bench; }
 | `id` | string | ✓ | 榜单 slug，同时是输出文件名 `data/benchmarks/<id>.json` |
 | `index` | number | ✓ | 展示序号，决定 tab 顺序（现有 1–8） |
 | `name` | string | ✓ | 英文名 |
-| `nameZh` | string | ✓ | 中文短标签 |
+| `category` / `category_zh` | string | ✓ | 英文 / 中文短分类标签 |
 | `domain` | string | ✓ | 领域全称 |
-| `tagline` | string | ✓ | 一句话定位 |
+| `tagline` / `tagline_zh` | string | ✓ | 一句话定位（英 / 中） |
 | `description` | string | ✓ | 介绍；前端只渲染第一句，注意把核心信息放在句号前 |
 | `sources` | array | ✓ | `{ type, label, url }`，`type` 取 `homepage` / `leaderboard` / `paper` / `code` / `dataset` |
 | `upstream` | object | ✓ | `{ url, adapter, note?, static? }` |
 | `notes` | string[] | — | 口径备注 |
-| `freshness` | object | — | `{ level, note }`，上游停滞时必填 |
+| `freshness` | object | — | `{ level, note, note_zh }`，上游停滞时必填 |
+
+> **双语约定**：英文是默认字段，页面默认显示英文；中文放在同名加 `_zh` 后缀的字段里（`category` / `category_zh`、`tagline` / `tagline_zh`、`description` / `description_zh`、`notes` / `notes_zh`，以及 `sources[].label_zh`、`upstream.note_zh`、`freshness.note_zh`、`views[].label_zh` / `subtitle_zh`、`columns[].label_zh` / `short_zh` / `group_zh`、模型注册表的 `org_zh` / `note_zh`）。英文本身就是英文时（如 `Speech`、`R1@0.3`）不必写 `_zh`，前端会回退到英文字段。
+
 
 > 这些字段会**原样**写进 JSON，所以别在 `meta` 里放函数或循环引用。
 
@@ -91,12 +94,15 @@ export const meta = {
   id: "my-bench",
   index: 9,
   name: "MyBench",
-  nameZh: "视觉推理",
+  category: "Visual reasoning",
+  category_zh: "视觉推理",
   domain: "Visual Reasoning",
-  tagline: "一句话定位",
-  description: "一句话介绍。第二句也会写，但页面上只显示到第一个句号。",
+  tagline: "One-line positioning",
+  tagline_zh: "一句话定位",
+  description: "One-sentence intro. A second sentence is fine, but the page shows only the first.",
+  description_zh: "一句话介绍。第二句也会写，但页面上只显示到第一个句号。",
   sources: [
-    { type: "leaderboard", label: "官方榜单", url: "https://example.com/#leaderboard" },
+    { type: "leaderboard", label: "Official leaderboard", label_zh: "官方榜单", url: "https://example.com/#leaderboard" },
   ],
   upstream: { url: "https://example.com/", adapter: "my-bench" },
 };

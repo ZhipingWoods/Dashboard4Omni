@@ -870,3 +870,13 @@ tr.is-open .row-toggle .ico { transform: rotate(180deg); }
   .spark-cols { gap: 5px; }
   .live-pill { font-size: 12px; }
 }
+
+/* language switch: a quiet pill next to the sync stamp */
+.lang-toggle {
+  height: 36px; min-width: 52px; padding: 0 14px; border-radius: var(--radius-pill); white-space: nowrap; flex: 0 0 auto;
+  border: 1px solid var(--border); background: var(--paper); color: var(--ink);
+  font-size: var(--text-caption); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.lang-toggle:hover { border-color: var(--ink); }
+@media (max-width: 560px) { .nav__actions .btn--primary { display: none; } }
+.panel__title .tag { font-family: var(--font-sans); }

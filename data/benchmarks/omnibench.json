@@ -2,19 +2,24 @@
   "id": "omnibench",
   "index": 6,
   "name": "OmniBench",
-  "nameZh": "三模态理解",
+  "category": "Tri-modal understanding",
+  "category_zh": "三模态理解",
   "domain": "Tri-modal (Image + Audio + Text) Understanding",
-  "tagline": "图像、音频、文本三种模态的联合理解",
-  "description": "OmniBench 由 m-a-p 与中山大学等机构提出，专门评测模型「同时看图和听声音」的能力。同一批题目在四种输入条件下各跑一遍：图像+音频、文本+图像、文本+音频、文本+图像+音频，因此可以直接读出「加回一种模态到底涨了多少」。",
+  "tagline": "Joint understanding of image, audio and text",
+  "tagline_zh": "图像、音频、文本三种模态的联合理解",
+  "description": "OmniBench, from m-a-p, Sun Yat-sen University and others, tests whether a model can look at an image and listen to audio at the same time. The same questions run under four input conditions (image + audio, text + image, text + audio, text + image + audio), so you can read off how much adding a modality back is worth.",
+  "description_zh": "OmniBench 由 m-a-p 与中山大学等机构提出，专门评测模型「同时看图和听声音」的能力。同一批题目在四种输入条件下各跑一遍：图像+音频、文本+图像、文本+音频、文本+图像+音频，因此可以直接读出「加回一种模态到底涨了多少」。",
   "sources": [
     {
       "type": "homepage",
-      "label": "项目主页",
+      "label": "Project page",
+      "label_zh": "项目主页",
       "url": "https://m-a-p.ai/OmniBench/"
     },
     {
       "type": "leaderboard",
-      "label": "官方榜单",
+      "label": "Official leaderboard",
+      "label_zh": "官方榜单",
       "url": "https://m-a-p.ai/OmniBench/#leaderboard"
     },
     {
@@ -31,9 +36,14 @@
   "upstream": {
     "url": "https://m-a-p.ai/OmniBench/leaderboard_data.json",
     "adapter": "omnibench",
-    "note": "官方榜单以 JSON 提供（含四种模态条件的分项成绩）"
+    "note": "The official leaderboard is JSON, with per-condition scores for all four input conditions",
+    "note_zh": "官方榜单以 JSON 提供（含四种模态条件的分项成绩）"
   },
   "notes": [
+    "Reporting is incomplete: only some models have scores under all four conditions; missing cells show “—”.",
+    "OLM = Omni-Language Model (native audio); VLM + ALM = a vision model chained with an audio model, a different setup."
+  ],
+  "notes_zh": [
     "各条件的上报并不完整：只有部分模型同时给出四种条件的成绩，缺失项显示为「—」。",
     "OLM = Omni-Language Model（原生支持音频），VLM/ALM 组合 = 视觉模型 + 音频模型拼接，接入方式不同。"
   ],
@@ -45,37 +55,51 @@
   "views": [
     {
       "id": "conditions",
-      "label": "模态条件对比",
-      "subtitle": "四种输入条件下的总成绩",
+      "label": "Input conditions",
+      "label_zh": "模态条件对比",
+      "subtitle": "Overall score under four input conditions",
+      "subtitle_zh": "四种输入条件下的总成绩",
       "digits": 2,
       "primary": "full",
       "columns": [
         {
           "key": "full",
-          "label": "图像 + 音频（全模态）",
-          "short": "全模态",
-          "group": "输入模态",
+          "label": "Image + audio (omni)",
+          "short": "Omni",
+          "label_zh": "图像 + 音频（全模态）",
+          "short_zh": "全模态",
+          "group": "Input modality",
+          "group_zh": "输入模态",
           "primary": true
         },
         {
           "key": "textual-image",
-          "label": "文本 + 图像",
-          "short": "文本+图像",
-          "group": "输入模态",
+          "label": "Text + image",
+          "short": "Text+Img",
+          "label_zh": "文本 + 图像",
+          "short_zh": "文本+图像",
+          "group": "Input modality",
+          "group_zh": "输入模态",
           "primary": false
         },
         {
           "key": "textual-audio",
-          "label": "文本 + 音频",
-          "short": "文本+音频",
-          "group": "输入模态",
+          "label": "Text + audio",
+          "short": "Text+Aud",
+          "label_zh": "文本 + 音频",
+          "short_zh": "文本+音频",
+          "group": "Input modality",
+          "group_zh": "输入模态",
           "primary": false
         },
         {
           "key": "textual-full",
-          "label": "文本 + 图像 + 音频",
-          "short": "文本+全模态",
-          "group": "输入模态",
+          "label": "Text + image + audio",
+          "short": "Text+Omni",
+          "label_zh": "文本 + 图像 + 音频",
+          "short_zh": "文本+全模态",
+          "group": "Input modality",
+          "group_zh": "输入模态",
           "primary": false
         }
       ],
@@ -522,7 +546,7 @@
           },
           "extra": {
             "params": "8B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -551,7 +575,7 @@
           },
           "extra": {
             "params": "13B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -580,7 +604,7 @@
           },
           "extra": {
             "params": "34B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -608,7 +632,7 @@
             "overall": null
           },
           "extra": {
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -637,7 +661,7 @@
           },
           "extra": {
             "params": "7B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -665,7 +689,7 @@
             "overall": null
           },
           "extra": {
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -693,7 +717,7 @@
             "overall": null
           },
           "extra": {
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -721,7 +745,7 @@
             "overall": null
           },
           "extra": {
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -749,7 +773,7 @@
             "overall": null
           },
           "extra": {
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -778,7 +802,7 @@
           },
           "extra": {
             "params": "8B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -807,7 +831,7 @@
           },
           "extra": {
             "params": "2B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -836,7 +860,7 @@
           },
           "extra": {
             "params": "8B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -865,7 +889,7 @@
           },
           "extra": {
             "params": "26B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -894,7 +918,7 @@
           },
           "extra": {
             "params": "40B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -923,7 +947,7 @@
           },
           "extra": {
             "params": "0.5B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -952,7 +976,7 @@
           },
           "extra": {
             "params": "7B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -981,7 +1005,7 @@
           },
           "extra": {
             "params": "8B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -1010,7 +1034,7 @@
           },
           "extra": {
             "params": "2B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -1039,7 +1063,7 @@
           },
           "extra": {
             "params": "7B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -1068,7 +1092,7 @@
           },
           "extra": {
             "params": "7B",
-            "kind": "VLM / ALM 组合",
+            "kind": "VLM + ALM pipeline",
             "date": "2024-09-22",
             "upstreamLink": "https://arxiv.org/abs/2409.15272"
           }
@@ -1078,8 +1102,10 @@
     },
     {
       "id": "tasks",
-      "label": "全模态任务细分",
-      "subtitle": "图像 + 音频条件下的 11 类任务",
+      "label": "Omni task breakdown",
+      "label_zh": "全模态任务细分",
+      "subtitle": "11 task types under image + audio",
+      "subtitle_zh": "图像 + 音频条件下的 11 类任务",
       "digits": 2,
       "primary": "overall",
       "columns": [
@@ -1087,73 +1113,85 @@
           "key": "speech",
           "label": "Speech",
           "short": "Speech",
-          "group": "音频感知"
+          "group": "Audio perception",
+          "group_zh": "音频感知"
         },
         {
           "key": "sound-event",
           "label": "Sound Event",
           "short": "Sound Event",
-          "group": "音频感知"
+          "group": "Audio perception",
+          "group_zh": "音频感知"
         },
         {
           "key": "music",
           "label": "Music",
           "short": "Music",
-          "group": "音频感知"
+          "group": "Audio perception",
+          "group_zh": "音频感知"
         },
         {
           "key": "action-and-activity",
           "label": "Action & Activity",
           "short": "Action & Activity",
-          "group": "视觉理解"
+          "group": "Visual understanding",
+          "group_zh": "视觉理解"
         },
         {
           "key": "story-description",
           "label": "Story Description",
           "short": "Story Description",
-          "group": "视觉理解"
+          "group": "Visual understanding",
+          "group_zh": "视觉理解"
         },
         {
           "key": "plot-inference",
           "label": "Plot Inference",
           "short": "Plot Inference",
-          "group": "视觉理解"
+          "group": "Visual understanding",
+          "group_zh": "视觉理解"
         },
         {
           "key": "object-identification-and-description",
           "label": "Object Identification",
           "short": "Object Identification",
-          "group": "细节感知"
+          "group": "Fine-grained perception",
+          "group_zh": "细节感知"
         },
         {
           "key": "contextual-and-environmental-questions",
           "label": "Contextual & Environmental",
           "short": "Contextual & Environmental",
-          "group": "细节感知"
+          "group": "Fine-grained perception",
+          "group_zh": "细节感知"
         },
         {
           "key": "identity-and-relationship",
           "label": "Identity & Relationship",
           "short": "Identity & Relationship",
-          "group": "细节感知"
+          "group": "Fine-grained perception",
+          "group_zh": "细节感知"
         },
         {
           "key": "text-and-symbols",
           "label": "Text & Symbols",
           "short": "Text & Symbols",
-          "group": "细节感知"
+          "group": "Fine-grained perception",
+          "group_zh": "细节感知"
         },
         {
           "key": "count-and-quantity",
           "label": "Count & Quantity",
           "short": "Count & Quantity",
-          "group": "细节感知"
+          "group": "Fine-grained perception",
+          "group_zh": "细节感知"
         },
         {
           "key": "overall",
           "label": "Overall",
           "short": "Overall",
-          "group": "总分",
+          "group": "Overall",
+          "group_zh": "总分",
           "primary": true
         }
       ],
@@ -1581,5 +1619,5 @@
     }
   ],
   "asOf": "2026-12-10",
-  "syncedAt": "2026-12-10T12:55:17.373Z"
+  "syncedAt": "2026-12-10T13:44:42.034Z"
 }

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OmniBoard · 全模态模型评测看板</title>
-<meta name="description" content="把 8 个全模态评测榜单收进同一页：Daily-Omni、TimeLens-Bench、MMAU、EmbSpatial-Bench、WorldSense、OmniBench、MMAU-Pro、OmniVideoBench。数据来自官方发布，附权重、代码与数据入口。">
+<title>OmniBoard · Omni-modal Model Leaderboards</title>
+<meta name="description" content="Eight omni-modal benchmarks on one page: Daily-Omni, TimeLens-Bench, MMAU, EmbSpatial-Bench, WorldSense, OmniBench, MMAU-Pro and OmniVideoBench. Scores from the official releases, with weights, code and data linked.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OmniBoard · 全模态模型评测看板">
-<meta property="og:description" content="八个全模态评测榜单，一册 Atlas。">
+<meta property="og:title" content="OmniBoard · Omni-modal Model Leaderboards">
+<meta property="og:description" content="Eight omni-modal leaderboards, one Atlas.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2317191c'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
-<a class="skip-link" href="#main">跳到主内容</a>
+<a class="skip-link" href="#main" data-i18n="s_skip">Skip to main content</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -35,18 +35,19 @@
       </span>
       <span class="brand__text">OmniBoard</span>
     </a>
-    <nav class="nav__links" aria-label="主导航">
-      <a href="#overview">总览</a>
-      <a href="#leaderboards">榜单</a>
-      <a href="#models">模型</a>
-      <a href="#method">方法</a>
+    <nav class="nav__links" aria-label="Main" data-i18n-attr="aria-label:s_mainNav">
+      <a href="#overview" data-i18n="s_navOverview">Overview</a>
+      <a href="#leaderboards" data-i18n="s_navBoards">Boards</a>
+      <a href="#models" data-i18n="s_navModels">Models</a>
+      <a href="#method" data-i18n="s_navMethod">Method</a>
     </nav>
     <div class="nav__actions">
-      <span class="nav__sync" id="nav-sync">同步中…</span>
+      <span class="nav__sync" id="nav-sync">Syncing…</span>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换到中文">中文</button>
       <a class="btn btn--ghost btn--sm" id="repo-link" href="https://github.com/" target="_blank" rel="noreferrer">
-        <svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>源码
+        <svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="s_source">Source</span>
       </a>
-      <a class="btn btn--primary btn--sm" href="#leaderboards">进入看板</a>
+      <a class="btn btn--primary btn--sm" href="#leaderboards" data-i18n="s_enter">Open board</a>
     </div>
   </div>
 </header>
@@ -54,41 +55,41 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="c">
-      <p class="live-pill" id="live-pill"><span class="live-pill__dot" aria-hidden="true"></span><span id="live-pill-text">实时同步 · 每 6 小时抓取官方榜单</span></p>
+      <p class="live-pill" id="live-pill"><span class="live-pill__dot" aria-hidden="true"></span><span id="live-pill-text">Live · official boards fetched every 6 h</span></p>
       <p class="eyebrow">OMNI-MODAL · OPEN LEADERBOARD</p>
-      <h1 class="hero__title">八个榜单，<br>一册 <em>Atlas</em>。</h1>
+      <h1 class="hero__title" data-i18n="s_heroTitle">Eight boards,<br>one <em>Atlas</em>.</h1>
       <p class="hero__lede" id="hero-lede">
-        把 Daily-Omni、TimeLens-Bench、MMAU、EmbSpatial-Bench 等公开榜单收进同一页，
-        每条成绩都来自官方发布，并为模型附上权重、代码与数据入口。
+        Daily-Omni, TimeLens-Bench, MMAU, EmbSpatial-Bench and more on one page. Every score
+        comes from the official release, with weights, code and data linked for each model.
       </p>
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#leaderboards">查看榜单</a>
-        <a class="btn btn--ghost" href="#method">数据从哪来</a>
+        <a class="btn btn--primary" href="#leaderboards" data-i18n="s_ctaBoards">View the boards</a>
+        <a class="btn btn--ghost" href="#method" data-i18n="s_ctaData">Where the data comes from</a>
       </div>
 
       <div class="collage">
-        <article class="artifact artifact--table" id="hero-top" aria-label="榜首前三名"></article>
+        <article class="artifact artifact--table" id="hero-top" aria-label="Top three" data-i18n-attr="aria-label:s_aTop3"></article>
 
-        <dl class="artifact artifact--stats" id="hero-stats" aria-label="看板概览"></dl>
+        <dl class="artifact artifact--stats" id="hero-stats" aria-label="At a glance" data-i18n-attr="aria-label:s_aStats"></dl>
 
-        <article class="artifact artifact--chart" id="hero-boards" aria-label="各榜单榜首分数"></article>
+        <article class="artifact artifact--chart" id="hero-boards" aria-label="Leader score per board" data-i18n-attr="aria-label:s_aBoards"></article>
       </div>
     </div>
   </section>
 
   <div class="ticker-band">
-    <div class="ticker c" id="ticker" aria-label="各榜单当前第一名"></div>
+    <div class="ticker c" id="ticker" aria-label="Current leader of each board" data-i18n-attr="aria-label:s_aTicker"></div>
   </div>
 
   <section class="section section--white" id="overview">
     <div class="c">
       <header class="section__head" data-reveal>
         <p class="eyebrow">01 — Overview</p>
-        <h2 class="section__title" id="overview-title">各方向，一张总览</h2>
-        <p class="section__desc">收录条目、榜首与全场分布。</p>
+        <h2 class="section__title" id="overview-title">Every direction, one overview</h2>
+        <p class="section__desc" data-i18n="s_ovDesc">Entries, leaders and the spread of each board.</p>
       </header>
       <div class="overview" id="overview-grid"></div>
-      <figure class="figure-card" id="ablation" aria-label="Daily-Omni 模态消融三维对比"></figure>
+      <figure class="figure-card" id="ablation" aria-label="Daily-Omni modality ablation" data-i18n-attr="aria-label:s_aAbl"></figure>
     </div>
   </section>
 
@@ -96,10 +97,10 @@
     <div class="c">
       <header class="section__head" data-reveal>
         <p class="eyebrow">02 — Leaderboards</p>
-        <h2 class="section__title">榜单</h2>
-        <p class="section__desc">默认按主指标降序；可切表格看全部指标。</p>
+        <h2 class="section__title" data-i18n="s_lbTitle">Leaderboards</h2>
+        <p class="section__desc" data-i18n="s_lbDesc">Sorted by the primary metric; switch to the table for every metric.</p>
       </header>
-      <div class="tabs" id="bench-tabs" role="tablist" aria-label="榜单切换"></div>
+      <div class="tabs" id="bench-tabs" role="tablist" aria-label="Boards" data-i18n-attr="aria-label:s_aTabs"></div>
       <div class="panel" id="bench-panel" role="tabpanel" aria-live="polite"></div>
     </div>
   </section>
@@ -108,21 +109,21 @@
     <div class="c">
       <header class="section__head" data-reveal>
         <p class="eyebrow">03 — Models</p>
-        <h2 class="section__title">模型</h2>
-        <p class="section__desc">按上榜次数、机构或名称查找。</p>
+        <h2 class="section__title" data-i18n="s_mdTitle">Models</h2>
+        <p class="section__desc" data-i18n="s_mdDesc">Find models by board count, organisation or name.</p>
       </header>
       <div id="model-analysis"></div>
       <div class="toolbar" id="model-toolbar">
         <label class="field field--search">
           <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
-          <input id="model-search" type="search" placeholder="搜索模型、机构或榜单…" autocomplete="off" aria-label="搜索模型">
+          <input id="model-search" type="search" placeholder="Search models, orgs or boards…" autocomplete="off" aria-label="Search models" data-i18n-attr="placeholder:s_searchPh,aria-label:s_searchAria">
         </label>
-        <div class="chips" id="model-filters" role="group" aria-label="按可见性筛选"></div>
+        <div class="chips" id="model-filters" role="group" aria-label="Filter by access" data-i18n-attr="aria-label:s_aAccess"></div>
         <p class="toolbar__count" id="model-count" aria-live="polite"></p>
       </div>
       <div class="models" id="models-grid"></div>
-      <p class="empty" id="models-empty" hidden>没有匹配的模型，换个关键词试试。</p>
-      <nav class="pager-wrap" id="model-pager" aria-label="模型分页"></nav>
+      <p class="empty" id="models-empty" hidden data-i18n="s_noMatch">No matching models. Try another keyword.</p>
+      <nav class="pager-wrap" id="model-pager" aria-label="Model pages" data-i18n-attr="aria-label:s_aPager"></nav>
     </div>
   </section>
 
@@ -130,41 +131,41 @@
     <div class="c">
       <header class="section__head" data-reveal>
         <p class="eyebrow">04 — Method</p>
-        <h2 class="section__title">数据是怎么来的</h2>
-        <p class="section__desc">分数全部取自各基准的官方发布，脚本只做搬运。</p>
+        <h2 class="section__title" data-i18n="s_meTitle">How the data gets here</h2>
+        <p class="section__desc" data-i18n="s_meDesc">Every score is taken from the official release; the scripts only carry it over.</p>
       </header>
 
       <div class="method">
         <article class="note-card" data-reveal style="--i:0">
-          <p class="note-card__label">自动同步</p>
-          <h3 class="note-card__title">八个适配器，各读各的源头</h3>
-          <p class="note-card__body">HTML 表格（Daily-Omni、WorldSense、EmbSpatial-Bench）、页面常量（TimeLens-Bench）、官方 JSON（MMAU、OmniBench、MMAU-Pro、OmniVideoBench）。</p>
-          <a class="text-link" href="#method">同步流程<span aria-hidden="true">→</span></a>
+          <p class="note-card__label" data-i18n="s_n1Label">Auto-sync</p>
+          <h3 class="note-card__title" data-i18n="s_n1Title">Eight adapters, each reading its own source</h3>
+          <p class="note-card__body" data-i18n="s_n1Body">HTML tables (Daily-Omni, WorldSense, EmbSpatial-Bench), a page constant (TimeLens-Bench) and official JSON (MMAU, OmniBench, MMAU-Pro, OmniVideoBench).</p>
+          <a class="text-link" href="#method"><span data-i18n="s_n1Link">Sync pipeline</span><span aria-hidden="true">→</span></a>
         </article>
         <article class="note-card" data-reveal style="--i:1">
-          <p class="note-card__label">链接校验</p>
-          <h3 class="note-card__title">入口不靠猜</h3>
-          <p class="note-card__body">先按名称检索官方仓库，再逐个做存在性校验；404 的链接不会进入页面，每次同步都重跑一遍。</p>
-          <a class="text-link" href="#method">校验规则<span aria-hidden="true">→</span></a>
+          <p class="note-card__label" data-i18n="s_n2Label">Link checks</p>
+          <h3 class="note-card__title" data-i18n="s_n2Title">Links are not guessed</h3>
+          <p class="note-card__body" data-i18n="s_n2Body">Official repositories are looked up by name, then each link is checked. A 404 never reaches the page, and the check reruns on every sync.</p>
+          <a class="text-link" href="#method"><span data-i18n="s_n2Link">Check rules</span><span aria-hidden="true">→</span></a>
         </article>
         <article class="note-card" data-reveal style="--i:2">
-          <p class="note-card__label">口径</p>
-          <h3 class="note-card__title">不造综合分</h3>
-          <p class="note-card__body">不同基准的任务与难度差异极大，本看板只提供同榜内排名与上榜数量，不做跨榜加权。</p>
-          <a class="text-link" href="#method">口径说明<span aria-hidden="true">→</span></a>
+          <p class="note-card__label" data-i18n="s_n3Label">Scope</p>
+          <h3 class="note-card__title" data-i18n="s_n3Title">No composite score</h3>
+          <p class="note-card__body" data-i18n="s_n3Body">Benchmarks differ too much in task and difficulty. This board only ranks within a board and counts appearances; it never weights across boards.</p>
+          <a class="text-link" href="#method"><span data-i18n="s_n3Link">About scope</span><span aria-hidden="true">→</span></a>
         </article>
       </div>
 
       <aside class="accent-card" data-reveal>
-        <p class="accent-card__label">一次说明</p>
-        <h3 class="accent-card__title">分数只做搬运，不做解释</h3>
-        <p class="accent-card__body">精度与官方一致，不补零、不四舍五入；基线行（随机猜测、人类上界）留在表尾；更新滞后的榜单一律在页面上明示。</p>
+        <p class="accent-card__label" data-i18n="s_acLabel">One note</p>
+        <h3 class="accent-card__title" data-i18n="s_acTitle">Scores are carried over, not interpreted</h3>
+        <p class="accent-card__body" data-i18n="s_acBody">Precision matches the official release: no padding, no rounding. Baseline rows (random guess, human ceiling) stay at the bottom, and boards that lag behind are flagged on the page.</p>
         <p class="accent-card__meta">License · Code MIT / Leaderboard data © respective authors</p>
       </aside>
 
       <div class="sources" data-reveal>
         <div class="sources__head">
-          <h3 class="sources__title">上游来源</h3>
+          <h3 class="sources__title" data-i18n="s_srcTitle">Upstream sources</h3>
           <p class="sources__sub" id="sources-summary"></p>
         </div>
         <div class="source-grid" id="source-rows"></div>
@@ -178,16 +179,16 @@
   <div class="c footer__inner">
     <div>
       <p class="footer__brand">OmniBoard</p>
-      <p class="footer__note">一个只做搬运的全模态评测看板。分数版权归各基准作者所有，模型名称与商标归各机构所有。</p>
+      <p class="footer__note" data-i18n="s_footNote">An omni-modal leaderboard that only carries scores over. Scores belong to each benchmark's authors; model names and trademarks belong to their organisations.</p>
     </div>
     <div class="footer__meta">
       <p id="footer-sync">—</p>
-      <p><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a> · <a href="#method">数据来源</a> · <a href="README.md">README</a></p>
+      <p><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a> · <a href="#method" data-i18n="s_footData">Data sources</a> · <a href="README.md">README</a></p>
     </div>
   </div>
 </footer>
 
-<noscript><p class="noscript">这个看板需要 JavaScript 才能加载榜单数据。</p></noscript>
+<noscript><p class="noscript">This board needs JavaScript to load the leaderboard data. 这个看板需要 JavaScript 才能加载榜单数据。</p></noscript>
 <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
