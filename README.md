@@ -40,6 +40,7 @@
 
 ## 特性
 
+- **中英双语**：默认英文，导航栏一键切换中文（记住选择，也可用 `?lang=zh` / `?lang=en` 直达）。中文统一存放在 `*_zh` 字段与 `app.js` 的 `STR` 表里。
 - **图表优先**：条形、环形、雷达、哑铃、直方图、点阵矩阵、径向环、无轴曲线共 8 种图，全部手写 SVG，零图表库。
 - **分榜单多视图**：Daily-Omni 的 6 张模态消融表、OmniBench 的 4 种输入条件可切换。
 - **动效克制**：数字滚动、条形从零生长、区块入场、榜单切换交叉过渡、首屏折线自绘；全部受 `prefers-reduced-motion` 约束。
@@ -80,11 +81,11 @@ index.html                              静态站点 → GitHub Pages
   "id": "daily-omni",
   "name": "Daily-Omni",
   "primaryMetric": { "key": "avg", "label": "Avg accuracy", "unit": "%" },
-  "sources": [{ "type": "leaderboard", "label": "官方榜单", "url": "..." }],
+  "sources": [{ "type": "leaderboard", "label": "Official leaderboard", "label_zh": "官方榜单", "url": "..." }],
   "freshness": { "level": "lagging", "note": "..." },     // 可选：标注更新滞后
   "views": [{                                              // 一个榜单可有多张表
-    "id": "omni-av", "label": "全模态 · 视觉 + 音频", "digits": 2, "primary": "avg",
-    "columns": [{ "key": "avg", "label": "Avg", "short": "Avg", "group": "总分", "primary": true }],
+    "id": "omni-av", "label": "Omni · visual + audio", "label_zh": "全模态 · 视觉 + 音频", "digits": 2, "primary": "avg",
+    "columns": [{ "key": "avg", "label": "Avg", "short": "Avg", "group": "Overall", "group_zh": "总分", "primary": true }],
     "rows": [{ "id": "abot-omni-preview", "name": "…", "access": "closed",
                "values": { "avg": 88.39 }, "rank": 1, "baseline": false }]
   }]

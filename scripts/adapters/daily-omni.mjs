@@ -5,45 +5,53 @@ export const meta = {
   id: "daily-omni",
   index: 1,
   name: "Daily-Omni",
-  nameZh: "全模态理解",
+  category: "Omni-modal understanding",
+  category_zh: "全模态理解",
   domain: "Omni-modal Understanding",
-  tagline: "音视频跨模态时序对齐与推理",
+  tagline: "Temporal alignment and reasoning across audio and video",
+  tagline_zh: "音视频跨模态时序对齐与推理",
   description:
+    "Daily-Omni targets everyday videos where seeing and hearing happen at once. It tests whether a model can align audio events with visual events on a shared timeline, then compare, use context, order events, infer and reason. The random-guess baseline is 25%.",
+  description_zh:
     "Daily-Omni 面向日常视频中「看 + 听」同时发生的场景，评测模型能否在时间轴上对齐音频事件与视觉事件，并完成比较、上下文理解、事件顺序、推断与推理。随机猜测基线为 25%。",
   sources: [
-    { type: "homepage", label: "项目主页", url: "https://lliar-liar.github.io/Daily-Omni/" },
-    { type: "leaderboard", label: "官方榜单", url: "https://lliar-liar.github.io/Daily-Omni/#leaderboard" },
+    { type: "homepage", label: "Project page", label_zh: "项目主页", url: "https://lliar-liar.github.io/Daily-Omni/" },
+    { type: "leaderboard", label: "Official leaderboard", label_zh: "官方榜单", url: "https://lliar-liar.github.io/Daily-Omni/#leaderboard" },
     { type: "paper", label: "arXiv 2505.17862", url: "https://arxiv.org/abs/2505.17862" },
     { type: "code", label: "GitHub", url: "https://github.com/lliar-liar/Daily-Omni" },
   ],
   upstream: { url: "https://lliar-liar.github.io/Daily-Omni/", adapter: "daily-omni" },
   notes: [
+    "Random-guess accuracy is 25%.",
+    "The omni-modal view requires visual and audio input together; the other views are the official modality ablations.",
+  ],
+  notes_zh: [
     "随机猜测准确率为 25%。",
     "「全模态」视图要求模型同时使用视觉与音频输入；其余视图为官方提供的模态消融。",
   ],
 };
 
 const DIMS = [
-  { key: "avAlign", label: "AV Align", short: "AV", group: "能力维度" },
-  { key: "comparison", label: "Comparison", short: "Comp", group: "能力维度" },
-  { key: "context", label: "Context", short: "Ctx", group: "能力维度" },
-  { key: "eventSeq", label: "Event Seq", short: "Evt", group: "能力维度" },
-  { key: "inference", label: "Inference", short: "Infer", group: "能力维度" },
-  { key: "reasoning", label: "Reasoning", short: "Reas", group: "能力维度" },
+  { key: "avAlign", label: "AV Align", short: "AV", group: "Skill", group_zh: "能力维度" },
+  { key: "comparison", label: "Comparison", short: "Comp", group: "Skill", group_zh: "能力维度" },
+  { key: "context", label: "Context", short: "Ctx", group: "Skill", group_zh: "能力维度" },
+  { key: "eventSeq", label: "Event Seq", short: "Evt", group: "Skill", group_zh: "能力维度" },
+  { key: "inference", label: "Inference", short: "Infer", group: "Skill", group_zh: "能力维度" },
+  { key: "reasoning", label: "Reasoning", short: "Reas", group: "Skill", group_zh: "能力维度" },
 ];
 const DURATIONS = [
-  { key: "dur30", label: "30s", short: "30s", group: "视频时长" },
-  { key: "dur60", label: "60s", short: "60s", group: "视频时长" },
+  { key: "dur30", label: "30s", short: "30s", group: "Video length", group_zh: "视频时长" },
+  { key: "dur60", label: "60s", short: "60s", group: "Video length", group_zh: "视频时长" },
 ];
-const AVG = [{ key: "avg", label: "Avg", short: "Avg", group: "总分", primary: true }];
+const AVG = [{ key: "avg", label: "Avg", short: "Avg", group: "Overall", group_zh: "总分", primary: true }];
 
 const VIEW_SPEC = [
-  { match: /With Visual and Audio/i, id: "omni-av", label: "全模态 · 视觉 + 音频", subtitle: "Omni-modal LMs, visual + audio" },
-  { match: /Omni-Modal.*Visual Only/i, id: "omni-visual", label: "全模态模型 · 仅视觉", subtitle: "Omni-modal LMs, visual only" },
-  { match: /Omni-Modal.*Audio Only/i, id: "omni-audio", label: "全模态模型 · 仅音频", subtitle: "Omni-modal LMs, audio only" },
-  { match: /Visual Language Models/i, id: "vision-only", label: "纯视觉模型", subtitle: "Vision-language models" },
-  { match: /Audio Language Models/i, id: "audio-only", label: "纯音频模型", subtitle: "Audio-language models" },
-  { match: /Textual Language Models/i, id: "text-only", label: "纯文本模型", subtitle: "Text-only LLMs" },
+  { match: /With Visual and Audio/i, id: "omni-av", label: "Omni · visual + audio", label_zh: "全模态 · 视觉 + 音频", subtitle: "Omni-modal LMs, visual + audio" },
+  { match: /Omni-Modal.*Visual Only/i, id: "omni-visual", label: "Omni models · visual only", label_zh: "全模态模型 · 仅视觉", subtitle: "Omni-modal LMs, visual only" },
+  { match: /Omni-Modal.*Audio Only/i, id: "omni-audio", label: "Omni models · audio only", label_zh: "全模态模型 · 仅音频", subtitle: "Omni-modal LMs, audio only" },
+  { match: /Visual Language Models/i, id: "vision-only", label: "Vision models", label_zh: "纯视觉模型", subtitle: "Vision-language models" },
+  { match: /Audio Language Models/i, id: "audio-only", label: "Audio models", label_zh: "纯音频模型", subtitle: "Audio-language models" },
+  { match: /Textual Language Models/i, id: "text-only", label: "Text-only models", label_zh: "纯文本模型", subtitle: "Text-only LLMs" },
 ];
 
 function classifyView(heading) {
@@ -95,6 +103,7 @@ function buildView(spec, table) {
   return {
     id: spec.id,
     label: spec.label,
+    label_zh: spec.label_zh,
     subtitle: spec.subtitle,
     digits: 2,
     primary: "avg",

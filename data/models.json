@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T12:55:51.396Z",
+  "generatedAt": "2026-12-10T13:44:58.161Z",
   "models": {
     "abot-omni-preview-agentic-framework": {
       "slug": "abot-omni-preview-agentic-framework",
@@ -9,11 +9,13 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "ABot",
       "params": null,
       "links": {},
       "hf": null,
-      "note": "闭源 Agentic Framework，构建于 Qwen Omni API 之上",
+      "note": "Closed agentic framework built on the Qwen Omni API",
+      "note_zh": "闭源 Agentic Framework，构建于 Qwen Omni API 之上",
       "auto": false
     },
     "agibot-wita-omni-1-0": {
@@ -24,13 +26,15 @@
         "daily-omni",
         "timelens"
       ],
+      "org_zh": null,
       "org": "AGIBOT",
       "params": null,
       "links": {
         "homepage": "https://www.agibot.com/"
       },
       "hf": null,
-      "note": "闭源，AGIBOT WITA 系列",
+      "note": "Closed; AGIBOT WITA series",
+      "note_zh": "闭源，AGIBOT WITA 系列",
       "auto": false
     },
     "agibot-x-lab-wita-omni-preview": {
@@ -40,6 +44,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "AGIBOT",
       "params": null,
       "links": {
@@ -47,6 +52,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "anygpt": {
@@ -56,11 +62,13 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "OpenGVLab",
       "params": null,
       "links": {},
       "hf": null,
-      "note": "AnyGPT 多模态任意到任意生成模型",
+      "note": "AnyGPT any-to-any multimodal model",
+      "note_zh": "AnyGPT 多模态任意到任意生成模型",
       "auto": false
     },
     "audio-flamingo-2": {
@@ -71,6 +79,7 @@
         "mmau-pro",
         "mmau"
       ],
+      "org_zh": null,
       "org": "NVIDIA",
       "params": null,
       "links": {
@@ -83,6 +92,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "audio-flamingo-3": {
@@ -92,6 +102,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "NVIDIA",
       "params": null,
       "links": {
@@ -102,6 +113,7 @@
         "downloads": 288
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "audio-flamingo-3-7b": {
@@ -111,6 +123,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "NVIDIA",
       "params": "7B",
       "links": {
@@ -122,6 +135,7 @@
         "downloads": 288
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "audio-flamingo-chat": {
@@ -131,6 +145,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "NVIDIA",
       "params": null,
       "links": {
@@ -138,6 +153,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "audio-reasoner": {
@@ -147,6 +163,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "zhifeixie",
       "params": null,
       "links": {
@@ -158,6 +175,7 @@
         "downloads": 289
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "baichuan-omni": {
@@ -167,11 +185,13 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": null,
       "params": null,
       "links": {},
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "baichuan-omni-1-5": {
@@ -183,11 +203,13 @@
         "omnibench",
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": null,
       "params": null,
       "links": {},
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "bat": {
@@ -197,11 +219,13 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": null,
       "params": null,
       "links": {},
       "hf": null,
-      "note": "音频问答基线，无公开权重",
+      "note": "Audio QA baseline; no public weights",
+      "note_zh": "音频问答基线，无公开权重",
       "auto": false
     },
     "blip2": {
@@ -211,6 +235,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Salesforce",
       "params": null,
       "links": {
@@ -224,6 +249,7 @@
         "downloads": 177531
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "cambrian": {
@@ -233,6 +259,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "NYU VisionX",
       "params": null,
       "links": {
@@ -243,6 +270,7 @@
         "downloads": 1303
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "caption-gpt4o": {
@@ -252,13 +280,15 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
         "homepage": "https://openai.com/index/hello-gpt-4o/"
       },
       "hf": null,
-      "note": "GPT-4o 生成描述 + LLM 级联",
+      "note": "GPT-4o captions + LLM cascade",
+      "note_zh": "GPT-4o 生成描述 + LLM 级联",
       "auto": false
     },
     "captions-qwen235b-a22b": {
@@ -268,13 +298,15 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "235B",
       "links": {
         "homepage": "https://qwen.ai/"
       },
       "hf": null,
-      "note": "Qwen3-VL-235B 生成描述 + LLM 级联",
+      "note": "Qwen3-VL-235B captions + LLM cascade",
+      "note_zh": "Qwen3-VL-235B 生成描述 + LLM 级联",
       "auto": false
     },
     "cheetor": {
@@ -284,11 +316,13 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Zhejiang University",
       "params": null,
       "links": {},
       "hf": null,
-      "note": "Cheetor 空间理解 VLM",
+      "note": "Cheetor spatial-understanding VLM",
+      "note_zh": "Cheetor 空间理解 VLM",
       "auto": false
     },
     "claude-3-5-sonnet": {
@@ -299,6 +333,7 @@
         "omnibench",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Anthropic",
       "params": null,
       "links": {
@@ -306,6 +341,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "daily-omni-baseline-qwen2-5": {
@@ -315,13 +351,15 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Fudan University",
       "params": null,
       "links": {
         "github": "https://github.com/lliar-liar/Daily-Omni"
       },
       "hf": null,
-      "note": "官方 baseline（Qwen2.5 微调）",
+      "note": "Official baseline (fine-tuned Qwen2.5)",
+      "note_zh": "官方 baseline（Qwen2.5 微调）",
       "auto": false
     },
     "deepseek-v3-671b": {
@@ -331,6 +369,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "DeepSeek",
       "params": "671B",
       "links": {
@@ -344,6 +383,7 @@
         "downloads": 993088
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "deepseek-v3-1": {
@@ -353,6 +393,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "DeepSeek",
       "params": null,
       "links": {
@@ -364,6 +405,7 @@
         "downloads": 425515
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "deepseek-vl-chat": {
@@ -373,13 +415,15 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "DeepSeek",
       "params": null,
       "links": {
         "homepage": "https://github.com/deepseek-ai/DeepSeek-VL"
       },
       "hf": null,
-      "note": "DeepSeek-VL 对话模型",
+      "note": "DeepSeek-VL chat model",
+      "note_zh": "DeepSeek-VL 对话模型",
       "auto": false
     },
     "desta2": {
@@ -389,6 +433,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "NTU",
       "params": null,
       "links": {
@@ -399,6 +444,7 @@
         "downloads": 290
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "desta2-5-audio": {
@@ -408,6 +454,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "NTU",
       "params": null,
       "links": {
@@ -418,6 +465,7 @@
         "downloads": 290
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "doubao-seed-2-0-lite": {
@@ -427,13 +475,15 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "ByteDance",
       "params": null,
       "links": {
         "homepage": "https://www.volcengine.com/product/doubao"
       },
       "hf": null,
-      "note": "火山引擎豆包 API",
+      "note": "Doubao API on Volcano Engine",
+      "note_zh": "火山引擎豆包 API",
       "auto": false
     },
     "doubao-seed-2-0-lite-0428": {
@@ -443,6 +493,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "ByteDance",
       "params": null,
       "links": {
@@ -450,6 +501,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gama": {
@@ -460,6 +512,7 @@
         "mmau-pro",
         "mmau"
       ],
+      "org_zh": null,
       "org": "University of Maryland",
       "params": null,
       "links": {
@@ -470,7 +523,8 @@
         "repo": "Thanushttk/gama",
         "downloads": 189
       },
-      "note": "GAMA 音频语言模型",
+      "note": "GAMA audio-language model",
+      "note_zh": "GAMA 音频语言模型",
       "auto": false
     },
     "gama-it": {
@@ -480,6 +534,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "University of Maryland",
       "params": null,
       "links": {
@@ -487,6 +542,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-0-flash": {
@@ -499,6 +555,7 @@
         "omnivideobench",
         "timelens"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -506,6 +563,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-0-flash-lite": {
@@ -515,6 +573,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -522,6 +581,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-5-flash": {
@@ -534,6 +594,7 @@
         "omnivideobench",
         "timelens"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -541,6 +602,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-5-flash-lite": {
@@ -550,6 +612,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -557,6 +620,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-5-flash-no-thinking": {
@@ -566,6 +630,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -573,6 +638,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-5-flash-thinking": {
@@ -582,6 +648,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -589,6 +656,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-5-pro-adaptive-thinking": {
@@ -598,6 +666,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -605,6 +674,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-3-1-pro-preview": {
@@ -616,6 +686,7 @@
         "mmau-pro",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -623,6 +694,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-pro-2-0-flash": {
@@ -632,6 +704,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -639,6 +712,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-pro-v1-5": {
@@ -648,6 +722,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -655,6 +730,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-1-5-pro": {
@@ -665,6 +741,7 @@
         "omnibench",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -672,6 +749,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-2-5-pro": {
@@ -682,6 +760,7 @@
         "omnivideobench",
         "timelens"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -689,6 +768,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-3-flash-preview": {
@@ -698,6 +778,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -705,6 +786,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-3-pro-preview": {
@@ -714,6 +796,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -721,6 +804,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-3-5-flash": {
@@ -730,6 +814,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -737,6 +822,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-3-6-flash": {
@@ -746,6 +832,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -753,6 +840,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemini-3-7-flash": {
@@ -762,6 +850,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Google DeepMind",
       "params": null,
       "links": {
@@ -769,6 +858,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemma-3n-e2b-it": {
@@ -778,6 +868,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Google",
       "params": "2B",
       "links": {
@@ -789,6 +880,7 @@
         "downloads": 24277
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gemma-3n-e4b-it": {
@@ -798,6 +890,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Google",
       "params": "4B",
       "links": {
@@ -809,6 +902,7 @@
         "downloads": 11984
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt-4o": {
@@ -820,6 +914,7 @@
         "timelens",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -827,6 +922,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt-4v": {
@@ -836,6 +932,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -843,6 +940,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt-4v-0409": {
@@ -852,6 +950,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -859,6 +958,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt-4v-preview": {
@@ -868,6 +968,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -875,6 +976,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt-5": {
@@ -884,6 +986,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -891,6 +994,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt-audio": {
@@ -900,6 +1004,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -907,6 +1012,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt4-o-0806": {
@@ -916,6 +1022,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -923,6 +1030,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt4-o-mini": {
@@ -932,6 +1040,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -939,6 +1048,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt4o-strong-cap": {
@@ -948,13 +1058,15 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
         "homepage": "https://openai.com/index/hello-gpt-4o/"
       },
       "hf": null,
-      "note": "GPT-4o + 强 caption 级联",
+      "note": "GPT-4o + strong-caption cascade",
+      "note_zh": "GPT-4o + 强 caption 级联",
       "auto": false
     },
     "gpt4o-weak-cap": {
@@ -964,13 +1076,15 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
         "homepage": "https://openai.com/index/hello-gpt-4o/"
       },
       "hf": null,
-      "note": "GPT-4o + 弱 caption 级联",
+      "note": "GPT-4o + weak-caption cascade",
+      "note_zh": "GPT-4o + 弱 caption 级联",
       "auto": false
     },
     "gpt4o-audio": {
@@ -980,6 +1094,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -987,6 +1102,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "gpt4o-mini-audio": {
@@ -996,6 +1112,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "OpenAI",
       "params": null,
       "links": {
@@ -1003,6 +1120,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "grounded-videollm": {
@@ -1012,6 +1130,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Nanjing University",
       "params": null,
       "links": {
@@ -1019,13 +1138,14 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "human": {
       "slug": "human",
       "name": "Human",
       "access": "baseline",
-      "org": "人类基线",
+      "org": "Human baseline",
       "benchmarks": [
         "embspatial",
         "mmau-pro"
@@ -1037,7 +1157,7 @@
       "slug": "human-test-mini",
       "name": "Human (test-mini)",
       "access": null,
-      "org": "人类基线",
+      "org": "Human baseline",
       "benchmarks": [
         "mmau"
       ],
@@ -1051,6 +1171,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "PhilipC",
       "params": null,
       "links": {
@@ -1061,6 +1182,7 @@
         "downloads": 122
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "idefics2": {
@@ -1070,6 +1192,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "HuggingFace",
       "params": null,
       "links": {
@@ -1081,6 +1204,7 @@
         "downloads": 3996
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "imagebindllm": {
@@ -1090,6 +1214,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "HKU",
       "params": null,
       "links": {
@@ -1100,6 +1225,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "instructblip": {
@@ -1109,6 +1235,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Salesforce",
       "params": null,
       "links": {
@@ -1122,6 +1249,7 @@
         "downloads": 4997
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "internvl-2": {
@@ -1131,6 +1259,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "OpenGVLab",
       "params": null,
       "links": {
@@ -1143,6 +1272,7 @@
         "downloads": 15882
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "internvl2-5": {
@@ -1152,6 +1282,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "OpenGVLab",
       "params": null,
       "links": {
@@ -1164,6 +1295,7 @@
         "downloads": 17498
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "kimi-audio": {
@@ -1173,6 +1305,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Moonshot AI",
       "params": null,
       "links": {
@@ -1184,6 +1317,7 @@
         "downloads": 9053
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "kimi-audio-7b-instruct": {
@@ -1193,6 +1327,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Moonshot AI",
       "params": "7B",
       "links": {
@@ -1204,6 +1339,7 @@
         "downloads": 9053
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "llama-3-ins-strong-cap": {
@@ -1213,6 +1349,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Meta",
       "params": null,
       "links": {
@@ -1223,7 +1360,8 @@
         "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
         "downloads": 558575
       },
-      "note": "Llama-3 + 强 caption 级联",
+      "note": "Llama-3 + strong-caption cascade",
+      "note_zh": "Llama-3 + 强 caption 级联",
       "auto": false
     },
     "llama-3-ins-weak-cap": {
@@ -1233,6 +1371,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Meta",
       "params": null,
       "links": {
@@ -1243,7 +1382,8 @@
         "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
         "downloads": 558575
       },
-      "note": "Llama-3 + 弱 caption 级联",
+      "note": "Llama-3 + weak-caption cascade",
+      "note_zh": "Llama-3 + 弱 caption 级联",
       "auto": false
     },
     "llama3-2": {
@@ -1253,6 +1393,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Meta",
       "params": null,
       "links": {
@@ -1264,6 +1405,7 @@
         "downloads": 48575
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "llava-1-6": {
@@ -1273,6 +1415,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Microsoft Research",
       "params": null,
       "links": {
@@ -1286,6 +1429,7 @@
         "downloads": 138643
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "llava-onevision": {
@@ -1296,6 +1440,7 @@
         "omnibench",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "LLaVA Team",
       "params": null,
       "links": {
@@ -1308,6 +1453,7 @@
         "downloads": 27623
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "llava-video": {
@@ -1317,6 +1463,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "LLaVA Team",
       "params": null,
       "links": {
@@ -1328,6 +1475,7 @@
         "downloads": 7663
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "ltu": {
@@ -1337,13 +1485,15 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "CMU",
       "params": null,
       "links": {
         "github": "https://github.com/YuanGongND/ltu"
       },
       "hf": null,
-      "note": "LTU 音频理解模型",
+      "note": "LTU audio understanding model",
+      "note_zh": "LTU 音频理解模型",
       "auto": false
     },
     "ltu-as": {
@@ -1353,6 +1503,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "CMU",
       "params": null,
       "links": {
@@ -1366,6 +1517,7 @@
         "downloads": 17
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "lynx": {
@@ -1375,6 +1527,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "PatFig",
       "params": null,
       "links": {
@@ -1384,7 +1537,8 @@
         "repo": "strakajk/LynxV4-MegaDescriptor-v2-T-256",
         "downloads": 24395
       },
-      "note": "Lynx 视觉语言模型",
+      "note": "Lynx vision-language model",
+      "note_zh": "Lynx 视觉语言模型",
       "auto": false
     },
     "m2ugen": {
@@ -1394,6 +1548,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "USTC",
       "params": null,
       "links": {
@@ -1405,6 +1560,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "mantis-idefics2": {
@@ -1414,6 +1570,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "TIGER-Lab",
       "params": null,
       "links": {
@@ -1425,6 +1582,7 @@
         "downloads": 504
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "mellow": {
@@ -1434,11 +1592,13 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": null,
       "params": null,
       "links": {},
       "hf": null,
-      "note": "音频推理模型，未在 HuggingFace 托管",
+      "note": "Audio reasoning model; not hosted on HuggingFace",
+      "note_zh": "音频推理模型，未在 HuggingFace 托管",
       "auto": false
     },
     "mimo-vl-7b": {
@@ -1448,6 +1608,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Xiaomi",
       "params": "7B",
       "links": {
@@ -1461,6 +1622,7 @@
         "downloads": 5639
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "ming-lite-omni-1-5": {
@@ -1470,6 +1632,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Ant Group",
       "params": null,
       "links": {
@@ -1481,6 +1644,7 @@
         "downloads": 3338
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "minicpm-o": {
@@ -1490,6 +1654,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "OpenBMB",
       "params": null,
       "links": {
@@ -1502,6 +1667,7 @@
         "downloads": 42201
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "minicpm-o-2-6": {
@@ -1511,6 +1677,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "OpenBMB",
       "params": null,
       "links": {
@@ -1523,6 +1690,7 @@
         "downloads": 42201
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "minigpt-v2": {
@@ -1532,6 +1700,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Vision-CAIR",
       "params": null,
       "links": {
@@ -1539,6 +1708,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "minigpt4": {
@@ -1548,6 +1718,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Vision-CAIR",
       "params": null,
       "links": {
@@ -1559,13 +1730,14 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "most-frequent-choice": {
       "slug": "most-frequent-choice",
       "name": "Most Frequent Choice",
       "access": null,
-      "org": "基线",
+      "org": "Baseline",
       "benchmarks": [
         "mmau"
       ],
@@ -1579,6 +1751,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Alibaba",
       "params": null,
       "links": {
@@ -1589,6 +1762,7 @@
         "downloads": 103
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "mplugowl": {
@@ -1598,6 +1772,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Alibaba",
       "params": null,
       "links": {
@@ -1609,6 +1784,7 @@
         "downloads": 851
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "mullama": {
@@ -1618,11 +1794,13 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "WavLab",
       "params": null,
       "links": {},
       "hf": null,
-      "note": "MuLLaMa 音频语言模型",
+      "note": "MuLLaMa audio-language model",
+      "note_zh": "MuLLaMa 音频语言模型",
       "auto": false
     },
     "musilingo": {
@@ -1632,6 +1810,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "NUS",
       "params": null,
       "links": {
@@ -1644,6 +1823,7 @@
         "downloads": 19
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "nemotron3-nano-omni": {
@@ -1653,6 +1833,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "NVIDIA",
       "params": null,
       "links": {
@@ -1663,6 +1844,7 @@
         "downloads": 98989
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "nvidia-nemotron-3-nano-omni-30b-a3b": {
@@ -1672,6 +1854,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "NVIDIA",
       "params": "30B",
       "links": {
@@ -1682,6 +1865,7 @@
         "downloads": 98989
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "ola-7b": {
@@ -1691,6 +1875,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Tsinghua University",
       "params": "7B",
       "links": {
@@ -1703,6 +1888,7 @@
         "downloads": 181
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "omnivinci": {
@@ -1712,6 +1898,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "NVIDIA",
       "params": null,
       "links": {
@@ -1722,6 +1909,7 @@
         "downloads": 610
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "onellm": {
@@ -1731,11 +1919,13 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "CUHK / Shanghai AI Lab",
       "params": null,
       "links": {},
       "hf": null,
-      "note": "OneLLM 多模态对齐模型",
+      "note": "OneLLM multimodal alignment model",
+      "note_zh": "OneLLM 多模态对齐模型",
       "auto": false
     },
     "openomni": {
@@ -1745,6 +1935,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Alibaba Tongyi",
       "params": null,
       "links": {
@@ -1755,6 +1946,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "pengi": {
@@ -1764,6 +1956,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Microsoft",
       "params": null,
       "links": {
@@ -1774,7 +1967,8 @@
         "repo": "penginlabs/Pengin-compact-v0.1b",
         "downloads": 5
       },
-      "note": "音频-文本联合模型",
+      "note": "Joint audio-text model",
+      "note_zh": "音频-文本联合模型",
       "auto": false
     },
     "phi4-mm": {
@@ -1784,6 +1978,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Microsoft",
       "params": null,
       "links": {
@@ -1795,6 +1990,7 @@
         "downloads": 77278
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen-2-5-omni": {
@@ -1804,6 +2000,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -1816,6 +2013,7 @@
         "downloads": 157913
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen-audio-chat": {
@@ -1825,6 +2023,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -1838,6 +2037,7 @@
         "downloads": 1799
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen-vl-max": {
@@ -1847,13 +2047,15 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
         "homepage": "https://qwen.ai/"
       },
       "hf": null,
-      "note": "API 模型，未开放权重",
+      "note": "API model; weights not released",
+      "note_zh": "API 模型，未开放权重",
       "auto": false
     },
     "qwen2-audio": {
@@ -1864,6 +2066,7 @@
         "mmau",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -1877,6 +2080,7 @@
         "downloads": 136480
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-audio-7b": {
@@ -1886,6 +2090,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "7B",
       "links": {
@@ -1899,6 +2104,7 @@
         "downloads": 136480
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-audio-instruct": {
@@ -1908,6 +2114,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -1921,6 +2128,7 @@
         "downloads": 136480
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-vl": {
@@ -1930,6 +2138,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -1942,6 +2151,7 @@
         "downloads": 328304
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-vl-chat": {
@@ -1951,6 +2161,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -1963,6 +2174,7 @@
         "downloads": 328304
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-14b-instruct": {
@@ -1972,6 +2184,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "14B",
       "links": {
@@ -1984,6 +2197,7 @@
         "downloads": 343819
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-omni": {
@@ -1994,6 +2208,7 @@
         "omnibench",
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -2006,6 +2221,7 @@
         "downloads": 157913
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-omni-3b": {
@@ -2015,6 +2231,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "3B",
       "links": {
@@ -2026,6 +2243,7 @@
         "downloads": 100839
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-omni-3b-instruct": {
@@ -2035,6 +2253,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "3B",
       "links": {
@@ -2048,6 +2267,7 @@
         "downloads": 100839
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-omni-7b": {
@@ -2057,6 +2277,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "7B",
       "links": {
@@ -2068,6 +2289,7 @@
         "downloads": 157913
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-omni-7b-instruct": {
@@ -2077,6 +2299,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "7B",
       "links": {
@@ -2090,6 +2313,7 @@
         "downloads": 157913
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-vl": {
@@ -2099,6 +2323,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -2110,6 +2335,7 @@
         "downloads": 3050211
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-vl-3b-instruct": {
@@ -2119,6 +2345,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "3B",
       "links": {
@@ -2131,6 +2358,7 @@
         "downloads": 1908105
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-vl-7b": {
@@ -2140,6 +2368,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "7B",
       "links": {
@@ -2152,6 +2381,7 @@
         "downloads": 3050211
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen2-5-vl-7b-instruct": {
@@ -2161,6 +2391,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "7B",
       "links": {
@@ -2173,6 +2404,7 @@
         "downloads": 3050211
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-omni": {
@@ -2183,6 +2415,7 @@
         "omnivideobench",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
@@ -2195,6 +2428,7 @@
         "downloads": 294577
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-omni-30b-a3b-instruct": {
@@ -2205,6 +2439,7 @@
         "daily-omni",
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "30B",
       "links": {
@@ -2217,6 +2452,7 @@
         "downloads": 294577
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-omni-30b-a3b-thinking": {
@@ -2226,6 +2462,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "30B",
       "links": {
@@ -2238,6 +2475,7 @@
         "downloads": 29875
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-vl-235b-a22b": {
@@ -2247,6 +2485,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "235B",
       "links": {
@@ -2259,6 +2498,7 @@
         "downloads": 223430
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-vl-30b-a3b-instruct": {
@@ -2268,6 +2508,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "30B",
       "links": {
@@ -2280,6 +2521,7 @@
         "downloads": 249203
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-vl-4b-instruct": {
@@ -2289,6 +2531,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "4B",
       "links": {
@@ -2301,6 +2544,7 @@
         "downloads": 1238222
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-vl-8b": {
@@ -2310,6 +2554,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "8B",
       "links": {
@@ -2322,6 +2567,7 @@
         "downloads": 3415342
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-vl-8b-instruct": {
@@ -2331,6 +2577,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": "8B",
       "links": {
@@ -2343,6 +2590,7 @@
         "downloads": 3415342
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "qwen3-5-omni-flash": {
@@ -2353,13 +2601,15 @@
         "timelens",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
         "homepage": "https://qwen.ai/"
       },
       "hf": null,
-      "note": "API 模型，未开放权重",
+      "note": "API model; weights not released",
+      "note_zh": "API 模型，未开放权重",
       "auto": false
     },
     "qwen3-5-omni-plus": {
@@ -2370,13 +2620,15 @@
         "daily-omni",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
         "homepage": "https://qwen.ai/"
       },
       "hf": null,
-      "note": "API 模型，未开放权重",
+      "note": "API model; weights not released",
+      "note_zh": "API 模型，未开放权重",
       "auto": false
     },
     "qwen3-8-omni-flash": {
@@ -2386,13 +2638,15 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
         "homepage": "https://qwen.ai/"
       },
       "hf": null,
-      "note": "API 模型，未开放权重",
+      "note": "API model; weights not released",
+      "note_zh": "API 模型，未开放权重",
       "auto": false
     },
     "qwen3-8-omni-flash-thinking-xhigh": {
@@ -2402,13 +2656,15 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Qwen",
       "params": null,
       "links": {
         "homepage": "https://qwen.ai/"
       },
       "hf": null,
-      "note": "API 模型，未开放权重",
+      "note": "API model; weights not released",
+      "note_zh": "API 模型，未开放权重",
       "auto": false
     },
     "r1-aqa": {
@@ -2418,6 +2674,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "CMU",
       "params": null,
       "links": {
@@ -2428,13 +2685,14 @@
         "downloads": 2493
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "random-choice": {
       "slug": "random-choice",
       "name": "Random Choice",
       "access": null,
-      "org": "随机基线",
+      "org": "Random baseline",
       "benchmarks": [
         "mmau-pro"
       ],
@@ -2445,7 +2703,7 @@
       "slug": "random-guess",
       "name": "Random Guess",
       "access": null,
-      "org": "随机基线",
+      "org": "Random baseline",
       "benchmarks": [
         "mmau"
       ],
@@ -2459,6 +2717,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Reka AI",
       "params": null,
       "links": {
@@ -2466,6 +2725,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "salamonn": {
@@ -2475,6 +2735,7 @@
       "benchmarks": [
         "mmau"
       ],
+      "org_zh": null,
       "org": "Tsinghua University",
       "params": null,
       "links": {
@@ -2485,7 +2746,8 @@
         "repo": "marcoyang/SALMONN-2-8B",
         "downloads": 766
       },
-      "note": "SALMONN 系列音频语言模型",
+      "note": "SALMONN-family audio-language model",
+      "note_zh": "SALMONN 系列音频语言模型",
       "auto": false
     },
     "salmonn-13b": {
@@ -2495,6 +2757,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Tsinghua University",
       "params": "13B",
       "links": {
@@ -2506,6 +2769,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "salmonn-7b": {
@@ -2515,6 +2779,7 @@
       "benchmarks": [
         "mmau-pro"
       ],
+      "org_zh": null,
       "org": "Tsinghua University",
       "params": "7B",
       "links": {
@@ -2526,6 +2791,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "shikra": {
@@ -2535,6 +2801,7 @@
       "benchmarks": [
         "embspatial"
       ],
+      "org_zh": null,
       "org": "Microsoft Research",
       "params": null,
       "links": {
@@ -2546,6 +2813,7 @@
         "downloads": 103
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "time-r1-7b": {
@@ -2555,6 +2823,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Xiaomi",
       "params": "7B",
       "links": {
@@ -2565,7 +2834,8 @@
         "repo": "Boshenxx/Time-R1-7B",
         "downloads": 159
       },
-      "note": "开源权重见项目主页",
+      "note": "Open weights linked from the project page",
+      "note_zh": "开源权重见项目主页",
       "auto": false
     },
     "timelens-7b": {
@@ -2575,6 +2845,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Tencent ARC",
       "params": "7B",
       "links": {
@@ -2588,6 +2859,7 @@
         "downloads": 491
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "timelens-8b": {
@@ -2597,6 +2869,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Tencent ARC",
       "params": "8B",
       "links": {
@@ -2610,6 +2883,7 @@
         "downloads": 376
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "timelens2-2b": {
@@ -2619,6 +2893,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Nanjing University",
       "params": "2B",
       "links": {
@@ -2631,6 +2906,7 @@
         "downloads": 566
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "timelens2-4b": {
@@ -2640,6 +2916,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Nanjing University",
       "params": "4B",
       "links": {
@@ -2652,6 +2929,7 @@
         "downloads": 678
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "timelens2-8b": {
@@ -2661,6 +2939,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "Nanjing University",
       "params": "8B",
       "links": {
@@ -2673,6 +2952,7 @@
         "downloads": 366
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "timesuite": {
@@ -2682,6 +2962,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "OpenGVLab",
       "params": null,
       "links": {
@@ -2693,6 +2974,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "trace": {
@@ -2702,6 +2984,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "USTC",
       "params": null,
       "links": {
@@ -2713,7 +2996,8 @@
         "repo": "perplexity-ai/PII-Tracer",
         "downloads": 9090
       },
-      "note": "视频时序定位，非同名 PII-Tracer",
+      "note": "Video temporal grounding; not the PII-Tracer of the same name",
+      "note_zh": "视频时序定位，非同名 PII-Tracer",
       "auto": false
     },
     "trace-uni": {
@@ -2723,6 +3007,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "USTC",
       "params": null,
       "links": {
@@ -2734,6 +3019,7 @@
         "downloads": 27
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unified-io-2-l": {
@@ -2743,6 +3029,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": null,
       "links": {
@@ -2750,6 +3037,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unified-io-2-l-1b": {
@@ -2759,6 +3047,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": "1B",
       "links": {
@@ -2766,6 +3055,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unified-io-2-xl": {
@@ -2775,6 +3065,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": null,
       "links": {
@@ -2782,6 +3073,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unified-io-2-xl-3b": {
@@ -2791,13 +3083,15 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": "3B",
       "links": {
         "github": "https://github.com/allenai/unified-io-2"
       },
       "hf": null,
-      "note": "Allen AI 统一多模态模型",
+      "note": "Allen AI unified multimodal model",
+      "note_zh": "Allen AI 统一多模态模型",
       "auto": false
     },
     "unified-io-2-xxl": {
@@ -2807,6 +3101,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": null,
       "links": {
@@ -2814,6 +3109,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unified-io-2-xxl-8b": {
@@ -2823,6 +3119,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": "8B",
       "links": {
@@ -2830,6 +3127,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unifiedio2-large": {
@@ -2839,6 +3137,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": null,
       "links": {
@@ -2846,6 +3145,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unifiedio2-xlarge": {
@@ -2855,6 +3155,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": null,
       "links": {
@@ -2862,6 +3163,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "unifiedio2-xxlarge": {
@@ -2871,6 +3173,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Allen AI",
       "params": null,
       "links": {
@@ -2878,6 +3181,7 @@
       },
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "video-llava": {
@@ -2887,6 +3191,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "PKU",
       "params": null,
       "links": {
@@ -2897,6 +3202,7 @@
         "downloads": 8606
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "video-salmonn": {
@@ -2906,6 +3212,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Tsinghua University",
       "params": null,
       "links": {
@@ -2916,6 +3223,7 @@
         "downloads": 6009
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "video-salmonn-2-3b": {
@@ -2925,11 +3233,13 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": null,
       "params": "3B",
       "links": {},
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "video-salmonn-2-72b": {
@@ -2939,11 +3249,13 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": null,
       "params": "72B",
       "links": {},
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "video-salmonn-2-7b": {
@@ -2953,11 +3265,13 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": null,
       "params": "7B",
       "links": {},
       "hf": null,
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "videochat-flash-7b": {
@@ -2967,6 +3281,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "OpenGVLab",
       "params": "7B",
       "links": {
@@ -2980,6 +3295,7 @@
         "downloads": 1588
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "videochat-r1-7b": {
@@ -2989,6 +3305,7 @@
       "benchmarks": [
         "timelens"
       ],
+      "org_zh": null,
       "org": "OpenGVLab",
       "params": "7B",
       "links": {
@@ -3002,6 +3319,7 @@
         "downloads": 234
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "videollama-2": {
@@ -3011,6 +3329,7 @@
       "benchmarks": [
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Alibaba DAMO",
       "params": null,
       "links": {
@@ -3023,6 +3342,7 @@
         "downloads": 220
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "videollama2": {
@@ -3032,6 +3352,7 @@
       "benchmarks": [
         "omnivideobench"
       ],
+      "org_zh": null,
       "org": "Alibaba DAMO",
       "params": null,
       "links": {
@@ -3044,6 +3365,7 @@
         "downloads": 220
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "videollama2-7b": {
@@ -3053,6 +3375,7 @@
       "benchmarks": [
         "daily-omni"
       ],
+      "org_zh": null,
       "org": "Alibaba DAMO",
       "params": "7B",
       "links": {
@@ -3066,6 +3389,7 @@
         "downloads": 220
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "vita": {
@@ -3075,6 +3399,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Nanjing University",
       "params": null,
       "links": {
@@ -3087,6 +3412,7 @@
         "downloads": 0
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "vita-1-5": {
@@ -3098,6 +3424,7 @@
         "omnivideobench",
         "worldsense"
       ],
+      "org_zh": null,
       "org": "Nanjing University",
       "params": null,
       "links": {
@@ -3110,6 +3437,7 @@
         "downloads": 136
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     },
     "xcomposer2-4khd": {
@@ -3119,6 +3447,7 @@
       "benchmarks": [
         "omnibench"
       ],
+      "org_zh": null,
       "org": "Shanghai AI Lab",
       "params": null,
       "links": {
@@ -3129,6 +3458,7 @@
         "downloads": 974
       },
       "note": null,
+      "note_zh": null,
       "auto": false
     }
   }

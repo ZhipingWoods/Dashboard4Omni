@@ -2,19 +2,24 @@
   "id": "omnivideobench",
   "index": 8,
   "name": "OmniVideoBench",
-  "nameZh": "长视频音视频理解",
+  "category": "Long-video audio-visual understanding",
+  "category_zh": "长视频音视频理解",
   "domain": "Audio-Visual Long-Video Understanding",
-  "tagline": "把「看画面」和「听声音」同时推到长视频上",
-  "description": "OmniVideoBench 由东南大学等机构提出，专门衡量全模态模型在音视频同时输入时的视频理解能力。题目按视频时长划分为 0–1 分钟、1–5 分钟、5–10 分钟与 10–30 分钟四档，用来观察模型随视频变长时的衰减情况。",
+  "tagline": "Watching and listening at once, pushed to long videos",
+  "tagline_zh": "把「看画面」和「听声音」同时推到长视频上",
+  "description": "OmniVideoBench, from Southeast University and others, measures how well omni-modal models understand video when audio and video arrive together. Questions are split by video length into 0–1, 1–5, 5–10 and 10–30 minutes to show how models decay as videos get longer.",
+  "description_zh": "OmniVideoBench 由东南大学等机构提出，专门衡量全模态模型在音视频同时输入时的视频理解能力。题目按视频时长划分为 0–1 分钟、1–5 分钟、5–10 分钟与 10–30 分钟四档，用来观察模型随视频变长时的衰减情况。",
   "sources": [
     {
       "type": "homepage",
-      "label": "项目主页",
+      "label": "Project page",
+      "label_zh": "项目主页",
       "url": "https://omnivideobench.github.io/omnivideobench_home/"
     },
     {
       "type": "leaderboard",
-      "label": "官方榜单",
+      "label": "Official leaderboard",
+      "label_zh": "官方榜单",
       "url": "https://omnivideobench.github.io/omnivideobench_home/#leaderboard"
     },
     {
@@ -26,9 +31,14 @@
   "upstream": {
     "url": "https://omnivideobench.github.io/omnivideobench_home/static/data/leaderboard.json",
     "adapter": "omnivideobench",
-    "note": "官方页面以 leaderboard.json 提供分数"
+    "note": "Scores are published by the official page as leaderboard.json",
+    "note_zh": "官方页面以 leaderboard.json 提供分数"
   },
   "notes": [
+    "A “no audio” mark means the model ran without the audio track (vision only) and is not directly comparable with true audio-visual models.",
+    "Length buckets show long-video decay; the overall score is computed slightly differently from the mean of the buckets."
+  ],
+  "notes_zh": [
     "「无音频」标记表示该模型在评测时未使用音轨（纯视觉输入），与真正同时使用音视频的模型不可直接比较。",
     "时长分档用于观察长视频衰减；总分与各档分数的平均值口径略有差异。"
   ],
@@ -40,8 +50,10 @@
   "views": [
     {
       "id": "all",
-      "label": "全部时长",
-      "subtitle": "按视频时长分档",
+      "label": "All lengths",
+      "label_zh": "全部时长",
+      "subtitle": "Bucketed by video length",
+      "subtitle_zh": "按视频时长分档",
       "digits": 2,
       "primary": "overall",
       "columns": [
@@ -49,31 +61,36 @@
           "key": "short",
           "label": "(0, 1] min",
           "short": "0–1m",
-          "group": "视频时长"
+          "group": "Video length",
+          "group_zh": "视频时长"
         },
         {
           "key": "medium",
           "label": "(1, 5] min",
           "short": "1–5m",
-          "group": "视频时长"
+          "group": "Video length",
+          "group_zh": "视频时长"
         },
         {
           "key": "long",
           "label": "(5, 10] min",
           "short": "5–10m",
-          "group": "视频时长"
+          "group": "Video length",
+          "group_zh": "视频时长"
         },
         {
           "key": "ultraLong",
           "label": "(10, 30] min",
           "short": "10–30m",
-          "group": "视频时长"
+          "group": "Video length",
+          "group_zh": "视频时长"
         },
         {
           "key": "overall",
           "label": "Overall",
           "short": "Overall",
-          "group": "总分",
+          "group": "Overall",
+          "group_zh": "总分",
           "primary": true
         }
       ],
@@ -439,5 +456,5 @@
     }
   ],
   "asOf": "2026-12-10",
-  "syncedAt": "2026-12-10T12:55:17.373Z"
+  "syncedAt": "2026-12-10T13:44:42.034Z"
 }

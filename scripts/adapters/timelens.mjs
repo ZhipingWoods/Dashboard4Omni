@@ -4,23 +4,32 @@ export const meta = {
   id: "timelens",
   index: 2,
   name: "TimeLens-Bench",
-  nameZh: "视频时序定位",
+  category: "Video temporal grounding",
+  category_zh: "视频时序定位",
   domain: "Video Temporal Grounding",
-  tagline: "视频时序定位 · 带质量校验的 VTG 基准",
+  tagline: "Video temporal grounding with quality-checked data",
+  tagline_zh: "视频时序定位 · 带质量校验的 VTG 基准",
   description:
+    "TimeLens-Bench revisits data quality in video temporal grounding (VTG) and provides quality-checked test sets from Charades, ActivityNet and QVHighlights. Metrics are R1@0.3 / R1@0.5 / R1@0.7 and mIoU; the combined score is the mean of the 12 metrics.",
+  description_zh:
     "TimeLens-Bench 重新审视视频时序定位（VTG）的数据质量，在 Charades / ActivityNet / QVHighlights 三个来源上提供经过质量校验的评测集，指标为 R1@0.3 / R1@0.5 / R1@0.7 与 mIoU，综合分为 12 项指标均值。",
   sources: [
-    { type: "homepage", label: "项目主页", url: "https://timelens-arc-lab.github.io/" },
-    { type: "leaderboard", label: "官方榜单", url: "https://timelens-arc-lab.github.io/#leaderboard" },
+    { type: "homepage", label: "Project page", label_zh: "项目主页", url: "https://timelens-arc-lab.github.io/" },
+    { type: "leaderboard", label: "Official leaderboard", label_zh: "官方榜单", url: "https://timelens-arc-lab.github.io/#leaderboard" },
     { type: "paper", label: "arXiv 2512.14698", url: "https://arxiv.org/abs/2512.14698" },
     { type: "code", label: "GitHub", url: "https://github.com/TencentARC/TimeLens" },
   ],
   upstream: {
     url: "https://timelens-arc-lab.github.io/static/js/index.js",
     adapter: "timelens",
-    note: "榜单数据内嵌于页面脚本 leaderboardData 常量",
+    note: "Leaderboard data is embedded in the page script as the leaderboardData constant",
+    note_zh: "榜单数据内嵌于页面脚本 leaderboardData 常量",
   },
   notes: [
+    "Avg is the arithmetic mean of 12 metrics (3 datasets × 4 metrics).",
+    "The official page has separate Proprietary and Open-Source tables; this board merges them and lets you filter by access.",
+  ],
+  notes_zh: [
     "综合分 Avg = 12 项指标（3 数据集 × 4 指标）的算术平均。",
     "官方页面区分 Proprietary 与 Open-Source 两张表，本看板合并展示并支持按可见性筛选。",
   ],
@@ -45,7 +54,7 @@ function columns() {
       cols.push({ key: `${d.prefix}_${m.suffix}`, label: `${d.label} ${m.label}`, short: `${m.short}`, group: d.label });
     }
   }
-  cols.push({ key: "avg", label: "Avg", short: "Avg", group: "综合", primary: true });
+  cols.push({ key: "avg", label: "Avg", short: "Avg", group: "Combined", group_zh: "综合", primary: true });
   return cols;
 }
 
@@ -112,7 +121,8 @@ export async function run({ getText }) {
     views: [
       {
         id: "all",
-        label: "全部模型",
+        label: "All models",
+        label_zh: "全部模型",
         subtitle: "Combined view",
         digits: 1,
         primary: "avg",

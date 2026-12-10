@@ -2,19 +2,24 @@
   "id": "mmau-pro",
   "index": 7,
   "name": "MMAU-Pro",
-  "nameZh": "音频通用智能",
+  "category": "General audio intelligence",
+  "category_zh": "音频通用智能",
   "domain": "Audio General Intelligence",
-  "tagline": "MMAU 的升级版：更难的音频推理与专项能力",
-  "description": "MMAU-Pro 是 MMAU 的全面升级（5,305 道题），把考察范围从「听懂声音」推进到「用声音推理」：除语音、音乐、环境声三类单模态，还给出两两组合与三模态混合任务，并单独评测空间音频、声音克隆/音色、多音频混叠、开放式问答与指令遵循等专项能力。",
+  "tagline": "The harder successor to MMAU: audio reasoning and specialist skills",
+  "tagline_zh": "MMAU 的升级版：更难的音频推理与专项能力",
+  "description": "MMAU-Pro is a full upgrade of MMAU (5,305 questions) that moves from understanding sound to reasoning with it. Beyond single-modality speech, music and environmental sound, it adds pairwise and three-way mixed tasks, and scores specialist skills on their own: spatial audio, voice and timbre, multi-audio, open-ended QA and instruction following.",
+  "description_zh": "MMAU-Pro 是 MMAU 的全面升级（5,305 道题），把考察范围从「听懂声音」推进到「用声音推理」：除语音、音乐、环境声三类单模态，还给出两两组合与三模态混合任务，并单独评测空间音频、声音克隆/音色、多音频混叠、开放式问答与指令遵循等专项能力。",
   "sources": [
     {
       "type": "homepage",
-      "label": "项目主页",
+      "label": "Project page",
+      "label_zh": "项目主页",
       "url": "https://sonalkum.github.io/mmau-pro/"
     },
     {
       "type": "leaderboard",
-      "label": "官方榜单",
+      "label": "Official leaderboard",
+      "label_zh": "官方榜单",
       "url": "https://sonalkum.github.io/mmau-pro/#leaderboard"
     },
     {
@@ -26,9 +31,14 @@
   "upstream": {
     "url": "https://sonalkum.github.io/mmau-pro/results.json",
     "adapter": "mmau-pro",
-    "note": "官方页面以 results.json 提供分数"
+    "note": "Scores are published by the official page as results.json",
+    "note_zh": "官方页面以 results.json 提供分数"
   },
   "notes": [
+    "“-” means the model was not evaluated on that skill (for example, no open-ended QA or instruction following).",
+    "MMAU-Pro and MMAU are different benchmarks with different size, difficulty and dimensions; do not compare scores across them."
+  ],
+  "notes_zh": [
     "「-」表示该模型未评测该项能力（例如不支持开放式问答或指令遵循）。",
     "MMAU-Pro 与榜单中的 MMAU 并非同一基准：题量、难度与维度均不同，不要跨榜比较分数。"
   ],
@@ -40,8 +50,10 @@
   "views": [
     {
       "id": "all",
-      "label": "全部能力",
-      "subtitle": "单模态 / 组合 / 专项能力",
+      "label": "All skills",
+      "label_zh": "全部能力",
+      "subtitle": "Single / mixed / specialist",
+      "subtitle_zh": "单模态 / 组合 / 专项能力",
       "digits": 1,
       "primary": "average",
       "columns": [
@@ -49,79 +61,92 @@
           "key": "sound",
           "label": "Sound",
           "short": "Sound",
-          "group": "单模态"
+          "group": "Single modality",
+          "group_zh": "单模态"
         },
         {
           "key": "music",
           "label": "Music",
           "short": "Music",
-          "group": "单模态"
+          "group": "Single modality",
+          "group_zh": "单模态"
         },
         {
           "key": "speech",
           "label": "Speech",
           "short": "Speech",
-          "group": "单模态"
+          "group": "Single modality",
+          "group_zh": "单模态"
         },
         {
           "key": "sound_music",
           "label": " Sound + Music",
           "short": "S+M",
-          "group": "双模态组合"
+          "group": "Pairwise mix",
+          "group_zh": "双模态组合"
         },
         {
           "key": "speech_music",
           "label": "Speech + Music",
           "short": "Sp+M",
-          "group": "双模态组合"
+          "group": "Pairwise mix",
+          "group_zh": "双模态组合"
         },
         {
           "key": "speech_sound",
           "label": "Speech + Sound",
           "short": "Sp+S",
-          "group": "双模态组合"
+          "group": "Pairwise mix",
+          "group_zh": "双模态组合"
         },
         {
           "key": "sound_music_speech",
           "label": "Sound + Music + Speech",
           "short": "S+M+Sp",
-          "group": "三模态"
+          "group": "Three-way mix",
+          "group_zh": "三模态"
         },
         {
           "key": "spatial",
           "label": "Spatial Audio",
           "short": "Spatial",
-          "group": "专项能力"
+          "group": "Specialist skills",
+          "group_zh": "专项能力"
         },
         {
           "key": "voice",
           "label": "Voice / Timbre",
           "short": "Voice",
-          "group": "专项能力"
+          "group": "Specialist skills",
+          "group_zh": "专项能力"
         },
         {
           "key": "multi_audio",
           "label": "Multi-Audio",
           "short": "Multi",
-          "group": "专项能力"
+          "group": "Specialist skills",
+          "group_zh": "专项能力"
         },
         {
           "key": "open_ended",
           "label": "Open-ended",
           "short": "Open",
-          "group": "专项能力"
+          "group": "Specialist skills",
+          "group_zh": "专项能力"
         },
         {
           "key": "if",
           "label": "Instruction Following",
           "short": "IF",
-          "group": "专项能力"
+          "group": "Specialist skills",
+          "group_zh": "专项能力"
         },
         {
           "key": "average",
           "label": "Average",
           "short": "Avg",
-          "group": "总分",
+          "group": "Overall",
+          "group_zh": "总分",
           "primary": true
         }
       ],
@@ -911,5 +936,5 @@
     }
   ],
   "asOf": "2026-12-10",
-  "syncedAt": "2026-12-10T12:55:17.373Z"
+  "syncedAt": "2026-12-10T13:44:42.034Z"
 }

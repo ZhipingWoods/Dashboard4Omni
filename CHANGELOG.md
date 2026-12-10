@@ -7,6 +7,10 @@
 
 ### 新增
 
+- **英文版（默认）**：页面默认显示英文，导航栏「中文 / EN」一键切换，选择存在 localStorage，支持 `?lang=`。
+  数据与界面文案统一采用「英文为基础字段、中文存 `*_zh`」：适配器输出 `category`/`category_zh`、`tagline_zh`、
+  `description_zh`、`notes_zh`、`label_zh`、`group_zh` 等；`nameZh` 由 `category`/`category_zh` 取代。
+
 - **自动更新**：`sync.yml` 改为每 6 小时运行；`pages.yml` 通过 `workflow_run` 在每次同步后重新部署
   （GITHUB_TOKEN 推送不会触发 `push` 工作流，原先的同步提交永远不会上线）。页面每 5 分钟轮询
   `manifest.json`，有新数据时弹出「立即刷新」提示，后台标签页静默更新；相对时间每分钟刷新。

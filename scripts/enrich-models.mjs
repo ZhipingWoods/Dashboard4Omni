@@ -347,11 +347,13 @@ async function main() {
 
     return {
       ...base,
+      org_zh: o.org_zh ?? null,
       org: o.org ?? c.org ?? (rule ? rule.org : null) ?? orgLabel(hfRepo ? hfRepo.split("/")[0] : null),
       params: o.params ?? prev.params ?? extractParams(info.name) ?? null,
       links,
       hf: hfRepo ? { repo: hfRepo, downloads: hfMeta?.downloads ?? null } : null,
       note: o.note ?? c.note ?? prev.note ?? null,
+      note_zh: o.note_zh ?? c.note_zh ?? prev.note_zh ?? null,
       auto: false,
     };
   });
