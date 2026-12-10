@@ -67,9 +67,9 @@
 
       <div class="collage">
         <article class="artifact artifact--table" aria-label="Daily-Omni 前三名">
-          <p class="artifact__label">Daily-Omni · Top 3</p>
+          <p class="artifact__label"><span class="bench-dot" style="--bench:var(--bench-1)"></span>Daily-Omni · Top 3</p>
           <ol class="mini-list">
-            <li><span class="mini-list__rank">1</span><span class="mini-list__name">ABot-Omni-Preview</span><span class="mini-list__val">88.39</span></li>
+            <li><span class="mini-list__rank">1</span><span class="mini-list__name">ABot-Omni-Preview</span><span class="mini-list__val" style="color:var(--bench-1)">88.39</span></li>
             <li><span class="mini-list__rank">2</span><span class="mini-list__name">AGIBOT WITA-Omni 1.0</span><span class="mini-list__val">86.22</span></li>
             <li><span class="mini-list__rank">3</span><span class="mini-list__name">WITA-Omni Preview</span><span class="mini-list__val">85.21</span></li>
           </ol>
@@ -79,10 +79,17 @@
 
         <article class="artifact artifact--chart" aria-label="榜单覆盖">
           <p class="artifact__label">Eight boards, one page</p>
-          <svg viewBox="0 0 220 72" role="img" aria-label="八个榜单的成绩条带示意图">
+          <svg viewBox="0 0 220 72" role="img" aria-label="八个榜单用八种颜色标记">
             <polyline points="4,54 34,44 64,48 94,30 124,34 154,20 184,24 214,10"
-              fill="none" stroke="#5d2a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
-            <circle cx="214" cy="10" r="3.2" fill="#5d2a1a"/>
+              fill="none" stroke="#d9d5cf" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="4" cy="54" r="3.6" fill="var(--bench-1)"/>
+            <circle cx="34" cy="44" r="3.6" fill="var(--bench-2)"/>
+            <circle cx="64" cy="48" r="3.6" fill="var(--bench-3)"/>
+            <circle cx="94" cy="30" r="3.6" fill="var(--bench-4)"/>
+            <circle cx="124" cy="34" r="3.6" fill="var(--bench-5)"/>
+            <circle cx="154" cy="20" r="3.6" fill="var(--bench-6)"/>
+            <circle cx="184" cy="24" r="3.6" fill="var(--bench-7)"/>
+            <circle cx="214" cy="10" r="3.6" fill="var(--bench-8)"/>
           </svg>
           <p class="artifact__caption">8 个榜单 · 236 条成绩 · 165 个模型</p>
         </article>

@@ -88,6 +88,21 @@ function pillRow(links, compact) {
   return html;
 }
 
+/** The board's identity colour family: strong / tint / dark layers. */
+function benchNum(id) {
+  const idx = (state.benchIndex && state.benchIndex[id]) || 0;
+  return idx ? (((idx - 1) % 8) + 1) : 0;
+}
+function benchVar(id) {
+  const n = benchNum(id);
+  return n ? "var(--bench-" + n + ")" : "var(--ink)";
+}
+function benchStyle(id) {
+  const n = benchNum(id);
+  if (!n) return "";
+  return ' style="--bench:var(--bench-' + n + ');--bench-tint:var(--bench-tint-' + n + ');--bench-dark:var(--bench-dark-' + n + ')"';
+}
+
 /* --------------------------------------------------------------- data load -- */
 async function getJson(url) {
   const res = await fetch(url, { cache: "no-cache" });
@@ -102,6 +117,8 @@ async function loadData() {
     manifest.benchmarks.map(function (b) { return getJson(b.file); })
   );
   state.manifest = manifest;
+  state.benchIndex = {};
+  manifest.benchmarks.forEach(function (b) { state.benchIndex[b.id] = b.index || 0; });
   state.order = manifest.benchmarks
     .slice()
     .sort(function (a, b) { return (a.index || 0) - (b.index || 0); })
@@ -255,8 +272,8 @@ function renderHero() {
       if (!top) return "";
       const score = top.values[view.primary];
       return (
-        '<div class="ticker__item">' +
-        '<p class="ticker__bench">' + esc(b.name) + "</p>" +
+        '<div class="ticker__item"' + benchStyle(b.id) + '>' +
+        '<p class="ticker__bench"><span class="bench-dot"></span>' + esc(b.name) + "</p>" +
         '<p class="ticker__model">' + esc(top.name) + "</p>" +
         '<p class="ticker__score">' + fmt(score, bench.views[0].digits) + " <span style=\"opacity:.5\">" + (view.primary === "avg" || view.primary === "avg_test" ? "Avg" : "Acc") + "</span></p>" +
         "</div>"
@@ -290,7 +307,7 @@ function renderOverview() {
         .join("");
       const top = bars && list[0];
       return (
-        '<a class="ov-card" href="#leaderboards" data-bench="' + esc(b.id) + '" aria-current="' + (b.id === state.active) + '">' +
+        '<a class="ov-card" href="#leaderboards" data-bench="' + esc(b.id) + '"' + benchStyle(b.id) + ' aria-current="' + (b.id === state.active) + '">' +
         '<div class="ov-card__top"><span class="ov-card__index">' + pad2(idx + 1) + '</span><span class="tag">' + esc(b.nameZh) + "</span></div>" +
         '<div><h3 class="ov-card__title">' + esc(b.name) + '</h3><p class="ov-card__tagline">' + esc(b.tagline) + "</p></div>" +
         '<div class="ov-card__top1"><b>' + (list[0] ? fmt(list[0].values[view.primary], view.digits) : "—") + "</b><span>" + esc(list[0] ? list[0].name : "") + "</span></div>" +
@@ -309,8 +326,8 @@ function renderTabs() {
       const bench = state.benches[b.id];
       const rows = bench.views[0].rows.filter(function (r) { return !r.baseline; }).length;
       return (
-        '<button class="tab" role="tab" data-bench-tab="' + esc(b.id) + '" aria-selected="' + (b.id === state.active) + '" type="button">' +
-        esc(b.name) + "<i>" + rows + "</i></button>"
+        '<button class="tab" role="tab" data-bench-tab="' + esc(b.id) + '"' + benchStyle(b.id) + ' aria-selected="' + (b.id === state.active) + '" type="button">' +
+        '<span class="tab__dot" aria-hidden="true"></span>' + esc(b.name) + "<i>" + rows + "</i></button>"
       );
     })
     .join("");
@@ -355,10 +372,11 @@ function renderPanel() {
     ? '<span class="tag tag--warn" title="' + esc(bench.freshness.note) + '">更新滞后</span>'
     : '<span class="tag tag--open"><svg class="ico" style="width:11px;height:11px" aria-hidden="true"><use href="#i-check"></use></svg>在线同步</span>';
 
+  panel.style.setProperty("--bench", benchVar(bench.id));
   const head =
     '<div class="panel__head">' +
     "<div>" +
-    '<h3 class="panel__title">' + esc(bench.name) + ' <span class="tag tag--brand">' + esc(bench.nameZh) + "</span>" + freshness + "</h3>" +
+    '<h3 class="panel__title"><span class="bench-dot"></span>' + esc(bench.name) + ' <span class="tag tag--brand">' + esc(bench.nameZh) + "</span>" + freshness + "</h3>" +
     '<p class="panel__sub">' + esc(bench.description) + "</p>" +
     "</div>" +
     '<div class="panel__meta">' +
@@ -410,7 +428,7 @@ function renderPanel() {
         const isSorted = sortKey.key === c.key;
         const mark = isSorted ? '<span class="sort-mark">' + (sortKey.dir === "desc" ? "↓" : "↑") + "</span>" : "";
         const groupStart = i === 0 || cols[i - 1].group !== c.group;
-        const cls = ["sortable", i > 3 && c.key !== primary ? "hide-sm" : "", c.key !== primary ? "hide-xs" : "", groupStart ? "grp-start" : ""].filter(Boolean).join(" ");
+        const cls = ["sortable", c.key === primary ? "th-primary" : "", i > 3 && c.key !== primary ? "hide-sm" : "", c.key !== primary ? "hide-xs" : "", groupStart ? "grp-start" : ""].filter(Boolean).join(" ");
         const ariaSort = isSorted ? (sortKey.dir === "desc" ? "descending" : "ascending") : "none";
         return '<th scope="col" class="' + cls + '" aria-sort="' + ariaSort + '" title="' + esc(c.label) + '">' +
           '<button type="button" class="sort-btn" data-sort="' + esc(c.key) + '">' + esc(c.short || c.label) + mark + "</button></th>";
@@ -700,8 +718,8 @@ function renderModels() {
       const chips = g.benches
         .map(function (b) {
           return (
-            '<a class="bench-chip" href="#leaderboards" data-bench="' + esc(b.id) + '" data-bench-view="' + esc(b.viewId) + '" title="' + esc(b.name) + (b.viewLabel ? "（" + esc(b.viewLabel) + "）" : "") + " · 第 " + b.rank + ' 名">' +
-            esc(b.name) + " <b>" + fmt(b.score, b.digits) + "</b></a>"
+            '<a class="bench-chip" href="#leaderboards" data-bench="' + esc(b.id) + '"' + benchStyle(b.id) + ' data-bench-view="' + esc(b.viewId) + '" title="' + esc(b.name) + (b.viewLabel ? "（" + esc(b.viewLabel) + "）" : "") + " · 第 " + b.rank + ' 名">' +
+            '<span class="bench-dot"></span>' + esc(b.name) + " <b>" + fmt(b.score, b.digits) + "</b></a>"
           );
         })
         .join("");

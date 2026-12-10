@@ -18,6 +18,33 @@
   --peach: #fbe1d1;
   --sienna: #5d2a1a;
 
+  /* --- Steep accent families --------------------------------------------
+     Taken from https://steep.app CSS (--color-primary-*, --color-light-*,
+     --color-dark-*). Each family keeps three layers, as the real site does:
+       strong  → fills, dots, rules, bars, large numerals
+       tint    → card and badge backgrounds
+       dark    → small text on paper or on its own tint (all ≥6.8:1)
+     One family per benchmark, so colour answers "which board". */
+  --steep-blue: #2f6fe5;
+  --steep-red: #e53b79;
+  --steep-green: #17975e;
+  --steep-purple: #7a2bec;
+  --steep-mint: #00c67f;
+
+  /* 01 red · 02 green · 03 ochre · 04 blue · 05 purple · 06 mint · 07 peach · 08 navy */
+  --bench-1: #e53b79; --bench-tint-1: #f9eeeb; --bench-dark-1: #753521;
+  --bench-2: #17975e; --bench-tint-2: #e6f4eb; --bench-dark-2: #2b552c;
+  --bench-3: #8a6114; --bench-tint-3: #f8f5e2; --bench-dark-3: #6f4e17;
+  --bench-4: #2f6fe5; --bench-tint-4: #e9f1fe; --bench-dark-4: #174d80;
+  --bench-5: #7a2bec; --bench-tint-5: #f2edfc; --bench-dark-5: #4d2f87;
+  --bench-6: #0f8a5f; --bench-tint-6: #d8efdf; --bench-dark-6: #1f4720;
+  --bench-7: #b4552d; --bench-tint-7: #fbe1d1; --bench-dark-7: #5d2a1a;
+  --bench-8: #174d80; --bench-tint-8: #d3e3fc; --bench-dark-8: #121212;
+
+  /* status badges reuse the same two-layer idea */
+  --badge-open-bg: #e6f4eb;   --badge-open-ink: #2b552c;
+  --badge-closed-bg: #f8f5e2; --badge-closed-ink: #6f4e17;
+
   /* --- type -------------------------------------------------------------- */
   --font-serif: "Signifier", "New York", ui-serif, Georgia, "Songti SC", "Noto Serif SC",
     "Source Han Serif SC", "Times New Roman", serif;

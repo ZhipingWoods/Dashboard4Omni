@@ -25,10 +25,37 @@
 ```
 --ink #17191c        --paper #ffffff      --mist #f2f2f3      --fog #fafafb
 --slate #777b86      --ash #979799        --smoke #a3a6af     --border #ececec
---peach #fbe1d1      --sienna #5d2a1a                          ← 系统里唯一的彩色对
+--peach #fbe1d1      --sienna #5d2a1a
 --font-serif  "Signifier", "New York", ui-serif, Georgia, "Songti SC", "Noto Serif SC", serif
 --font-sans   "Sohne", "Inter", ui-sans-serif, system-ui, "PingFang SC", ...
 ```
+
+### 配色来自真实站点，不是来自摘要
+
+`DESIGN.md` 摘要把 Steep 描述成「97% 无彩色」，**这是错的**。直接抓 `https://steep.app` 的
+样式表后可以看到它真正的调色板（`--color-primary-*` / `--color-light-*` / `--color-dark-*`）：
+
+| 家族 | strong（填充/圆点/条形） | tint（卡片底） | dark（浅底上的小字） |
+|---|---|---|---|
+| blue | `#2f6fe5` | `#e9f1fe` | `#174d80` |
+| red | `#e53b79` | `#f9eeeb` | `#753521` |
+| green | `#17975e` | `#e6f4eb` | `#2b552c` |
+| purple | `#7a2bec` | `#f2edfc` | `#4d2f87` |
+| mint | `#00c67f` | `#d8efdf` | `#1f4720` |
+| peach | `#fbe1d1` | — | `#5d2a1a` |
+| yellow | `#fcf0b6` | `#f8f5e2` | `#6f4e17` |
+
+**每个榜单分到一族**，并严格按三层使用（实测对比度决定的用法，不是审美决定）：
+
+| 层 | 用在哪 | 对比度依据 |
+|---|---|---|
+| strong | 顶部色条、圆点、主指标 meter、tab 圆点 | 非文本，无 4.5 要求 |
+| tint | 概览卡底色、tab 选中底、开源/闭源徽章底 | 文字层用 dark 压在上面 |
+| dark | 小字（13–14px）：卡片标签、名次、主指标表头 | 6.89–14.42:1，全部达 AA |
+
+> strong 色本身在纸白上只有 3.7–4.6:1，**不能直接当 13px 正文色**；这正是原站要另配 dark 层的原因。
+
+8 个榜单的家族分配：01 red · 02 green · 03 ochre · 04 blue · 05 purple · 06 mint · 07 peach · 08 navy。
 
 - **字面**：Signifier / Sohne 是商用字体，按参考给出的替代方案退到 `ui-serif`（macOS 上是 New York）
   与系统无衬线；中文标题落到 **宋体**（"Songti SC"），这是中文编辑体最接近 Signifier 的处理。
@@ -43,8 +70,9 @@
    参考明确禁止在衬线里用 600/500 —— 这是"低语式权威"的来源；一旦加粗就变成普通大标题。
    数字（榜单分数、统计值）走无衬线 + `tabular-nums`，**不用等宽字体**：等宽是"终端感"，正是上一版被说"很 AI"的原因之一。
 
-2. **桃色卡片全页只出现一次**，放在「方法」里的口径声明。
-   参考的原话是 "these cards should be rare (one per page maximum)"；它是版面里唯一的暖色标点，多了就变成配色而非版式。
+2. **颜色只用来回答「这是哪个榜」**。
+   每个榜单一个色族，出现在：概览卡底色+色条、tab 圆点与选中态、表头主指标色、前三名次、主指标 meter、模型索引里的小圆点。
+   没有任何一处是纯装饰。桃色卡片（`#fbe1d1`）现在是 MMAU-Pro 的 tint 家族成员，不再需要「全页仅一次」的特殊规则。
 
 3. **表格是浮动 artifact，不是仪表盘面板。**
    白底 + `20px` 圆角 + `0 20px 25px -5px` 软投影，像被摆在纸面上的一张数据纸。
