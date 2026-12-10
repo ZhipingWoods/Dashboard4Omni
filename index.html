@@ -106,9 +106,10 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow">01 — Overview</p>
         <h2 class="section__title" id="overview-title">各方向，一张总览</h2>
-        <p class="section__desc">每张卡片是一个榜单的当前状态：收录条目、榜首模型，以及前三名的得分分布。</p>
+        <p class="section__desc">收录条目、榜首与全场分布。</p>
       </header>
       <div class="overview" id="overview-grid"></div>
+      <figure class="figure-card" id="ablation" aria-label="Daily-Omni 模态消融三维对比"></figure>
     </div>
   </section>
 
@@ -117,7 +118,7 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow">02 — Leaderboards</p>
         <h2 class="section__title">榜单</h2>
-        <p class="section__desc">默认按主指标降序排列；点击表头可切换排序，点击行展开完整指标与模型入口。</p>
+        <p class="section__desc">默认按主指标降序；可切表格看全部指标。</p>
       </header>
       <div class="tabs" id="bench-tabs" role="tablist" aria-label="榜单切换"></div>
       <div class="panel" id="bench-panel" role="tabpanel" aria-live="polite"></div>
@@ -129,7 +130,7 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow">03 — Models</p>
         <h2 class="section__title">模型</h2>
-        <p class="section__desc">按上榜次数、机构或名称查找模型；卡片上的入口都已做过可访问性校验。</p>
+        <p class="section__desc">按上榜次数、机构或名称查找。</p>
       </header>
       <div class="toolbar" id="model-toolbar">
         <label class="field field--search">
@@ -149,7 +150,7 @@
       <header class="section__head" data-reveal>
         <p class="eyebrow">04 — Method</p>
         <h2 class="section__title">数据是怎么来的</h2>
-        <p class="section__desc">看板本身不产生任何评测数字：所有分数都直接取自各基准的官方发布，脚本只做搬运与归一化。</p>
+        <p class="section__desc">分数全部取自各基准的官方发布，脚本只做搬运。</p>
       </header>
 
       <div class="method">

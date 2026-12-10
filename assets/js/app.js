@@ -1,3 +1,5 @@
+import { barRows, radar, donut, iso3d } from "./charts.js";
+
 /**
  * OmniBoard — static leaderboard dashboard.
  * No framework, no build step: fetch three JSON artifacts and render.
@@ -22,6 +24,7 @@ const state = {
   sort: new Map(),    /* "bench:view" -> { key, dir } */
   expanded: new Set(),
   access: "all",
+  chartMode: "chart",   /* charts first: the page should read visually, not as a spreadsheet */
   query: "",
   modelQuery: "",
   modelAccess: "all",
@@ -414,6 +417,59 @@ function renderOverview() {
   collectReveals(grid);
 }
 
+/**
+ * Daily-Omni publishes the same models under three input conditions. That is a
+ * genuine third dimension, so it gets the one 3-D chart on the page.
+ */
+function renderAblation() {
+  const host = document.getElementById("ablation");
+  const bench = state.benches["daily-omni"];
+  if (!host || !bench) return;
+  const full = bench.views.filter(function (v) { return v.id === "omni-av"; })[0];
+  const visual = bench.views.filter(function (v) { return v.id === "omni-visual"; })[0];
+  const audio = bench.views.filter(function (v) { return v.id === "omni-audio"; })[0];
+  if (!full || !visual || !audio) return;
+  /* only models that actually appear under all three conditions can be compared */
+  const visualById = {};
+  visual.rows.forEach(function (r) { visualById[r.id] = r; });
+  const audioById = {};
+  audio.rows.forEach(function (r) { audioById[r.id] = r; });
+  const top = full.rows
+    .filter(function (r) {
+      return !r.baseline &&
+        typeof r.values[full.primary] === "number" &&
+        visualById[r.id] && typeof visualById[r.id].values[visual.primary] === "number" &&
+        audioById[r.id] && typeof audioById[r.id].values[audio.primary] === "number";
+    })
+    .slice(0, 5);
+  const colors = ["var(--bench-1)", "var(--bench-2)", "var(--bench-3)"];
+  const groups = top.map(function (r) {
+    const inVisual = visualById[r.id];
+    const inAudio = audioById[r.id];
+    return {
+      label: (function (n) {
+        const s = n.replace(/\s*\(.*?\)\s*/g, " ").trim();
+        return s.length > 18 ? s.slice(0, 11) + "…" + s.slice(-5) : s;
+      })(r.name),
+      values: [r.values[full.primary], inVisual ? inVisual.values[visual.primary] : null, inAudio ? inAudio.values[audio.primary] : null],
+      colors: colors,
+    };
+  });
+  host.innerHTML =
+    '<figcaption class="figure-card__cap"><span class="figure-card__title">同一批模型，减去一种模态</span>' +
+    '<span class="figure-card__sub">Daily-Omni · 全模态 / 仅视觉 / 仅音频</span></figcaption>' +
+    iso3d(groups, {
+      digits: 1,
+      max: 100,
+      aria: "Daily-Omni 前三模态条件的三维柱状对比",
+      legend: [
+        { label: "视觉 + 音频", color: colors[0] },
+        { label: "仅视觉", color: colors[1] },
+        { label: "仅音频", color: colors[2] },
+      ],
+    });
+}
+
 function renderTabs() {
   document.getElementById("bench-tabs").innerHTML = state.displayOrder.map(function (id) {
       return state.manifest.benchmarks.filter(function (b) { return b.id === id; })[0];
@@ -477,7 +533,7 @@ function renderPanelInner() {
     '<div class="panel__head">' +
     "<div>" +
     '<h3 class="panel__title"><span class="bench-dot"></span>' + esc(bench.name) + ' <span class="tag tag--brand">' + esc(bench.nameZh) + "</span>" + freshness + "</h3>" +
-    '<p class="panel__sub">' + esc(bench.description) + "</p>" +
+    '<p class="panel__sub">' + esc(bench.description.split("。")[0]) + "。</p>" +
     "</div>" +
     '<div class="panel__meta">' +
     (bench.sources || [])
@@ -502,6 +558,13 @@ function renderPanelInner() {
     '<div class="panel__toolbar">' +
     '<label class="field"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>' +
     '<input type="search" id="bench-search" placeholder="筛选模型…" value="' + esc(state.query) + '" aria-label="在榜单内筛选模型"></label>' +
+    '<div class="chips" role="group" aria-label="呈现方式">' +
+    [["chart", "图表"], ["table", "表格"]]
+      .map(function (pair) {
+        return '<button class="chip" type="button" data-chart="' + pair[0] + '" aria-pressed="' + (state.chartMode === pair[0]) + '">' + pair[1] + "</button>";
+      })
+      .join("") +
+    "</div>" +
     '<div class="chips" role="group" aria-label="按可见性筛选">' +
     [["all", "全部"], ["open", "开源"], ["closed", "闭源"]]
       .map(function (pair) {
@@ -535,6 +598,28 @@ function renderPanelInner() {
       })
       .join("") +
     "<th></th></tr>";
+
+  /* ---- chart rendering: bars first, the table stays one click away ---- */
+  const chartItems = rows.map(function (r) {
+    return { label: r.name, value: r.values[primary] };
+  }).filter(function (it) { return typeof it.value === "number"; });
+  const openCount = rows.filter(function (r) { return rowAccess(r) === "open"; }).length;
+  const closedCount = rows.filter(function (r) { return rowAccess(r) === "closed"; }).length;
+  const donutBlock = (openCount || closedCount)
+    ? '<div class="panel__split">' +
+      donut([
+        { label: "开源权重", value: openCount, color: "var(--bench)" },
+        { label: "闭源 API", value: closedCount, color: "var(--bench-dark)" },
+      ], { unit: "个模型", aria: "权限分布" }) +
+      "</div>"
+    : "";
+
+  const chartBody =
+    '<div class="chart-view">' +
+    '<figure class="chart-figure">' +
+    '<figcaption class="chart-figure__cap"><span>' + esc(primaryCol ? primaryCol.label : primary) + "</span><span>共 " + chartItems.length + " 个模型</span></figcaption>" +
+    barRows(chartItems, { color: benchVar(bench.id), digits: view.digits }) +
+    "</figure>" + donutBlock + "</div>";
 
   const body = rows
     .map(function (r, i) {
@@ -616,6 +701,21 @@ function renderPanelInner() {
         })
         .join("");
 
+      const radarAxes = cols.filter(function (c) { return c.key !== primary; });
+      const radarValues = radarAxes.map(function (c) {
+        const v = r.values[c.key];
+        if (typeof v !== "number") return 0;
+        const rng = rangeByCol[c.key];
+        return rng.max > 0 ? Math.max(6, Math.min(100, (v / rng.max) * 100)) : 0;
+      });
+      const radarBlock = radarAxes.length >= 4
+        ? '<div><p class="detail__label">能力形状</p>' + radar(
+            [{ label: r.name, values: radarValues, color: benchVar(bench.id) }],
+            radarAxes.map(function (c) { return c.short || c.label; }),
+            { aria: r.name + " 能力雷达图" }
+          ) + "</div>"
+        : "";
+
       const detail =
         '<tr class="detail' + (expanded ? "" : "") + '"><td colspan="' + (cols.length + 3) + '">' +
         '<div class="detail__grid"><div>' +
@@ -624,6 +724,7 @@ function renderPanelInner() {
         (model.note ? '<p class="detail__note" style="margin-top:16px">' + esc(model.note) + "</p>" : "") +
         "</div>" +
         '<div class="detail__side">' +
+        radarBlock +
         '<div><p class="detail__label">模型入口</p><div class="link-row">' +
         (pillRow(model.links, false) || '<span class="detail__note">该模型暂无公开权重或仓库入口</span>') +
         "</div></div>" +
@@ -671,9 +772,10 @@ function renderPanelInner() {
 
   const switched = animateBars && state._hasRenderedOnce;
   state._hasRenderedOnce = true;
-  panel.innerHTML = head + toolbar +
-    '<div class="table-wrap"><table class="table lt"><thead>' + groupRow + colRow + "</thead><tbody>" + body + baselineRows + "</tbody></table></div>" +
-    foot;
+  const mainBlock = state.chartMode === "chart"
+    ? chartBody
+    : '<div class="table-wrap"><table class="table lt"><thead>' + groupRow + colRow + "</thead><tbody>" + body + baselineRows + "</tbody></table></div>";
+  panel.innerHTML = head + toolbar + mainBlock + foot;
 
   if (switched && !REDUCED_MOTION) {
     panel.classList.add("is-switching");
@@ -982,6 +1084,12 @@ function bindEvents() {
       renderPanel();
       return;
     }
+    const chartChip = e.target.closest("[data-chart]");
+    if (chartChip) {
+      state.chartMode = chartChip.getAttribute("data-chart");
+      renderPanel();
+      return;
+    }
     const viewChip = e.target.closest("[data-view]");
     if (viewChip) {
       state.view = viewChip.getAttribute("data-view");
@@ -1066,6 +1174,7 @@ async function init() {
   renderHero();
   renderTabs();
   renderOverview();
+  renderAblation();
   renderPanel();
   renderModels();
   renderSources();

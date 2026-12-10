@@ -552,3 +552,72 @@ tr.is-open .row-toggle .ico { transform: rotate(180deg); }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* ================================================================= charts ==== */
+.chart-view { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--s32); align-items: start; padding: var(--s24) var(--s32) var(--s32); }
+.chart-figure { margin: 0; }
+.chart-figure__cap {
+  display: flex; justify-content: space-between; gap: var(--s16);
+  font-size: 12px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em;
+  padding-bottom: var(--s12); border-bottom: 1px solid var(--border); margin-bottom: var(--s16);
+}
+.bar-rows { display: grid; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: 22px minmax(120px, 220px) minmax(0, 1fr) 52px; align-items: center; gap: var(--s12); }
+.bar-row__rank { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.bar-row__name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.bar-row__track { height: 16px; border-radius: 3px; background: color-mix(in srgb, var(--bench) 9%, transparent); overflow: hidden; }
+.bar-row__fill {
+  display: block; height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bench) 78%, transparent), var(--bench));
+  transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar-row__val { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.panel__split { padding: var(--s16); border-radius: var(--radius-card); background: var(--fog); }
+
+/* radar */
+.radar { width: 100%; max-width: 280px; height: auto; }
+.radar__ring { fill: none; stroke: var(--border); stroke-width: 1; }
+.radar__spoke { stroke: var(--border); stroke-width: 1; }
+.radar__area { fill: color-mix(in srgb, var(--c) 22%, transparent); stroke: var(--c); stroke-width: 1.6; }
+.radar__label { font-size: 9px; fill: var(--ink-2); }
+.radar__legend { display: flex; gap: var(--s12); list-style: none; margin: var(--s8) 0 0; padding: 0; font-size: 12px; color: var(--ink-2); }
+.radar__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.radar__swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; }
+
+/* donut */
+.donut { display: grid; justify-items: center; gap: var(--s8); }
+.donut svg { width: 150px; height: 150px; }
+.donut__total { font-family: var(--font-serif); font-size: 26px; fill: var(--ink); }
+.donut__unit { font-size: 10px; fill: var(--ink-2); }
+.donut__legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12px; color: var(--ink-2); }
+.donut__legend li { display: flex; align-items: center; gap: 6px; }
+.donut__legend b { color: var(--ink); font-weight: 500; }
+.donut__swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+/* one isometric figure */
+.figure-card {
+  margin: var(--s40) 0 0; padding: var(--s24) var(--s20) var(--s16);
+  background: var(--paper); border-radius: var(--radius-card); box-shadow: var(--shadow-artifact);
+}
+.figure-card__cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s16); flex-wrap: wrap; margin-bottom: var(--s8); }
+.figure-card__title { font-family: var(--font-serif); font-size: 22px; letter-spacing: -0.2px; }
+.figure-card__sub { font-size: 12px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.07em; }
+.iso { display: grid; justify-items: center; }
+.iso svg { width: 100%; max-width: 860px; height: auto; }
+.iso__val { font-size: 10px; fill: var(--ink-2); }
+.iso__group { font-size: 10px; fill: var(--ink-2); }
+.iso__axis { stroke: var(--border); stroke-width: 1; }
+
+@media (max-width: 1080px) {
+  .chart-view { grid-template-columns: 1fr; }
+  .panel__split { max-width: 240px; }
+}
+@media (max-width: 720px) {
+  .chart-view { padding: var(--s16); gap: var(--s20); }
+  .bar-row { grid-template-columns: 18px minmax(0, 1fr) 64px; }
+  .bar-row__track { display: none; }
+  .bar-row { grid-template-columns: 18px minmax(0, 1fr) 46px 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-row__fill { transition: none; }
+}
