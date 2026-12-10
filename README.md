@@ -2,7 +2,7 @@
 
 把 **8 个全模态评测榜单**收进同一块屏幕：同一处对比排名、查看分项指标、比较模型能力形状，并直接跳到每个模型的权重、代码与数据入口。
 
-纯静态站点（零前端依赖、零构建步骤），数据由脚本从官方上游自动同步，每周由 GitHub Actions 提交差异并部署到 GitHub Pages。
+纯静态站点（零前端依赖、零构建步骤），数据由脚本从官方上游自动同步：GitHub Actions **每 6 小时**抓取一次、有差异即提交并自动重新部署到 GitHub Pages；打开着的页面每 5 分钟检查一次 `data/manifest.json`，有新数据会提示一键刷新（后台标签页则静默更新）。
 
 ![首屏](docs/preview-desktop.png)
 ![总览](docs/preview-overview.png)
@@ -116,7 +116,7 @@ index.html                              静态站点 → GitHub Pages
 │   ├── shot.mjs / probe.mjs   视觉 QA 工具（截图 / 页面内取值，仅开发用）
 ├── docs/preview-*.png         各区块预览图
 ├── experiments/astryx-preview/  评估用的 Astryx 试做，**未接入站点**（见其 README）
-├── .github/workflows/         pages.yml（部署）+ sync.yml（每周同步）
+├── .github/workflows/         pages.yml（部署）+ sync.yml（每 6 小时同步，完成后触发部署）
 ├── docs/
 │   ├── DATA.md                数据字典（榜单 JSON 与模型注册表逐字段）
 │   ├── ADAPTERS.md            适配器编写指南（新增榜单的完整步骤）
@@ -168,7 +168,7 @@ index.html                              静态站点 → GitHub Pages
 
 **OmniBoard** is a static dashboard for eight public omni-modal leaderboards (Daily-Omni, TimeLens-Bench, MMAU, EmbSpatial-Bench, WorldSense, OmniBench, MMAU-Pro, OmniVideoBench). It renders ranked bar charts, a licence donut, a capability radar, a dumbbell comparison, a score histogram and a model × board coverage matrix — all hand-written SVG, no chart library, no build step.
 
-`npm run sync` re-fetches each upstream (HTML tables, an inline JS constant, official JSON endpoints and one paper table) into normalised JSON; a scheduled GitHub Action commits the diff weekly and redeploys Pages. All 298 outbound references (~200 unique URLs) are HTTP-checked in CI.
+`npm run sync` re-fetches each upstream (HTML tables, an inline JS constant, official JSON endpoints and one paper table) into normalised JSON; a scheduled GitHub Action runs every 6 hours, commits any diff and redeploys Pages; open pages poll the manifest every 5 minutes and offer a one-click refresh. All 298 outbound references (~200 unique URLs) are HTTP-checked in CI.
 
 ## License
 

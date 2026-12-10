@@ -2,12 +2,17 @@ name: Sync leaderboards
 
 on:
   schedule:
-    # Mondays 02:17 UTC — picks up whatever the upstream leaderboards shipped last week.
-    - cron: "17 2 * * 1"
+    # Every 6 hours (at :23 to stay off the top-of-hour rush). The open page also
+    # polls data/manifest.json every 5 minutes, so readers pick up a sync without reloading.
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -34,8 +39,11 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           if [ -n "$(git status --porcelain data)" ]; then
             git add data
-            git commit -m "chore(data): sync leaderboards ($(date -u +%Y-%m-%d))"
+            git commit -m "chore(data): sync leaderboards ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           else
             echo "No upstream changes."
           fi
+      # Deployment: pages.yml listens for this workflow's completion (workflow_run),
+      # because a push made with GITHUB_TOKEN does not trigger other workflows.

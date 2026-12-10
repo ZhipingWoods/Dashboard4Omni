@@ -3,6 +3,12 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
+  # Redeploy after every scheduled sync. A push made by the sync job with
+  # GITHUB_TOKEN would not fire the `push` trigger above.
+  workflow_run:
+    workflows: ["Sync leaderboards"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,13 +22,18 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
