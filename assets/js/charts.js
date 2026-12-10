@@ -253,31 +253,41 @@ export function histogram(values, opts) {
  */
 export function dotMatrix(rows, cols, has, opts) {
   const o = opts || {};
-  /* built at 1 user unit = 1 px so the labels never get scaled up by CSS */
+  /* built at 1 user unit = 1 px and rendered at that size (width/height attrs),
+     so labels never get scaled up by CSS on wide screens */
   const cell = o.cell || 26;
+  const rowH = o.rowH || cell;
   const labelW = o.labelW || 280;
   const headH = o.headH || 86;
   const w = labelW + cols.length * cell + 8;
-  const h = headH + rows.length * cell + 6;
+  const svgW = w + (o.headOverflow == null ? 72 : o.headOverflow); /* room for the last rotated header */
+  const h = headH + rows.length * rowH + 6;
   let heads = "";
   cols.forEach(function (c, i) {
-    heads += '<g transform="translate(' + (labelW + i * cell + cell / 2) + ' ' + (headH - 10) + ') rotate(-52)">' +
-      '<text class="dm__head" x="0" y="0" text-anchor="start">' + esc(c.short) + "</text></g>";
+    const cx = labelW + i * cell + cell / 2;
+    heads += '<line class="dm__col" x1="' + cx + '" y1="' + (headH - 4) + '" x2="' + cx + '" y2="' + (h - 4) + '"/>' +
+      '<g transform="translate(' + (cx - 2) + " " + (headH - 12) + ') rotate(-38)">' +
+      '<text class="dm__head" x="0" y="0" text-anchor="start" style="--c:' + c.color + '">' + esc(c.short) + "</text></g>";
   });
   let body = "";
   rows.forEach(function (r, ri) {
-    const y = headH + ri * cell + cell / 2;
-    body += '<g class="dm__row-hit" data-name="' + esc(r.name) + '">' +
-      '<rect class="dm__hit" x="0" y="' + (y - cell / 2) + '" width="' + w + '" height="' + cell + '" rx="3"/>' +
-      '<text class="dm__label" x="0" y="' + (y + 3.5) + '">' + esc(r.name) + "</text>";
+    const y = headH + ri * rowH + rowH / 2;
+    const full = r.full || r.name;
+    let count = 0;
+    let dots = "";
     cols.forEach(function (c, ci) {
       const on = has(r, c);
-      body += '<circle class="dm__dot' + (on ? " is-on" : "") + '" cx="' + (labelW + ci * cell + cell / 2) + '" cy="' + y + '" r="4.6"' +
-        (on ? ' style="--c:' + c.color + '"' : "") + "/>";
+      if (on) count++;
+      dots += '<circle class="dm__dot' + (on ? " is-on" : "") + '" cx="' + (labelW + ci * cell + cell / 2) + '" cy="' + y + '" r="' + (on ? 6 : 3.5) + '"' +
+        (on ? ' style="--c:' + c.color + '"' : "") + "><title>" + esc(full + " · " + c.short + (on ? " ✓" : " —")) + "</title></circle>";
     });
-    body += "</g>";
+    body += '<g class="dm__row-hit" data-name="' + esc(full) + '">' +
+      '<rect class="dm__hit" x="0" y="' + (y - rowH / 2) + '" width="' + w + '" height="' + rowH + '" rx="8"/>' +
+      '<text class="dm__label" x="10" y="' + (y + 4) + '">' + esc(r.name) + "</text>" +
+      '<text class="dm__count" x="' + (labelW - 14) + '" y="' + (y + 4) + '" text-anchor="end">' + count + "</text>" +
+      dots + "</g>";
   });
-  return '<svg class="dot-matrix" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(o.aria || "模型与榜单覆盖矩阵") + '">' +
+  return '<svg class="dot-matrix" width="' + svgW + '" height="' + h + '" viewBox="0 0 ' + svgW + " " + h + '" role="img" aria-label="' + esc(o.aria || "模型与榜单覆盖矩阵") + '">' +
     heads + body + "</svg>";
 }
 

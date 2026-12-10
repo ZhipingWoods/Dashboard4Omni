@@ -216,11 +216,13 @@ async function getJson(url) {
   return res.json();
 }
 
-async function loadData() {
-  const manifest = await getJson("data/manifest.json");
-  const registry = await getJson("data/models.json");
+async function loadData(bust) {
+  /* a bust token sidesteps the Pages CDN cache when a live refresh pulls new data */
+  const q = bust ? "?t=" + bust : "";
+  const manifest = await getJson("data/manifest.json" + q);
+  const registry = await getJson("data/models.json" + q);
   const payloads = await Promise.all(
-    manifest.benchmarks.map(function (b) { return getJson(b.file); })
+    manifest.benchmarks.map(function (b) { return getJson(b.file + q); })
   );
   state.manifest = manifest;
   state.benchIndex = {};
@@ -339,6 +341,59 @@ function repoUrl() {
   return SITE_REPO;
 }
 
+/** Ranked, non-baseline rows of a board's default view. */
+function leaders(id) {
+  const bench = state.benches[id];
+  const view = bench.views[0];
+  const key = view.primary;
+  return {
+    view: view,
+    rows: view.rows
+      .filter(function (r) { return !r.baseline && typeof r.values[key] === "number"; })
+      .sort(function (a, b) { return b.values[key] - a.values[key]; }),
+  };
+}
+
+/** Hero fragments are drawn from the data, so they can never go stale. */
+function renderHeroArtifacts() {
+  const firstId = state.displayOrder[0];
+  const topEl = document.getElementById("hero-top");
+  if (topEl && firstId) {
+    const l = leaders(firstId);
+    const meta = state.manifest.benchmarks.filter(function (b) { return b.id === firstId; })[0] || {};
+    topEl.setAttribute("style", "--bench:" + benchVar(firstId));
+    topEl.innerHTML =
+      '<p class="artifact__label"><span class="bench-dot"></span>' + esc(meta.name || firstId) + " · Top 3</p>" +
+      '<ol class="mini-list">' +
+      l.rows.slice(0, 3).map(function (r, i) {
+        return '<li><span class="mini-list__rank' + (i === 0 ? " is-lead" : "") + '">' + (i + 1) + "</span>" +
+          '<span class="mini-list__name" title="' + esc(r.name) + '">' + esc(r.name) + "</span>" +
+          '<span class="mini-list__val">' + fmt(r.values[l.view.primary], l.view.digits) + "</span></li>";
+      }).join("") +
+      "</ol>";
+  }
+  const boardsEl = document.getElementById("hero-boards");
+  if (boardsEl) {
+    const items = state.displayOrder.map(function (id) {
+      const l = leaders(id);
+      const meta = state.manifest.benchmarks.filter(function (b) { return b.id === id; })[0] || {};
+      const v = l.rows[0] ? l.rows[0].values[l.view.primary] : null;
+      return { id: id, name: meta.name || id, v: v };
+    }).filter(function (x) { return typeof x.v === "number"; });
+    boardsEl.innerHTML =
+      '<p class="artifact__label">各榜榜首分数</p>' +
+      '<ul class="spark-cols" role="list">' +
+      items.map(function (x) {
+        return '<li' + benchStyle(x.id) + ' title="' + esc(x.name) + " · " + x.v + '">' +
+          '<span class="spark-cols__bar" data-h="' + Math.max(4, Math.min(100, x.v)).toFixed(1) + '" style="height:0"></span>' +
+          '<span class="spark-cols__val">' + Math.round(x.v) + "</span></li>";
+      }).join("") +
+      "</ul>" +
+      '<p class="artifact__caption">悬停查看榜单 · 纵轴 0–100</p>';
+    runMotion(boardsEl);
+  }
+}
+
 const ZH_NUM = { 4: "四", 5: "五", 6: "六", 7: "七", 8: "八", 9: "九", 10: "十", 11: "十一", 12: "十二" };
 
 function renderHero() {
@@ -379,6 +434,8 @@ function renderHero() {
     .join("");
   runMotion(statsEl);
   collectReveals(statsEl);
+
+  renderHeroArtifacts();
 
   document.getElementById("ticker").innerHTML = state.manifest.benchmarks
     .map(function (b) {
@@ -986,11 +1043,11 @@ function renderModelAnalysis() {
   const matrix = dotMatrix(
     top.map(function (g) {
       const n = g.model.name || "";
-      return { name: n.length > 15 ? n.slice(0, 9) + "…" + n.slice(-4) : n, group: g };
+      return { name: n.length > 26 ? n.slice(0, 25) + "…" : n, full: n, group: g };
     }),
     cols,
     function (r, c) { return has(r.group, c); },
-    { aria: "上榜最多的模型与所在榜单", cell: 20, labelW: 160, headH: 68 }
+    { aria: "上榜最多的模型与所在榜单", cell: 58, rowH: 30, labelW: 230, headH: 104 }
   );
 
   host.innerHTML =
@@ -1003,7 +1060,7 @@ function renderModelAnalysis() {
     '<div class="analysis-matrix">' +
       '<h3 class="analysis-matrix__title">谁同时出现在多个榜单上</h3>' +
       '<p class="analysis-matrix__hint">上榜最多的 14 个模型 × 8 个榜单，实心点表示该模型在该榜有成绩。</p>' +
-      matrix +
+      '<div class="dm-scroll">' + matrix + "</div>" +
     "</div></div>";
   /* clicking a matrix row filters the index to that model */
   host.querySelectorAll(".dm__row-hit").forEach(function (hit) {
@@ -1362,6 +1419,108 @@ function bindEvents() {
   });
 }
 
+/* ------------------------------------------------------------ live update -- */
+/* The data is re-synced upstream on a schedule (see .github/workflows/sync.yml).
+   The open page polls the tiny manifest; when generatedAt moves it reloads the
+   boards — silently if the tab is in the background, via a toast otherwise. */
+const POLL_MS = 5 * 60 * 1000;
+let pendingUpdate = false;
+
+function renderAll() {
+  if (!state.benches[state.active]) state.active = state.order.filter(function (id) { return state.benches[id]; })[0];
+  const views = state.benches[state.active].views;
+  if (!views.some(function (v) { return v.id === state.view; })) state.view = views[0].id;
+  renderNav();
+  renderHero();
+  renderTabs();
+  renderOverview();
+  renderAblation();
+  renderPanel();
+  renderModels();
+  renderSources();
+  collectReveals(document);
+}
+
+function renderLivePill(checking) {
+  const pill = document.getElementById("live-pill");
+  const text = document.getElementById("live-pill-text");
+  if (!pill || !text || !state.manifest) return;
+  pill.classList.toggle("is-checking", !!checking);
+  text.textContent = checking
+    ? "正在检查更新…"
+    : "实时同步 · 数据更新于 " + timeAgo(state.manifest.generatedAt) + " · 每 6 小时抓取官方榜单";
+}
+
+function showToast(message, actionLabel, onAction) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.innerHTML = "<span>" + esc(message) + "</span>" + (actionLabel ? '<button type="button">' + esc(actionLabel) + "</button>" : "");
+  el.hidden = false;
+  const btn = el.querySelector("button");
+  if (btn) btn.addEventListener("click", function () { el.hidden = true; onAction(); });
+  clearTimeout(showToast.timer);
+  if (!actionLabel) showToast.timer = setTimeout(function () { el.hidden = true; }, 4200);
+}
+
+async function applyUpdate() {
+  const before = state.manifest.generatedAt;
+  await loadData(Date.now());
+  pendingUpdate = false;
+  renderAll();
+  if (state.manifest.generatedAt !== before) showToast("榜单已更新到 " + stamp(state.manifest.generatedAt));
+}
+
+async function checkForUpdate() {
+  if (!state.manifest || pendingUpdate) return;
+  renderLivePill(true);
+  try {
+    const res = await fetch("data/manifest.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const next = await res.json();
+    if (next.generatedAt && next.generatedAt !== state.manifest.generatedAt) {
+      pendingUpdate = true;
+      if (document.hidden) await applyUpdate();
+      else showToast("官方榜单有新数据", "立即刷新", function () { applyUpdate().catch(function () {}); });
+    }
+  } catch (err) {
+    /* offline or mid-deploy: try again on the next tick */
+  } finally {
+    renderLivePill(false);
+  }
+}
+
+function startLiveUpdates() {
+  renderLivePill(false);
+  setInterval(checkForUpdate, POLL_MS);
+  /* relative times ("3 小时前") drift; refresh them every minute */
+  setInterval(function () { renderNav(); renderLivePill(false); }, 60 * 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) return;
+    if (pendingUpdate) applyUpdate().catch(function () {});
+    else checkForUpdate();
+  });
+}
+
+/* nav: hairline once the page scrolls, and mark the section in view */
+function initNavState() {
+  const nav = document.querySelector(".nav");
+  const onScroll = function () { if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (typeof IntersectionObserver !== "function") return;
+  const links = Array.prototype.slice.call(document.querySelectorAll(".nav__links a"));
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id); });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["overview", "leaderboards", "models", "method"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+}
+
 /* ------------------------------------------------------------------- boot -- */
 async function init() {
   document.getElementById("model-filters").innerHTML = [["all", "全部"], ["open", "开源"], ["closed", "闭源"]]
@@ -1395,6 +1554,8 @@ async function init() {
   collectReveals(document);
   bindEvents();
   syncHash();
+  initNavState();
+  startLiveUpdates();
 }
 
 init();
