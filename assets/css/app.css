@@ -174,21 +174,17 @@ em { font-style: italic; }
 
 /* ------------------------------------------------------------------ tabs -- */
 .tabs {
-  display: flex; gap: 4px; padding: 4px; width: fit-content; max-width: 100%;
-  overflow-x: auto; scrollbar-width: none; border-radius: var(--radius-pill);
-  background: var(--paper); border: 1px solid var(--border);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; width: fit-content; max-width: 100%;
+  border-radius: var(--radius-card); background: var(--paper); border: 1px solid var(--border);
 }
-.tabs::-webkit-scrollbar { display: none; }
 .tab {
-  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px;
-  border-radius: var(--radius-pill); font-size: 15px; color: var(--slate);
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px;
+  border-radius: var(--radius-pill); font-size: 14px; color: var(--slate); letter-spacing: -0.1px;
   white-space: nowrap; transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-.tab i { font-style: normal; font-size: 13px; color: var(--ash); font-variant-numeric: tabular-nums; }
+.tab i { font-style: normal; font-size: 12px; color: var(--ash); font-variant-numeric: tabular-nums; }
 .tab[aria-selected="true"] i { color: rgba(255, 255, 255, 0.62); }
 
 /* ----------------------------------------------------------------- panel -- */
@@ -322,26 +318,29 @@ tr.is-open .row-toggle .ico { transform: rotate(180deg); }
 
 /* ----------------------------------------------------------------- models -- */
 .toolbar { display: flex; align-items: center; gap: var(--s16); flex-wrap: wrap; margin-bottom: var(--s32); }
-.models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s16); }
+.models { display: grid; grid-template-columns: 1fr; gap: 0; }
 .model-card {
-  display: flex; flex-direction: column; gap: var(--s20);
-  background: var(--mist); border-radius: var(--radius-card); padding: var(--s24) var(--s20);
+  display: grid; grid-template-columns: minmax(200px, 26%) minmax(0, 1fr) auto;
+  align-items: center; gap: var(--s24);
+  background: transparent; border-radius: 0; border-bottom: 1px solid var(--border);
+  padding: var(--s20) var(--s12);
   transition: background var(--dur) var(--ease);
 }
-.model-card:hover { background: #ebebed; }
-.model-card__head { display: flex; align-items: flex-start; gap: var(--s12); }
+.models .model-card:first-child { border-top: 1px solid var(--border); }
+.model-card:hover { background: var(--fog); }
+.model-card__head { display: flex; align-items: center; gap: var(--s12); }
 .model-card__id { min-width: 0; flex: 1; }
-.model-card__name { font-size: var(--text-body-lg); line-height: 1.25; letter-spacing: -0.2px; }
-.model-card__meta { margin-top: 6px; font-size: 13px; color: var(--slate); }
+.model-card__name { font-size: 17px; line-height: 1.3; letter-spacing: -0.15px; }
+.model-card__meta { margin-top: 2px; font-size: 13px; color: var(--slate); }
 .mini-plural { color: var(--ash); }
-.model-card__benches { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: auto; padding-top: var(--s16); border-top: 1px solid #e2e2e4; }
+.model-card__benches { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .bench-chip {
   display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ash);
 }
 .bench-chip + .bench-chip::before { content: "·"; color: var(--smoke); margin-right: 20px; }
 .bench-chip:hover { color: var(--ink); }
 .bench-chip b { font-weight: var(--w450); color: var(--ink); font-variant-numeric: tabular-nums; }
-.model-card__links { display: flex; flex-wrap: wrap; gap: var(--s16); border-top: 1px solid #e2e2e4; padding-top: var(--s16); }
+.model-card__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s16); }
 .link-ico { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--slate); }
 .link-ico:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .link-ico .ico { width: 14px; height: 14px; }
@@ -389,7 +388,7 @@ tr.is-open .row-toggle .ico { transform: rotate(180deg); }
 /* ------------------------------------------------------------- responsive -- */
 @media (max-width: 1080px) {
   .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .models { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .model-card { grid-template-columns: minmax(180px, 34%) minmax(0, 1fr) auto; gap: var(--s16); }
   .ticker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ticker__item:nth-child(4n + 1) { border-left: 1px solid var(--border); padding-left: var(--s20); }
   .ticker__item:nth-child(2n + 1) { border-left: 0; padding-left: 0; }
@@ -408,10 +407,21 @@ tr.is-open .row-toggle .ico { transform: rotate(180deg); }
   .detail__grid { grid-template-columns: 1fr; gap: var(--s24); }
   .section { padding: var(--s64) 0; }
 }
+@media (max-width: 860px) {
+  .model-card { grid-template-columns: 1fr; gap: var(--s12); padding: var(--s20) var(--s8); }
+  .model-card__links { justify-content: flex-start; }
+}
 @media (max-width: 720px) {
+  /* eight pills stacked four rows deep would push the table off-screen; scroll them instead */
+  .tabs {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
   .c { padding: 0 var(--s20); }
   .hero__title { font-size: 44px; letter-spacing: -0.66px; }
-  .overview, .models { grid-template-columns: 1fr; }
+  .overview { grid-template-columns: 1fr; }
   .collage { grid-template-columns: 1fr; }
   .artifact--chart { grid-column: auto; }
   .artifact--table, .artifact--stats, .artifact--chart { transform: none; }
