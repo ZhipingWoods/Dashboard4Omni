@@ -80,16 +80,16 @@
         <article class="artifact artifact--chart" aria-label="榜单覆盖">
           <p class="artifact__label">Eight boards, one page</p>
           <svg viewBox="0 0 220 72" role="img" aria-label="八个榜单用八种颜色标记">
-            <polyline points="4,54 34,44 64,48 94,30 124,34 154,20 184,24 214,10"
+            <polyline class="chart-line" points="4,54 34,44 64,48 94,30 124,34 154,20 184,24 214,10"
               fill="none" stroke="#d9d5cf" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="4" cy="54" r="3.6" fill="var(--bench-1)"/>
-            <circle cx="34" cy="44" r="3.6" fill="var(--bench-2)"/>
-            <circle cx="64" cy="48" r="3.6" fill="var(--bench-3)"/>
-            <circle cx="94" cy="30" r="3.6" fill="var(--bench-4)"/>
-            <circle cx="124" cy="34" r="3.6" fill="var(--bench-5)"/>
-            <circle cx="154" cy="20" r="3.6" fill="var(--bench-6)"/>
-            <circle cx="184" cy="24" r="3.6" fill="var(--bench-7)"/>
-            <circle cx="214" cy="10" r="3.6" fill="var(--bench-8)"/>
+            <circle class="chart-dot" cx="4" cy="54" r="3.6" fill="var(--bench-1)" style="--i:0"/>
+            <circle class="chart-dot" cx="34" cy="44" r="3.6" fill="var(--bench-2)" style="--i:1"/>
+            <circle class="chart-dot" cx="64" cy="48" r="3.6" fill="var(--bench-3)" style="--i:2"/>
+            <circle class="chart-dot" cx="94" cy="30" r="3.6" fill="var(--bench-4)" style="--i:3"/>
+            <circle class="chart-dot" cx="124" cy="34" r="3.6" fill="var(--bench-5)" style="--i:4"/>
+            <circle class="chart-dot" cx="154" cy="20" r="3.6" fill="var(--bench-6)" style="--i:5"/>
+            <circle class="chart-dot" cx="184" cy="24" r="3.6" fill="var(--bench-7)" style="--i:6"/>
+            <circle class="chart-dot" cx="214" cy="10" r="3.6" fill="var(--bench-8)" style="--i:7"/>
           </svg>
           <p class="artifact__caption">8 个榜单 · 236 条成绩 · 165 个模型</p>
         </article>
@@ -103,7 +103,7 @@
 
   <section class="section section--white" id="overview">
     <div class="c">
-      <header class="section__head">
+      <header class="section__head" data-reveal>
         <p class="eyebrow">01 — Overview</p>
         <h2 class="section__title" id="overview-title">各方向，一张总览</h2>
         <p class="section__desc">每张卡片是一个榜单的当前状态：收录条目、榜首模型，以及前三名的得分分布。</p>
@@ -114,7 +114,7 @@
 
   <section class="section section--fog" id="leaderboards">
     <div class="c">
-      <header class="section__head">
+      <header class="section__head" data-reveal>
         <p class="eyebrow">02 — Leaderboards</p>
         <h2 class="section__title">榜单</h2>
         <p class="section__desc">默认按主指标降序排列；点击表头可切换排序，点击行展开完整指标与模型入口。</p>
@@ -126,7 +126,7 @@
 
   <section class="section section--white" id="models">
     <div class="c">
-      <header class="section__head">
+      <header class="section__head" data-reveal>
         <p class="eyebrow">03 — Models</p>
         <h2 class="section__title">模型</h2>
         <p class="section__desc">按上榜次数、机构或名称查找模型；卡片上的入口都已做过可访问性校验。</p>
@@ -146,26 +146,26 @@
 
   <section class="section section--fog" id="method">
     <div class="c">
-      <header class="section__head">
+      <header class="section__head" data-reveal>
         <p class="eyebrow">04 — Method</p>
         <h2 class="section__title">数据是怎么来的</h2>
         <p class="section__desc">看板本身不产生任何评测数字：所有分数都直接取自各基准的官方发布，脚本只做搬运与归一化。</p>
       </header>
 
       <div class="method">
-        <article class="note-card">
+        <article class="note-card" data-reveal style="--i:0">
           <p class="note-card__label">自动同步</p>
           <h3 class="note-card__title">八个适配器，各读各的源头</h3>
           <p class="note-card__body">HTML 表格（Daily-Omni、WorldSense、EmbSpatial-Bench）、页面常量（TimeLens-Bench）、官方 JSON（MMAU、OmniBench、MMAU-Pro、OmniVideoBench）。</p>
           <a class="text-link" href="#method">同步流程<span aria-hidden="true">→</span></a>
         </article>
-        <article class="note-card">
+        <article class="note-card" data-reveal style="--i:1">
           <p class="note-card__label">链接校验</p>
           <h3 class="note-card__title">入口不靠猜</h3>
           <p class="note-card__body">先按名称检索官方仓库，再逐个做存在性校验；404 的链接不会进入页面，每次同步都重跑一遍。</p>
           <a class="text-link" href="#method">校验规则<span aria-hidden="true">→</span></a>
         </article>
-        <article class="note-card">
+        <article class="note-card" data-reveal style="--i:2">
           <p class="note-card__label">口径</p>
           <h3 class="note-card__title">不造综合分</h3>
           <p class="note-card__body">不同基准的任务与难度差异极大，本看板只提供同榜内排名与上榜数量，不做跨榜加权。</p>
@@ -173,14 +173,14 @@
         </article>
       </div>
 
-      <aside class="accent-card">
+      <aside class="accent-card" data-reveal>
         <p class="accent-card__label">一次说明</p>
         <h3 class="accent-card__title">分数只做搬运，不做解释</h3>
         <p class="accent-card__body">精度与官方一致，不补零、不四舍五入；基线行（随机猜测、人类上界）留在表尾；更新滞后的榜单一律在页面上明示。</p>
         <p class="accent-card__meta">License · Code MIT / Leaderboard data © respective authors</p>
       </aside>
 
-      <div class="sources">
+      <div class="sources" data-reveal>
         <h3 class="sources__title">上游来源</h3>
         <div class="table-wrap">
           <table class="table table--sources">

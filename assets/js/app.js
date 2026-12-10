@@ -97,10 +97,71 @@ function benchVar(id) {
   const n = benchNum(id);
   return n ? "var(--bench-" + n + ")" : "var(--ink)";
 }
-function benchStyle(id) {
+function benchVars(id) {
   const n = benchNum(id);
   if (!n) return "";
-  return ' style="--bench:var(--bench-' + n + ');--bench-tint:var(--bench-tint-' + n + ');--bench-dark:var(--bench-dark-' + n + ')"';
+  return "--bench:var(--bench-" + n + ");--bench-tint:var(--bench-tint-" + n + ");--bench-dark:var(--bench-dark-" + n + ")";
+}
+/** Exactly one style attribute, so bench vars and layout vars can coexist. */
+function benchStyle(id, extra) {
+  const parts = [benchVars(id), extra || ""].filter(Boolean).join(";");
+  return parts ? ' style="' + parts + '"' : "";
+}
+
+/* ----------------------------------------------------------------- motion -- */
+const REDUCED_MOTION = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function countUp(el, target, digits, duration) {
+  const toText = function (v) { return digits === null ? fmtInt(Math.round(v)) : Number(v).toFixed(digits); };
+  if (REDUCED_MOTION) { el.textContent = toText(target); return; }
+  const started = performance.now();
+  const dur = duration || 900;
+  function tick(now) {
+    const p = Math.min(1, (now - started) / dur);
+    el.textContent = toText(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = toText(target);
+  }
+  requestAnimationFrame(tick);
+}
+
+/** Figures count up, bars grow from zero: motion shows the number arriving. */
+function runMotion(root) {
+  if (!root) return;
+  root.querySelectorAll("[data-count]").forEach(function (el) {
+    const target = parseFloat(el.getAttribute("data-count"));
+    if (!isFinite(target)) return;
+    const digits = el.getAttribute("data-digits");
+    countUp(el, target, digits === null ? null : Number(digits));
+  });
+  const grow = function () {
+    root.querySelectorAll("[data-w]").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+    root.querySelectorAll("[data-wv]").forEach(function (el) { el.style.setProperty("--w", el.getAttribute("data-wv")); });
+  };
+  if (REDUCED_MOTION) grow();
+  else requestAnimationFrame(function () { requestAnimationFrame(grow); });
+}
+
+let revealObserver = null;
+function initReveals() {
+  if (REDUCED_MOTION || typeof IntersectionObserver !== "function") return;
+  revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+}
+function collectReveals(root) {
+  if (!revealObserver || !root) return;
+  root.querySelectorAll("[data-reveal]:not(.in)").forEach(function (el) {
+    if (el.dataset.revealBound) return;
+    el.dataset.revealBound = "1";
+    el.classList.add("reveal");
+    revealObserver.observe(el);
+  });
 }
 
 /* --------------------------------------------------------------- data load -- */
@@ -258,11 +319,15 @@ function renderHero() {
     ["成绩条目", rows, "条"],
     ["已验证入口", links, "个"],
   ];
-  document.getElementById("hero-stats").innerHTML = stats
-    .map(function (s) {
-      return "<div><dt>" + s[0] + "</dt><dd>" + fmtInt(s[1]) + "<small>" + s[2] + "</small></dd></div>";
+  const statsEl = document.getElementById("hero-stats");
+  statsEl.innerHTML = stats
+    .map(function (s, i) {
+      return '<div data-reveal style="--i:' + i + '"><dt>' + s[0] + "</dt><dd>" +
+        '<span data-count="' + s[1] + '">0</span><small>' + s[2] + "</small></dd></div>";
     })
     .join("");
+  runMotion(statsEl);
+  collectReveals(statsEl);
 
   document.getElementById("ticker").innerHTML = state.manifest.benchmarks
     .map(function (b) {
@@ -293,13 +358,28 @@ function renderOverview() {
         .sort(function (a, b) { return b.values[view.primary] - a.values[view.primary]; });
       const max = columnMax(view.rows, view.primary) || 1;
       const top3 = list.slice(0, 3);
+      const allScores = view.rows
+        .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
+        .map(function (r) { return r.values[view.primary]; });
+      const lo = Math.min.apply(null, allScores);
+      const hi = Math.max.apply(null, allScores);
+      const span = hi - lo || 1;
+      const ticks = view.rows
+        .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
+        .map(function (r) {
+          const left = 2 + ((r.values[view.primary] - lo) / span) * 94;
+          const lead = list[0] && r.id === list[0].id;
+          return '<span class="dist__tick' + (lead ? " dist__tick--lead" : "") + '" style="left:' + left.toFixed(2) + '%"></span>';
+        })
+        .join("");
+
       const bars = top3
         .map(function (r) {
           const v = r.values[view.primary] || 0;
           const w = Math.max(2, Math.min(100, (v / max) * 100));
           return (
             '<div class="ov-mini__row">' +
-            '<span class="ov-mini__track"><span class="ov-mini__fill" style="width:' + w.toFixed(1) + '%"></span></span>' +
+            '<span class="ov-mini__track"><span class="ov-mini__fill" data-w="' + w.toFixed(1) + '" style="width:0%;--i:' + top3.indexOf(r) + '"></span></span>' +
             '<span class="ov-mini__val">' + fmt(r.values[view.primary], view.digits) + "</span>" +
             "</div>"
           );
@@ -307,10 +387,12 @@ function renderOverview() {
         .join("");
       const top = bars && list[0];
       return (
-        '<a class="ov-card" href="#leaderboards" data-bench="' + esc(b.id) + '"' + benchStyle(b.id) + ' aria-current="' + (b.id === state.active) + '">' +
+        '<a class="ov-card" href="#leaderboards" data-bench="' + esc(b.id) + '" data-reveal' + benchStyle(b.id, "--i:" + (idx % 4)) + ' aria-current="' + (b.id === state.active) + '">' +
         '<div class="ov-card__top"><span class="ov-card__index">' + pad2(idx + 1) + '</span><span class="tag">' + esc(b.nameZh) + "</span></div>" +
         '<div><h3 class="ov-card__title">' + esc(b.name) + '</h3><p class="ov-card__tagline">' + esc(b.tagline) + "</p></div>" +
-        '<div class="ov-card__top1"><b>' + (list[0] ? fmt(list[0].values[view.primary], view.digits) : "—") + "</b><span>" + esc(list[0] ? list[0].name : "") + "</span></div>" +
+        '<div class="ov-card__top1"><b data-count="' + (list[0] ? list[0].values[view.primary] : 0) + '" data-digits="' + view.digits + '">0</b><span>' + esc(list[0] ? list[0].name : "") + "</span></div>" +
+        '<div class="dist" aria-hidden="true">' + ticks + "</div>" +
+        '<div class="dist__scale"><span>' + fmt(lo, view.digits) + "</span><span>全场分布 · " + allScores.length + " 个模型</span><span>" + fmt(hi, view.digits) + "</span></div>" +
         '<div class="ov-mini">' + bars + "</div>" +
         '<div class="ov-card__foot"><span>' + view.rows.filter(function (r) { return !r.baseline; }).length + " 条成绩</span>" +
         '<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></div>' +
@@ -318,6 +400,9 @@ function renderOverview() {
       );
     })
     .join("");
+
+  runMotion(grid);
+  collectReveals(grid);
 }
 
 function renderTabs() {
@@ -459,7 +544,7 @@ function renderPanel() {
           groupStart ? "grp-start" : "",
         ].filter(Boolean).join(" ");
         const w = scaleValue(v, rangeByCol[c.key]);
-        const attrs = c.key === primary ? ' style="--w:' + w.toFixed(4) + '"' : "";
+        const attrs = c.key === primary ? ' style="--w:0" data-wv="' + w.toFixed(4) + '"' : "";
         const inner = c.key === primary
           ? '<span class="num__v">' + fmt(v, view.digits) + '</span><span class="num__bar" aria-hidden="true"></span>'
           : fmt(v, view.digits);
@@ -467,7 +552,7 @@ function renderPanel() {
       });
 
       const mainRow =
-        '<tr class="lt__row' + (expanded ? " is-open" : "") + '" data-row="' + esc(r.id) + '">' +
+        '<tr class="lt__row' + (expanded ? " is-open" : "") + '" data-row="' + esc(r.id) + '" style="--i:' + Math.min(i, 14) + '">' +
         '<td class="lt__rank' + (i === 0 ? " is-top" : i < 3 ? " is-top3" : "") + '">' + (i + 1) + "</td>" +
         '<td class="lt__model"><span class="cell"><span class="org-mark">' + orgMark(org) + "</span>" +
         '<span style="min-width:0"><span class="lt__name">' + esc(r.name) +
@@ -567,9 +652,19 @@ function renderPanel() {
     (notes ? '<ul class="ticks panel__notes">' + notes + "</ul>" : "") +
     "</div>";
 
+  const panelKey = bench.id + ":" + view.id;
+  const switched = state._lastPanelKey && state._lastPanelKey !== panelKey;
+  state._lastPanelKey = panelKey;
   panel.innerHTML = head + toolbar +
     '<div class="table-wrap"><table class="table lt"><thead>' + groupRow + colRow + "</thead><tbody>" + body + baselineRows + "</tbody></table></div>" +
     foot;
+
+  if (switched && !REDUCED_MOTION) {
+    panel.classList.add("is-switching");
+    setTimeout(function () { panel.classList.remove("is-switching"); }, 520);
+  }
+  runMotion(panel);
+  collectReveals(panel);
 }
 
 /* ----------------------------------------------------------------- models -- */
@@ -711,6 +806,7 @@ function renderModels() {
   const grid = document.getElementById("models-grid");
   document.getElementById("models-empty").hidden = groups.length > 0;
 
+  groups.forEach(function (g, i) { g.__idx = i; });
   grid.innerHTML = groups
     .map(function (g) {
       const m = g.model;
@@ -740,7 +836,7 @@ function renderModels() {
         })
         .join("");
       return (
-        '<article class="model-card">' +
+        '<article class="model-card"' + (g.__idx < 12 ? ' data-reveal style="--i:' + g.__idx + '"' : "") + '>' +
         '<header class="model-card__head">' +
         '<span class="org-mark">' + orgMark(m.org) + "</span>" +
         '<div class="model-card__id"><h3 class="model-card__name">' + esc(m.name) + "</h3>" +
@@ -939,6 +1035,7 @@ async function init() {
   state.active = fromHash ? fromHash.bench : firstBench;
   state.view = fromHash ? fromHash.view : state.benches[state.active].views[0].id;
 
+  initReveals();
   renderNav();
   renderHero();
   renderTabs();
@@ -946,6 +1043,7 @@ async function init() {
   renderPanel();
   renderModels();
   renderSources();
+  collectReveals(document);
   bindEvents();
   syncHash();
 }
