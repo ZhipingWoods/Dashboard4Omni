@@ -71,11 +71,13 @@ code {
   letter-spacing: 0.02em; white-space: nowrap;
 }
 .icon-btn {
+  position: relative;
   display: grid; place-items: center; width: 32px; height: 32px;
   border-radius: var(--radius-md); color: var(--ink-subtle);
   border: 1px solid transparent; transition: all var(--dur) var(--ease);
 }
 .icon-btn:hover { color: var(--ink); background: var(--surface-2); border-color: var(--hairline); }
+.icon-btn::after { content: ""; position: absolute; inset: -6px; border-radius: var(--radius-md); }
 .ico { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ----------------------------------------------------------------- buttons -- */
@@ -179,9 +181,16 @@ code {
 .ov-card__foot .ico { width: 13px; height: 13px; color: var(--ink-tertiary); }
 
 /* ------------------------------------------------------------------- tabs -- */
-.tabs { display: flex; gap: var(--space-1); padding: 3px; background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius-pill); width: fit-content; max-width: 100%; overflow-x: auto; }
+.tabs {
+  display: flex; gap: var(--space-1); padding: 3px; background: var(--surface-1);
+  border: 1px solid var(--hairline); border-radius: var(--radius-pill);
+  width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
-  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px;
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 15px;
   border-radius: var(--radius-pill); color: var(--ink-subtle); font-size: var(--text-sm);
   white-space: nowrap; transition: all var(--dur) var(--ease);
 }
@@ -219,7 +228,7 @@ code {
 .field input { border: 0; background: none; outline: none; color: var(--ink); font-size: var(--text-sm); width: 180px; }
 .field input::placeholder { color: var(--ink-tertiary); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--radius-md); padding: 3px; }
-.chip { height: 26px; padding: 0 10px; border-radius: var(--radius-sm); font-size: var(--text-xs); color: var(--ink-subtle); transition: all var(--dur) var(--ease); }
+.chip { height: 30px; padding: 0 11px; border-radius: var(--radius-sm); font-size: var(--text-xs); color: var(--ink-subtle); transition: all var(--dur) var(--ease); }
 .chip:hover { color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
 .toolbar__count { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--ink-tertiary); }
@@ -242,7 +251,19 @@ code {
 .table th.sortable { cursor: pointer; user-select: none; }
 .table th.sortable:hover { color: var(--ink-muted); }
 .table th .sort-mark { color: var(--brand); margin-left: 3px; }
+.table thead th.sortable { padding: 0; }
+.sort-btn {
+  display: block; width: 100%; padding: 7px var(--space-3);
+  font: inherit; color: inherit; letter-spacing: inherit; text-align: right;
+  background: none; border: 0; border-radius: var(--radius-xs); cursor: pointer;
+  white-space: nowrap; transition: color var(--dur) var(--ease);
+}
+.sort-btn:hover { color: var(--ink-muted); }
+.sort-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: var(--radius-xs); }
+.table thead th.sortable:first-child .sort-btn { text-align: left; }
+
 .table tbody td { padding: 8px var(--space-3); border-bottom: 1px solid color-mix(in srgb, var(--hairline) 65%, transparent); text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-muted); white-space: nowrap; }
+.lt__row { cursor: pointer; }
 .table tbody tr:hover td { background-color: var(--surface-2); }
 .table tbody tr.is-open td { background-color: var(--surface-2); }
 .table td.is-best { color: var(--ink); font-weight: 500; }
@@ -250,6 +271,7 @@ code {
 .table td.is-dim { color: var(--ink-tertiary); }
 .lt__rank { width: 44px; text-align: right; color: var(--ink-tertiary); font-size: var(--text-xs); }
 .lt__rank.is-top { color: var(--brand); font-weight: 600; }
+.lt__rank.is-top3 { color: var(--ink-muted); }
 .lt__model { text-align: left !important; font-family: var(--font-sans) !important; min-width: 260px; }
 .lt__model .cell { display: flex; align-items: center; gap: 9px; }
 .org-mark {
@@ -270,7 +292,8 @@ code {
   background: var(--brand); opacity: 0.65;
 }
 th.grp-start, td.grp-start { border-left: 1px solid color-mix(in srgb, var(--hairline) 80%, transparent); }
-.row-toggle { display: grid; place-items: center; width: 24px; height: 24px; margin-left: auto; color: var(--ink-tertiary); border-radius: var(--radius-xs); }
+.row-toggle { position: relative; display: grid; place-items: center; width: 24px; height: 24px; margin-left: auto; color: var(--ink-tertiary); border-radius: var(--radius-xs); }
+.row-toggle::after { content: ""; position: absolute; inset: -10px; border-radius: var(--radius-sm); }
 .row-toggle:hover { color: var(--ink); background: var(--surface-3); }
 .row-toggle .ico { transition: transform var(--dur) var(--ease); }
 tr.is-open .row-toggle .ico { transform: rotate(180deg); }
@@ -329,7 +352,7 @@ tr.is-open .row-toggle .ico { transform: rotate(180deg); }
 .bench-chip:hover { color: var(--ink); border-color: var(--brand-ring); }
 .bench-chip b { font-family: var(--font-mono); font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .model-card__links { display: flex; gap: 4px; padding-top: var(--space-3); border-top: 1px solid var(--hairline); }
-.link-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-sm); color: var(--ink-tertiary); transition: all var(--dur) var(--ease); }
+.link-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-sm); color: var(--ink-tertiary); transition: all var(--dur) var(--ease); }
 .link-ico:hover { color: var(--ink); background: var(--surface-3); }
 .link-ico .ico { width: 14px; height: 14px; }
 .link-ico--empty { opacity: 0.28; cursor: default; }

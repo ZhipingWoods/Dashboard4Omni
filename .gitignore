@@ -4,3 +4,23 @@ node_modules/
 *.log
 screenshots/
 .claude-flow/
+
+# agent-tool skill scaffolding installed per machine by the harness — not part of this project
+.agents/
+.augment/
+.claude/
+.codebuddy/
+.codewhale/
+.continue/
+.cursor/
+.factory/
+.gemini/
+.kilocode/
+.kiro/
+.opencode/
+.qoder/
+.roo/
+.trae/
+.warp/
+.windsurf/
+.github/prompts/

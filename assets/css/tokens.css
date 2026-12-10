@@ -17,7 +17,7 @@
   --ink: #f7f8f8;
   --ink-muted: #d0d6e0;
   --ink-subtle: #8a8f98;
-  --ink-tertiary: #62666d;
+  --ink-tertiary: #7a7f88; /* 5.19:1 on canvas, 4.73 on surface-1, 4.54 on surface-2 (was #62666d = 3.62, failed AA) */
 
   /* --- accent (lavender, used ONLY for brand, CTA, links, focus, rank #1) */
   --brand: #5e6ad2;
@@ -92,7 +92,7 @@
   --ink: #0b0c0f;
   --ink-muted: #383d49;
   --ink-subtle: #62687a;
-  --ink-tertiary: #98a0ad;
+  --ink-tertiary: #6b7280; /* 4.83:1 on white (was #98a0ad = 2.64, failed AA) */
 
   --brand: #4c56c4;
   --brand-hover: #3c46b4;

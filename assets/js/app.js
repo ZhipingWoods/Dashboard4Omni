@@ -411,7 +411,9 @@ function renderPanel() {
         const mark = isSorted ? '<span class="sort-mark">' + (sortKey.dir === "desc" ? "↓" : "↑") + "</span>" : "";
         const groupStart = i === 0 || cols[i - 1].group !== c.group;
         const cls = ["sortable", i > 3 && c.key !== primary ? "hide-sm" : "", c.key !== primary ? "hide-xs" : "", groupStart ? "grp-start" : ""].filter(Boolean).join(" ");
-        return '<th scope="col" class="' + cls + '" data-sort="' + esc(c.key) + '" title="' + esc(c.label) + '">' + esc(c.short || c.label) + mark + "</th>";
+        const ariaSort = isSorted ? (sortKey.dir === "desc" ? "descending" : "ascending") : "none";
+        return '<th scope="col" class="' + cls + '" aria-sort="' + ariaSort + '" title="' + esc(c.label) + '">' +
+          '<button type="button" class="sort-btn" data-sort="' + esc(c.key) + '">' + esc(c.short || c.label) + mark + "</button></th>";
       })
       .join("") +
     "<th></th></tr>";
@@ -448,7 +450,7 @@ function renderPanel() {
 
       const mainRow =
         '<tr class="lt__row' + (expanded ? " is-open" : "") + '" data-row="' + esc(r.id) + '">' +
-        '<td class="lt__rank' + (i === 0 ? " is-top" : "") + '">' + (i + 1) + "</td>" +
+        '<td class="lt__rank' + (i === 0 ? " is-top" : i < 3 ? " is-top3" : "") + '">' + (i + 1) + "</td>" +
         '<td class="lt__model"><span class="cell"><span class="org-mark">' + orgMark(org) + "</span>" +
         '<span style="min-width:0"><span class="lt__name">' + esc(r.name) +
         (multi ? '<span class="mini">×' + (model.benchmarks || []).length + "</span>" : "") +
@@ -818,7 +820,7 @@ function bindEvents() {
   });
 
   panel.addEventListener("click", function (e) {
-    const th = e.target.closest("th[data-sort]");
+    const th = e.target.closest("[data-sort]");
     if (th && panel.contains(th)) {
       const key = th.getAttribute("data-sort");
       const bench = currentBench();
