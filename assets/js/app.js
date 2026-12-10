@@ -518,14 +518,37 @@ function renderPanel() {
 }
 
 /* ----------------------------------------------------------------- models -- */
+/**
+ * Which benchmarks a model appears on. The primary table wins; a model that only
+ * shows up in one of Daily-Omni's modality-ablation tables still gets a card, with
+ * the view name surfaced in the chip tooltip.
+ */
 function modelBenchStats(slug) {
   const out = [];
   BENCH_ORDER.forEach(function (id) {
     const bench = state.benches[id];
     if (!bench) return;
-    const view = bench.views[0];
-    const row = view.rows.filter(function (r) { return r.id === slug && !r.baseline; })[0];
-    if (row) out.push({ id: id, name: bench.name, score: row.values[view.primary], digits: view.digits, rank: row.rank, primary: view.primary });
+    let hit = null;
+    for (let i = 0; i < bench.views.length; i++) {
+      const view = bench.views[i];
+      const row = view.rows.filter(function (r) { return r.id === slug && !r.baseline; })[0];
+      if (row && (i === 0 || !hit)) {
+        hit = { view: view, row: row, isPrimary: i === 0 };
+        if (i === 0) break;
+      }
+    }
+    if (hit) {
+      out.push({
+        id: id,
+        name: bench.name,
+        viewId: hit.view.id,
+        viewLabel: hit.isPrimary ? null : hit.view.label,
+        score: hit.row.values[hit.view.primary],
+        digits: hit.view.digits,
+        rank: hit.row.rank,
+        primary: hit.view.primary,
+      });
+    }
   });
   return out;
 }
@@ -560,7 +583,7 @@ function renderModels() {
       const chips = e.benches
         .map(function (b) {
           return (
-            '<a class="bench-chip" href="#leaderboards" data-bench="' + esc(b.id) + '" title="' + esc(b.name) + " · 第 " + b.rank + ' 名">' +
+            '<a class="bench-chip" href="#leaderboards" data-bench="' + esc(b.id) + '" data-bench-view="' + esc(b.viewId) + '" title="' + esc(b.name) + (b.viewLabel ? "（" + esc(b.viewLabel) + "）" : "") + " · 第 " + b.rank + ' 名">' +
             esc(b.name) + " <b>" + fmt(b.score, b.digits) + "</b></a>"
           );
         })
@@ -670,7 +693,8 @@ function bindEvents() {
       const id = jump.getAttribute("data-bench");
       const bench = state.benches[id];
       if (!bench) return;
-      state.view = bench.views[0].id;
+      const wanted = jump.getAttribute("data-bench-view");
+      state.view = bench.views.some(function (v) { return v.id === wanted; }) ? wanted : bench.views[0].id;
       setActive(id);
       document.getElementById("leaderboards").scrollIntoView({ behavior: "smooth", block: "start" });
     }
