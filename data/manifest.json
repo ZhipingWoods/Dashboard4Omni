@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-10T05:24:35.797Z",
+  "elapsedMs": 11,
+  "benchmarks": [
+    {
+      "id": "daily-omni",
+      "index": 1,
+      "name": "Daily-Omni",
+      "nameZh": "全模态理解",
+      "domain": "Omni-modal Understanding",
+      "tagline": "音视频跨模态时序对齐与推理",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/daily-omni.json",
+      "views": [
+        {
+          "id": "omni-av",
+          "label": "全模态 · 视觉 + 音频",
+          "rows": 22
+        },
+        {
+          "id": "omni-visual",
+          "label": "全模态模型 · 仅视觉",
+          "rows": 8
+        },
+        {
+          "id": "omni-audio",
+          "label": "全模态模型 · 仅音频",
+          "rows": 4
+        },
+        {
+          "id": "vision-only",
+          "label": "纯视觉模型",
+          "rows": 6
+        },
+        {
+          "id": "audio-only",
+          "label": "纯音频模型",
+          "rows": 2
+        },
+        {
+          "id": "text-only",
+          "label": "纯文本模型",
+          "rows": 3
+        }
+      ],
+      "primary": "avg",
+      "top": {
+        "id": "abot-omni-preview-agentic-framework",
+        "name": "ABot-Omni-Preview (Agentic Framework)",
+        "access": "closed",
+        "values": {
+          "avAlign": 89.92,
+          "comparison": 91.6,
+          "context": 87.56,
+          "eventSeq": 84.97,
+          "inference": 89.61,
+          "reasoning": 89.71,
+          "dur30": 86.55,
+          "dur60": 90.55,
+          "avg": 88.39
+        },
+        "footnote": "§",
+        "rank": 1
+      },
+      "source": {
+        "type": "leaderboard",
+        "label": "官方榜单",
+        "url": "https://lliar-liar.github.io/Daily-Omni/#leaderboard"
+      }
+    },
+    {
+      "id": "timelens",
+      "index": 2,
+      "name": "TimeLens-Bench",
+      "nameZh": "视频时序定位",
+      "domain": "Video Temporal Grounding",
+      "tagline": "视频时序定位 · 带质量校验的 VTG 基准",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/timelens.json",
+      "views": [
+        {
+          "id": "all",
+          "label": "全部模型",
+          "rows": 24
+        }
+      ],
+      "primary": "avg",
+      "top": {
+        "id": "agibot-wita-omni-1-0",
+        "name": "AGIBOT WITA-Omni 1.0",
+        "access": "closed",
+        "values": {
+          "avg": 66.4,
+          "c_r1_03": 82.34,
+          "c_r1_05": 68.81,
+          "c_r1_07": 39.93,
+          "c_miou": 59.15,
+          "a_r1_03": 75.91,
+          "a_r1_05": 66.4,
+          "a_r1_07": 48.13,
+          "a_miou": 59.67,
+          "q_r1_03": 85.07,
+          "q_r1_05": 77.42,
+          "q_r1_07": 62.88,
+          "q_miou": 71.3
+        },
+        "extra": {
+          "href": "https://www.agibot.com/"
+        },
+        "rank": 1
+      },
+      "source": {
+        "type": "leaderboard",
+        "label": "官方榜单",
+        "url": "https://timelens-arc-lab.github.io/#leaderboard"
+      }
+    },
+    {
+      "id": "mmau",
+      "index": 3,
+      "name": "MMAU",
+      "nameZh": "音频理解",
+      "domain": "Audio Understanding & Reasoning",
+      "tagline": "大规模多任务音频理解与推理",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/mmau.json",
+      "views": [
+        {
+          "id": "all",
+          "label": "全部模型",
+          "rows": 23
+        }
+      ],
+      "primary": "avg_test",
+      "top": {
+        "id": "gemini-pro-2-0-flash",
+        "name": "Gemini Pro 2.0 Flash",
+        "access": "closed",
+        "values": {
+          "sound_test": 61.73,
+          "sound_mini": 56.46,
+          "music_test": 56.53,
+          "music_mini": 58.68,
+          "speech_test": 61.53,
+          "speech_mini": 51.65,
+          "avg_test": 59.93,
+          "avg_mini": 55.6
+        },
+        "extra": {
+          "upstreamLink": "https://deepmind.google/technologies/gemini/flash/"
+        },
+        "rank": 1
+      },
+      "source": {
+        "type": "leaderboard",
+        "label": "官方榜单",
+        "url": "https://mmaubench.github.io/#leaderboard"
+      }
+    },
+    {
+      "id": "embspatial",
+      "index": 4,
+      "name": "EmbSpatial-Bench",
+      "nameZh": "具身空间理解",
+      "domain": "Embodied Spatial Understanding",
+      "tagline": "具身场景下的自我中心空间关系理解",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/embspatial.json",
+      "views": [
+        {
+          "id": "all",
+          "label": "全部模型",
+          "rows": 13
+        }
+      ],
+      "primary": "generation",
+      "top": {
+        "id": "qwen-vl-max",
+        "name": "Qwen-VL-Max",
+        "access": "closed",
+        "values": {
+          "generation": 49.11,
+          "likelihood": null
+        },
+        "rank": 1
+      },
+      "source": {
+        "type": "paper",
+        "label": "arXiv 2406.05756",
+        "url": "https://arxiv.org/abs/2406.05756"
+      }
+    }
+  ]
+}

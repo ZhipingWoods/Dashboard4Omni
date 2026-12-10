@@ -1,0 +1,1218 @@
+{
+  "id": "daily-omni",
+  "index": 1,
+  "name": "Daily-Omni",
+  "nameZh": "全模态理解",
+  "domain": "Omni-modal Understanding",
+  "tagline": "音视频跨模态时序对齐与推理",
+  "description": "Daily-Omni 面向日常视频中「看 + 听」同时发生的场景，评测模型能否在时间轴上对齐音频事件与视觉事件，并完成比较、上下文理解、事件顺序、推断与推理。随机猜测基线为 25%。",
+  "sources": [
+    {
+      "type": "homepage",
+      "label": "项目主页",
+      "url": "https://lliar-liar.github.io/Daily-Omni/"
+    },
+    {
+      "type": "leaderboard",
+      "label": "官方榜单",
+      "url": "https://lliar-liar.github.io/Daily-Omni/#leaderboard"
+    },
+    {
+      "type": "paper",
+      "label": "arXiv 2505.17862",
+      "url": "https://arxiv.org/abs/2505.17862"
+    },
+    {
+      "type": "code",
+      "label": "GitHub",
+      "url": "https://github.com/lliar-liar/Daily-Omni"
+    }
+  ],
+  "upstream": {
+    "url": "https://lliar-liar.github.io/Daily-Omni/",
+    "adapter": "daily-omni"
+  },
+  "notes": [
+    "随机猜测准确率为 25%。",
+    "「全模态」视图要求模型同时使用视觉与音频输入；其余视图为官方提供的模态消融。"
+  ],
+  "primaryMetric": {
+    "key": "avg",
+    "label": "Avg accuracy",
+    "unit": "%"
+  },
+  "views": [
+    {
+      "id": "omni-av",
+      "label": "全模态 · 视觉 + 音频",
+      "subtitle": "Omni-modal LMs, visual + audio",
+      "digits": 2,
+      "primary": "avg",
+      "columns": [
+        {
+          "key": "avAlign",
+          "label": "AV Align",
+          "short": "AV",
+          "group": "能力维度"
+        },
+        {
+          "key": "comparison",
+          "label": "Comparison",
+          "short": "Comp",
+          "group": "能力维度"
+        },
+        {
+          "key": "context",
+          "label": "Context",
+          "short": "Ctx",
+          "group": "能力维度"
+        },
+        {
+          "key": "eventSeq",
+          "label": "Event Seq",
+          "short": "Evt",
+          "group": "能力维度"
+        },
+        {
+          "key": "inference",
+          "label": "Inference",
+          "short": "Infer",
+          "group": "能力维度"
+        },
+        {
+          "key": "reasoning",
+          "label": "Reasoning",
+          "short": "Reas",
+          "group": "能力维度"
+        },
+        {
+          "key": "dur30",
+          "label": "30s",
+          "short": "30s",
+          "group": "视频时长"
+        },
+        {
+          "key": "dur60",
+          "label": "60s",
+          "short": "60s",
+          "group": "视频时长"
+        },
+        {
+          "key": "avg",
+          "label": "Avg",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "abot-omni-preview-agentic-framework",
+          "name": "ABot-Omni-Preview (Agentic Framework)",
+          "access": "closed",
+          "values": {
+            "avAlign": 89.92,
+            "comparison": 91.6,
+            "context": 87.56,
+            "eventSeq": 84.97,
+            "inference": 89.61,
+            "reasoning": 89.71,
+            "dur30": 86.55,
+            "dur60": 90.55,
+            "avg": 88.39
+          },
+          "footnote": "§",
+          "rank": 1
+        },
+        {
+          "id": "agibot-wita-omni-1-0",
+          "name": "AGIBOT WITA-Omni 1.0",
+          "access": "closed",
+          "values": {
+            "avAlign": 89.08,
+            "comparison": 90.08,
+            "context": 83.94,
+            "eventSeq": 84.31,
+            "inference": 84.42,
+            "reasoning": 86.86,
+            "dur30": 84.85,
+            "dur60": 87.82,
+            "avg": 86.22
+          },
+          "rank": 2
+        },
+        {
+          "id": "agibot-x-lab-wita-omni-preview",
+          "name": "AGIBOT X-Lab WITA-Omni Preview",
+          "access": "closed",
+          "values": {
+            "avAlign": 86.13,
+            "comparison": 89.31,
+            "context": 81.87,
+            "eventSeq": 84.64,
+            "inference": 85.06,
+            "reasoning": 85.71,
+            "dur30": 83.62,
+            "dur60": 87.09,
+            "avg": 85.21
+          },
+          "rank": 3
+        },
+        {
+          "id": "qwen3-8-omni-flash-thinking-xhigh",
+          "name": "Qwen3.8-Omni-Flash (thinking / xhigh)",
+          "access": "closed",
+          "values": {
+            "avAlign": 84.5,
+            "comparison": 88.5,
+            "context": 85,
+            "eventSeq": 83,
+            "inference": 87,
+            "reasoning": 85.7,
+            "dur30": 82.4,
+            "dur60": 88.4,
+            "avg": 85.1
+          },
+          "footnote": "‡",
+          "rank": 4
+        },
+        {
+          "id": "qwen3-5-omni-plus",
+          "name": "Qwen3.5-Omni-Plus",
+          "access": "closed",
+          "values": {
+            "avAlign": 84.42,
+            "comparison": 88.55,
+            "context": 82.72,
+            "eventSeq": 83.67,
+            "inference": 84.67,
+            "reasoning": 86.05,
+            "dur30": 83.44,
+            "dur60": 86.2,
+            "avg": 84.68
+          },
+          "footnote": "†",
+          "rank": 5
+        },
+        {
+          "id": "gemini-3-1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "access": "closed",
+          "values": {
+            "avAlign": 83.61,
+            "comparison": 86.26,
+            "context": 79.79,
+            "eventSeq": 82.35,
+            "inference": 81.17,
+            "reasoning": 84.57,
+            "dur30": 81.76,
+            "dur60": 84,
+            "avg": 82.79
+          },
+          "rank": 6
+        },
+        {
+          "id": "doubao-seed-2-0-lite",
+          "name": "Doubao Seed 2.0 Lite",
+          "access": "closed",
+          "values": {
+            "avAlign": 81.51,
+            "comparison": 83.97,
+            "context": 79.79,
+            "eventSeq": 83.33,
+            "inference": 80.52,
+            "reasoning": 83.43,
+            "dur30": 80.37,
+            "dur60": 84.18,
+            "avg": 82.12
+          },
+          "rank": 7
+        },
+        {
+          "id": "nvidia-nemotron-3-nano-omni-30b-a3b",
+          "name": "NVIDIA Nemotron 3 Nano Omni 30B A3B",
+          "access": "open",
+          "values": {
+            "avAlign": 67.65,
+            "comparison": 83.21,
+            "context": 65.8,
+            "eventSeq": 73.53,
+            "inference": 83.77,
+            "reasoning": 80.57,
+            "dur30": 74.81,
+            "dur60": 74.18,
+            "avg": 74.52
+          },
+          "rank": 8
+        },
+        {
+          "id": "qwen3-omni-30b-a3b-thinking",
+          "name": "Qwen3-Omni-30B-A3B-Thinking",
+          "access": "open",
+          "values": {
+            "avAlign": 65.97,
+            "comparison": 80.92,
+            "context": 65.8,
+            "eventSeq": 71.57,
+            "inference": 85.06,
+            "reasoning": 80.57,
+            "dur30": 76.04,
+            "dur60": 70.73,
+            "avg": 73.6
+          },
+          "rank": 9
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "name": "Gemini 2.5 Flash",
+          "access": "closed",
+          "values": {
+            "avAlign": 73.82,
+            "comparison": 66.41,
+            "context": 72.04,
+            "eventSeq": 68.03,
+            "inference": 78.67,
+            "reasoning": 81.87,
+            "dur30": 69.86,
+            "dur60": 77.09,
+            "avg": 73.06
+          },
+          "rank": 10
+        },
+        {
+          "id": "qwen3-omni-30b-a3b-instruct",
+          "name": "Qwen3-Omni-30B-A3B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 66.81,
+            "comparison": 80.92,
+            "context": 64.77,
+            "eventSeq": 66.34,
+            "inference": 81.17,
+            "reasoning": 81.14,
+            "dur30": 71.87,
+            "dur60": 71.82,
+            "avg": 71.85
+          },
+          "rank": 11
+        },
+        {
+          "id": "gemini-2-0-flash",
+          "name": "Gemini 2.0 Flash",
+          "access": "closed",
+          "values": {
+            "avAlign": 62.18,
+            "comparison": 73.28,
+            "context": 63.73,
+            "eventSeq": 63.72,
+            "inference": 76.62,
+            "reasoning": 75.43,
+            "dur30": 67.23,
+            "dur60": 68.55,
+            "avg": 67.84
+          },
+          "rank": 12
+        },
+        {
+          "id": "qwen2-5-omni-7b-instruct",
+          "name": "Qwen2.5-Omni-7B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 48.32,
+            "comparison": 69.47,
+            "context": 58.55,
+            "eventSeq": 58.17,
+            "inference": 76.62,
+            "reasoning": 73.14,
+            "dur30": 64.61,
+            "dur60": 59.09,
+            "avg": 62.07
+          },
+          "rank": 13
+        },
+        {
+          "id": "gemini-2-5-flash-lite",
+          "name": "Gemini 2.5 Flash Lite",
+          "access": "closed",
+          "values": {
+            "avAlign": 57.56,
+            "comparison": 68.7,
+            "context": 56.48,
+            "eventSeq": 52.61,
+            "inference": 79.22,
+            "reasoning": 69.71,
+            "dur30": 63.52,
+            "dur60": 60,
+            "avg": 61.9
+          },
+          "rank": 14
+        },
+        {
+          "id": "daily-omni-baseline-qwen2-5",
+          "name": "Daily-Omni-Baseline-Qwen2.5",
+          "access": "open",
+          "values": {
+            "avAlign": 51.68,
+            "comparison": 68.7,
+            "context": 60.1,
+            "eventSeq": 53.92,
+            "inference": 78.57,
+            "reasoning": 71.43,
+            "dur30": 63.99,
+            "dur60": 59.27,
+            "avg": 61.82
+          },
+          "rank": 15
+        },
+        {
+          "id": "gemini-2-0-flash-lite",
+          "name": "Gemini 2.0 Flash Lite",
+          "access": "closed",
+          "values": {
+            "avAlign": 55.04,
+            "comparison": 64.89,
+            "context": 58.03,
+            "eventSeq": 54.25,
+            "inference": 74.03,
+            "reasoning": 72,
+            "dur30": 62.44,
+            "dur60": 60,
+            "avg": 61.32
+          },
+          "rank": 16
+        },
+        {
+          "id": "qwen2-5-omni-3b-instruct",
+          "name": "Qwen2.5-Omni-3B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 50.84,
+            "comparison": 69.47,
+            "context": 53.89,
+            "eventSeq": 53.92,
+            "inference": 75.97,
+            "reasoning": 70.29,
+            "dur30": 62.6,
+            "dur60": 57.45,
+            "avg": 60.23
+          },
+          "rank": 17
+        },
+        {
+          "id": "ola-7b",
+          "name": "Ola (7B)",
+          "access": "open",
+          "values": {
+            "avAlign": 40.34,
+            "comparison": 61.07,
+            "context": 40.41,
+            "eventSeq": 43.46,
+            "inference": 63.64,
+            "reasoning": 69.71,
+            "dur30": 51.47,
+            "dur60": 49.82,
+            "avg": 50.71
+          },
+          "rank": 18
+        },
+        {
+          "id": "videollama2-7b",
+          "name": "VideoLLaMA2 (7B)",
+          "access": "open",
+          "values": {
+            "avAlign": 35.71,
+            "comparison": 35.88,
+            "context": 35.75,
+            "eventSeq": 31.7,
+            "inference": 40.91,
+            "reasoning": 34.29,
+            "dur30": 38.02,
+            "dur60": 31.82,
+            "avg": 35.17
+          },
+          "rank": 19
+        },
+        {
+          "id": "unified-io-2-xl-3b",
+          "name": "Unified-IO-2 XL (3B)",
+          "access": "open",
+          "values": {
+            "avAlign": 30.25,
+            "comparison": 30.53,
+            "context": 25.39,
+            "eventSeq": 29.08,
+            "inference": 33.12,
+            "reasoning": 21.71,
+            "dur30": 28.13,
+            "dur60": 28.55,
+            "avg": 28.32
+          },
+          "rank": 20
+        },
+        {
+          "id": "unified-io-2-xxl-8b",
+          "name": "Unified-IO-2 XXL (8B)",
+          "access": "open",
+          "values": {
+            "avAlign": 25.63,
+            "comparison": 31.3,
+            "context": 26.42,
+            "eventSeq": 25.82,
+            "inference": 35.06,
+            "reasoning": 29.71,
+            "dur30": 26.74,
+            "dur60": 30,
+            "avg": 28.24
+          },
+          "rank": 21
+        },
+        {
+          "id": "unified-io-2-l-1b",
+          "name": "Unified-IO-2 L (1B)",
+          "access": "open",
+          "values": {
+            "avAlign": 27.31,
+            "comparison": 22.9,
+            "context": 26.42,
+            "eventSeq": 27.78,
+            "inference": 29.87,
+            "reasoning": 29.14,
+            "dur30": 27.67,
+            "dur60": 27.09,
+            "avg": 27.4
+          },
+          "rank": 22
+        }
+      ],
+      "sortKey": "avg"
+    },
+    {
+      "id": "omni-visual",
+      "label": "全模态模型 · 仅视觉",
+      "subtitle": "Omni-modal LMs, visual only",
+      "digits": 2,
+      "primary": "avg",
+      "columns": [
+        {
+          "key": "avAlign",
+          "label": "AV Align",
+          "short": "AV",
+          "group": "能力维度"
+        },
+        {
+          "key": "comparison",
+          "label": "Comparison",
+          "short": "Comp",
+          "group": "能力维度"
+        },
+        {
+          "key": "context",
+          "label": "Context",
+          "short": "Ctx",
+          "group": "能力维度"
+        },
+        {
+          "key": "eventSeq",
+          "label": "Event Seq",
+          "short": "Evt",
+          "group": "能力维度"
+        },
+        {
+          "key": "inference",
+          "label": "Inference",
+          "short": "Infer",
+          "group": "能力维度"
+        },
+        {
+          "key": "reasoning",
+          "label": "Reasoning",
+          "short": "Reas",
+          "group": "能力维度"
+        },
+        {
+          "key": "dur30",
+          "label": "30s",
+          "short": "30s",
+          "group": "视频时长"
+        },
+        {
+          "key": "dur60",
+          "label": "60s",
+          "short": "60s",
+          "group": "视频时长"
+        },
+        {
+          "key": "avg",
+          "label": "Avg",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "qwen3-omni-30b-a3b-instruct",
+          "name": "Qwen3-Omni-30B-A3B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 47.9,
+            "comparison": 67.18,
+            "context": 56.48,
+            "eventSeq": 53.92,
+            "inference": 70.78,
+            "reasoning": 61.14,
+            "dur30": 57.96,
+            "dur60": 57.64,
+            "avg": 57.81
+          },
+          "rank": 1
+        },
+        {
+          "id": "qwen3-omni-30b-a3b-thinking",
+          "name": "Qwen3-Omni-30B-A3B-Thinking",
+          "access": "open",
+          "values": {
+            "avAlign": 44.96,
+            "comparison": 64.89,
+            "context": 55.96,
+            "eventSeq": 59.48,
+            "inference": 67.53,
+            "reasoning": 60,
+            "dur30": 56.26,
+            "dur60": 59.45,
+            "avg": 57.73
+          },
+          "rank": 2
+        },
+        {
+          "id": "gemini-2-0-flash",
+          "name": "Gemini 2.0 Flash",
+          "access": "closed",
+          "values": {
+            "avAlign": 39.08,
+            "comparison": 64.12,
+            "context": 56.48,
+            "eventSeq": 56.21,
+            "inference": 67.53,
+            "reasoning": 62.29,
+            "dur30": 56.57,
+            "dur60": 55.45,
+            "avg": 56.06
+          },
+          "rank": 3
+        },
+        {
+          "id": "gemini-2-0-flash-lite",
+          "name": "Gemini 2.0 Flash Lite",
+          "access": "closed",
+          "values": {
+            "avAlign": 43.7,
+            "comparison": 58.02,
+            "context": 53.89,
+            "eventSeq": 45.1,
+            "inference": 64.29,
+            "reasoning": 60.57,
+            "dur30": 53.01,
+            "dur60": 51.64,
+            "avg": 52.38
+          },
+          "rank": 4
+        },
+        {
+          "id": "qwen2-5-omni-7b-instruct",
+          "name": "Qwen2.5-Omni-7B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 34.45,
+            "comparison": 58.78,
+            "context": 47.67,
+            "eventSeq": 49.67,
+            "inference": 62.99,
+            "reasoning": 54.86,
+            "dur30": 48.69,
+            "dur60": 51.09,
+            "avg": 49.79
+          },
+          "rank": 5
+        },
+        {
+          "id": "qwen2-5-omni-3b-instruct",
+          "name": "Qwen2.5-Omni-3B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 37.39,
+            "comparison": 51.91,
+            "context": 44.56,
+            "eventSeq": 41.18,
+            "inference": 64.29,
+            "reasoning": 48,
+            "dur30": 46.52,
+            "dur60": 45.64,
+            "avg": 46.12
+          },
+          "rank": 6
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "name": "Gemini 2.5 Flash",
+          "access": "closed",
+          "values": {
+            "avAlign": 37.55,
+            "comparison": 37.21,
+            "context": 40.43,
+            "eventSeq": 44.78,
+            "inference": 57.05,
+            "reasoning": 53.29,
+            "dur30": 42.35,
+            "dur60": 47.46,
+            "avg": 44.61
+          },
+          "rank": 7
+        },
+        {
+          "id": "gemini-2-5-flash-lite",
+          "name": "Gemini 2.5 Flash Lite",
+          "access": "closed",
+          "values": {
+            "avAlign": 36.97,
+            "comparison": 45.8,
+            "context": 37.31,
+            "eventSeq": 39.54,
+            "inference": 59.74,
+            "reasoning": 47.43,
+            "dur30": 44.67,
+            "dur60": 41.27,
+            "avg": 43.11
+          },
+          "rank": 8
+        }
+      ],
+      "sortKey": "avg"
+    },
+    {
+      "id": "omni-audio",
+      "label": "全模态模型 · 仅音频",
+      "subtitle": "Omni-modal LMs, audio only",
+      "digits": 2,
+      "primary": "avg",
+      "columns": [
+        {
+          "key": "avAlign",
+          "label": "AV Align",
+          "short": "AV",
+          "group": "能力维度"
+        },
+        {
+          "key": "comparison",
+          "label": "Comparison",
+          "short": "Comp",
+          "group": "能力维度"
+        },
+        {
+          "key": "context",
+          "label": "Context",
+          "short": "Ctx",
+          "group": "能力维度"
+        },
+        {
+          "key": "eventSeq",
+          "label": "Event Seq",
+          "short": "Evt",
+          "group": "能力维度"
+        },
+        {
+          "key": "inference",
+          "label": "Inference",
+          "short": "Infer",
+          "group": "能力维度"
+        },
+        {
+          "key": "reasoning",
+          "label": "Reasoning",
+          "short": "Reas",
+          "group": "能力维度"
+        },
+        {
+          "key": "dur30",
+          "label": "30s",
+          "short": "30s",
+          "group": "视频时长"
+        },
+        {
+          "key": "dur60",
+          "label": "60s",
+          "short": "60s",
+          "group": "视频时长"
+        },
+        {
+          "key": "avg",
+          "label": "Avg",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "qwen3-omni-30b-a3b-instruct",
+          "name": "Qwen3-Omni-30B-A3B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 54.2,
+            "comparison": 69.47,
+            "context": 51.81,
+            "eventSeq": 51.63,
+            "inference": 74.03,
+            "reasoning": 78.86,
+            "dur30": 63.37,
+            "dur60": 58.18,
+            "avg": 60.99
+          },
+          "rank": 1
+        },
+        {
+          "id": "qwen3-omni-30b-a3b-thinking",
+          "name": "Qwen3-Omni-30B-A3B-Thinking",
+          "access": "open",
+          "values": {
+            "avAlign": 54.62,
+            "comparison": 67.94,
+            "context": 49.22,
+            "eventSeq": 51.31,
+            "inference": 77.27,
+            "reasoning": 77.71,
+            "dur30": 65.22,
+            "dur60": 55.27,
+            "avg": 60.65
+          },
+          "rank": 2
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "name": "Gemini 2.5 Flash",
+          "access": "closed",
+          "values": {
+            "avAlign": 46.64,
+            "comparison": 55.73,
+            "context": 44.56,
+            "eventSeq": 42.48,
+            "inference": 70.78,
+            "reasoning": 78.86,
+            "dur30": 55.64,
+            "dur60": 52.18,
+            "avg": 54.05
+          },
+          "rank": 3
+        },
+        {
+          "id": "gemini-2-5-flash-lite",
+          "name": "Gemini 2.5 Flash Lite",
+          "access": "closed",
+          "values": {
+            "avAlign": 42.02,
+            "comparison": 61.83,
+            "context": 41.97,
+            "eventSeq": 45.1,
+            "inference": 68.83,
+            "reasoning": 65.14,
+            "dur30": 54.25,
+            "dur60": 48.91,
+            "avg": 51.8
+          },
+          "rank": 4
+        }
+      ],
+      "sortKey": "avg"
+    },
+    {
+      "id": "vision-only",
+      "label": "纯视觉模型",
+      "subtitle": "Vision-language models",
+      "digits": 2,
+      "primary": "avg",
+      "columns": [
+        {
+          "key": "avAlign",
+          "label": "AV Align",
+          "short": "AV",
+          "group": "能力维度"
+        },
+        {
+          "key": "comparison",
+          "label": "Comparison",
+          "short": "Comp",
+          "group": "能力维度"
+        },
+        {
+          "key": "context",
+          "label": "Context",
+          "short": "Ctx",
+          "group": "能力维度"
+        },
+        {
+          "key": "eventSeq",
+          "label": "Event Seq",
+          "short": "Evt",
+          "group": "能力维度"
+        },
+        {
+          "key": "inference",
+          "label": "Inference",
+          "short": "Infer",
+          "group": "能力维度"
+        },
+        {
+          "key": "reasoning",
+          "label": "Reasoning",
+          "short": "Reas",
+          "group": "能力维度"
+        },
+        {
+          "key": "dur30",
+          "label": "30s",
+          "short": "30s",
+          "group": "视频时长"
+        },
+        {
+          "key": "dur60",
+          "label": "60s",
+          "short": "60s",
+          "group": "视频时长"
+        },
+        {
+          "key": "avg",
+          "label": "Avg",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "qwen3-vl-30b-a3b-instruct",
+          "name": "Qwen3-VL-30B-A3B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 47.48,
+            "comparison": 68.7,
+            "context": 52.33,
+            "eventSeq": 55.88,
+            "inference": 67.53,
+            "reasoning": 61.14,
+            "dur30": 57.34,
+            "dur60": 57.27,
+            "avg": 57.31
+          },
+          "rank": 1
+        },
+        {
+          "id": "qwen3-vl-8b-instruct",
+          "name": "Qwen3-VL-8B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 44.54,
+            "comparison": 63.36,
+            "context": 50.78,
+            "eventSeq": 59.8,
+            "inference": 69.48,
+            "reasoning": 58.86,
+            "dur30": 56.41,
+            "dur60": 57.27,
+            "avg": 56.81
+          },
+          "rank": 2
+        },
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "access": "closed",
+          "values": {
+            "avAlign": 47.9,
+            "comparison": 62.6,
+            "context": 52.33,
+            "eventSeq": 52.61,
+            "inference": 66.23,
+            "reasoning": 66.29,
+            "dur30": 55.64,
+            "dur60": 57.45,
+            "avg": 56.47
+          },
+          "rank": 3
+        },
+        {
+          "id": "qwen3-vl-4b-instruct",
+          "name": "Qwen3-VL-4B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 43.7,
+            "comparison": 61.07,
+            "context": 54.4,
+            "eventSeq": 53.27,
+            "inference": 68.18,
+            "reasoning": 58.86,
+            "dur30": 54.4,
+            "dur60": 56,
+            "avg": 55.14
+          },
+          "rank": 4
+        },
+        {
+          "id": "qwen2-5-vl-7b-instruct",
+          "name": "Qwen2.5-VL-7B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 36.97,
+            "comparison": 46.56,
+            "context": 33.68,
+            "eventSeq": 37.91,
+            "inference": 51.95,
+            "reasoning": 44,
+            "dur30": 39.26,
+            "dur60": 42.36,
+            "avg": 40.68
+          },
+          "rank": 5
+        },
+        {
+          "id": "qwen2-5-vl-3b-instruct",
+          "name": "Qwen2.5-VL-3B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 35.71,
+            "comparison": 43.51,
+            "context": 34.72,
+            "eventSeq": 33.66,
+            "inference": 43.51,
+            "reasoning": 39.43,
+            "dur30": 37.71,
+            "dur60": 37.09,
+            "avg": 37.43
+          },
+          "rank": 6
+        }
+      ],
+      "sortKey": "avg"
+    },
+    {
+      "id": "audio-only",
+      "label": "纯音频模型",
+      "subtitle": "Audio-language models",
+      "digits": 2,
+      "primary": "avg",
+      "columns": [
+        {
+          "key": "avAlign",
+          "label": "AV Align",
+          "short": "AV",
+          "group": "能力维度"
+        },
+        {
+          "key": "comparison",
+          "label": "Comparison",
+          "short": "Comp",
+          "group": "能力维度"
+        },
+        {
+          "key": "context",
+          "label": "Context",
+          "short": "Ctx",
+          "group": "能力维度"
+        },
+        {
+          "key": "eventSeq",
+          "label": "Event Seq",
+          "short": "Evt",
+          "group": "能力维度"
+        },
+        {
+          "key": "inference",
+          "label": "Inference",
+          "short": "Infer",
+          "group": "能力维度"
+        },
+        {
+          "key": "reasoning",
+          "label": "Reasoning",
+          "short": "Reas",
+          "group": "能力维度"
+        },
+        {
+          "key": "dur30",
+          "label": "30s",
+          "short": "30s",
+          "group": "视频时长"
+        },
+        {
+          "key": "dur60",
+          "label": "60s",
+          "short": "60s",
+          "group": "视频时长"
+        },
+        {
+          "key": "avg",
+          "label": "Avg",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "audio-flamingo-3-7b",
+          "name": "Audio Flamingo 3 (7B)",
+          "access": "open",
+          "values": {
+            "avAlign": 40.76,
+            "comparison": 55.73,
+            "context": 43.01,
+            "eventSeq": 40.52,
+            "inference": 65.58,
+            "reasoning": 68,
+            "dur30": 50.23,
+            "dur60": 49.45,
+            "avg": 49.87
+          },
+          "rank": 1
+        },
+        {
+          "id": "qwen2-audio-7b",
+          "name": "Qwen2-Audio (7B)",
+          "access": "open",
+          "values": {
+            "avAlign": 28.99,
+            "comparison": 35.88,
+            "context": 27.46,
+            "eventSeq": 32.03,
+            "inference": 33.77,
+            "reasoning": 33.14,
+            "dur30": 31.22,
+            "dur60": 31.82,
+            "avg": 31.5
+          },
+          "rank": 2
+        }
+      ],
+      "sortKey": "avg"
+    },
+    {
+      "id": "text-only",
+      "label": "纯文本模型",
+      "subtitle": "Text-only LLMs",
+      "digits": 2,
+      "primary": "avg",
+      "columns": [
+        {
+          "key": "avAlign",
+          "label": "AV Align",
+          "short": "AV",
+          "group": "能力维度"
+        },
+        {
+          "key": "comparison",
+          "label": "Comparison",
+          "short": "Comp",
+          "group": "能力维度"
+        },
+        {
+          "key": "context",
+          "label": "Context",
+          "short": "Ctx",
+          "group": "能力维度"
+        },
+        {
+          "key": "eventSeq",
+          "label": "Event Seq",
+          "short": "Evt",
+          "group": "能力维度"
+        },
+        {
+          "key": "inference",
+          "label": "Inference",
+          "short": "Infer",
+          "group": "能力维度"
+        },
+        {
+          "key": "reasoning",
+          "label": "Reasoning",
+          "short": "Reas",
+          "group": "能力维度"
+        },
+        {
+          "key": "dur30",
+          "label": "30s",
+          "short": "30s",
+          "group": "视频时长"
+        },
+        {
+          "key": "dur60",
+          "label": "60s",
+          "short": "60s",
+          "group": "视频时长"
+        },
+        {
+          "key": "avg",
+          "label": "Avg",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "access": "closed",
+          "values": {
+            "avAlign": 33.19,
+            "comparison": 43.51,
+            "context": 28.5,
+            "eventSeq": 30.39,
+            "inference": 44.81,
+            "reasoning": 46.86,
+            "dur30": 36.48,
+            "dur60": 36.18,
+            "avg": 36.34
+          },
+          "rank": 1
+        },
+        {
+          "id": "deepseek-v3-671b",
+          "name": "Deepseek-V3 (671B)",
+          "access": "closed",
+          "values": {
+            "avAlign": 31.93,
+            "comparison": 41.22,
+            "context": 29.02,
+            "eventSeq": 29.41,
+            "inference": 44.81,
+            "reasoning": 46.29,
+            "dur30": 35.24,
+            "dur60": 36,
+            "avg": 35.59
+          },
+          "rank": 2
+        },
+        {
+          "id": "qwen2-5-14b-instruct",
+          "name": "Qwen2.5-14B-Instruct",
+          "access": "open",
+          "values": {
+            "avAlign": 30.25,
+            "comparison": 39.69,
+            "context": 27.98,
+            "eventSeq": 28.43,
+            "inference": 42.21,
+            "reasoning": 42.86,
+            "dur30": 32.15,
+            "dur60": 35.82,
+            "avg": 33.83
+          },
+          "rank": 3
+        }
+      ],
+      "sortKey": "avg"
+    }
+  ],
+  "asOf": "2026-12-10",
+  "syncedAt": "2026-12-10T05:24:35.797Z"
+}

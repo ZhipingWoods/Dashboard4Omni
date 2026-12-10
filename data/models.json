@@ -1,0 +1,1645 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-10T05:24:35.840Z",
+  "models": {
+    "abot-omni-preview-agentic-framework": {
+      "slug": "abot-omni-preview-agentic-framework",
+      "name": "ABot-Omni-Preview (Agentic Framework)",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "ABot",
+      "params": null,
+      "links": {},
+      "hf": null,
+      "note": "闭源 Agentic Framework，构建于 Qwen Omni API 之上",
+      "auto": false
+    },
+    "agibot-wita-omni-1-0": {
+      "slug": "agibot-wita-omni-1-0",
+      "name": "AGIBOT WITA-Omni 1.0",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni",
+        "timelens"
+      ],
+      "org": "AGIBOT",
+      "params": null,
+      "links": {
+        "homepage": "https://www.agibot.com/"
+      },
+      "hf": null,
+      "note": "闭源，AGIBOT WITA 系列",
+      "auto": false
+    },
+    "agibot-x-lab-wita-omni-preview": {
+      "slug": "agibot-x-lab-wita-omni-preview",
+      "name": "AGIBOT X-Lab WITA-Omni Preview",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "AGIBOT",
+      "params": null,
+      "links": {
+        "homepage": "https://www.agibot.com/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "audio-flamingo-2": {
+      "slug": "audio-flamingo-2",
+      "name": "Audio Flamingo 2",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "NVIDIA",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/nvidia/audio-flamingo-2",
+        "github": "https://github.com/NVIDIA/audio-flamingo",
+        "paper": "https://arxiv.org/abs/2503.03983"
+      },
+      "hf": {
+        "repo": "nvidia/audio-flamingo-2",
+        "downloads": 0
+      },
+      "note": null,
+      "auto": false
+    },
+    "audio-flamingo-3-7b": {
+      "slug": "audio-flamingo-3-7b",
+      "name": "Audio Flamingo 3 (7B)",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "NVIDIA",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/nvidia/audio-flamingo-3",
+        "github": "https://github.com/NVIDIA/audio-flamingo"
+      },
+      "hf": {
+        "repo": "nvidia/audio-flamingo-3",
+        "downloads": 290
+      },
+      "note": null,
+      "auto": false
+    },
+    "audio-flamingo-chat": {
+      "slug": "audio-flamingo-chat",
+      "name": "Audio Flamingo Chat",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "NVIDIA",
+      "params": null,
+      "links": {
+        "github": "https://github.com/NVIDIA/audio-flamingo"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "blip2": {
+      "slug": "blip2",
+      "name": "BLIP2",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Salesforce",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Salesforce/blip2-opt-2.7b",
+        "modelscope": "https://modelscope.cn/models/Salesforce/blip2-opt-2.7b",
+        "github": "https://github.com/salesforce/LAVIS",
+        "paper": "https://arxiv.org/abs/2301.12597"
+      },
+      "hf": {
+        "repo": "Salesforce/blip2-opt-2.7b",
+        "downloads": 190193
+      },
+      "note": null,
+      "auto": false
+    },
+    "cheetor": {
+      "slug": "cheetor",
+      "name": "Cheetor",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Zhejiang University",
+      "params": null,
+      "links": {},
+      "hf": null,
+      "note": "Cheetor 空间理解 VLM",
+      "auto": false
+    },
+    "daily-omni-baseline-qwen2-5": {
+      "slug": "daily-omni-baseline-qwen2-5",
+      "name": "Daily-Omni-Baseline-Qwen2.5",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Fudan University",
+      "params": null,
+      "links": {
+        "github": "https://github.com/lliar-liar/Daily-Omni"
+      },
+      "hf": null,
+      "note": "官方 baseline（Qwen2.5 微调）",
+      "auto": false
+    },
+    "deepseek-v3-671b": {
+      "slug": "deepseek-v3-671b",
+      "name": "Deepseek-V3 (671B)",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "DeepSeek",
+      "params": "671B",
+      "links": {
+        "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+        "modelscope": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V3",
+        "github": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "paper": "https://arxiv.org/abs/2412.19437"
+      },
+      "hf": {
+        "repo": "deepseek-ai/DeepSeek-V3",
+        "downloads": 969370
+      },
+      "note": null,
+      "auto": false
+    },
+    "doubao-seed-2-0-lite": {
+      "slug": "doubao-seed-2-0-lite",
+      "name": "Doubao Seed 2.0 Lite",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "ByteDance",
+      "params": null,
+      "links": {
+        "homepage": "https://www.volcengine.com/product/doubao"
+      },
+      "hf": null,
+      "note": "火山引擎豆包 API",
+      "auto": false
+    },
+    "gama": {
+      "slug": "gama",
+      "name": "GAMA",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "University of Maryland",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Thanushttk/gama",
+        "github": "https://github.com/Sreyan88/GAMA"
+      },
+      "hf": {
+        "repo": "Thanushttk/gama",
+        "downloads": 187
+      },
+      "note": "GAMA 音频语言模型",
+      "auto": false
+    },
+    "gama-it": {
+      "slug": "gama-it",
+      "name": "GAMA-IT",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "University of Maryland",
+      "params": null,
+      "links": {
+        "github": "https://github.com/Sreyan88/GAMA"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-2-0-flash": {
+      "slug": "gemini-2-0-flash",
+      "name": "Gemini 2.0 Flash",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni",
+        "timelens"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-2-0-flash-lite": {
+      "slug": "gemini-2-0-flash-lite",
+      "name": "Gemini 2.0 Flash Lite",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-2-5-flash": {
+      "slug": "gemini-2-5-flash",
+      "name": "Gemini 2.5 Flash",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni",
+        "timelens"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-2-5-flash-lite": {
+      "slug": "gemini-2-5-flash-lite",
+      "name": "Gemini 2.5 Flash Lite",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-3-1-pro-preview": {
+      "slug": "gemini-3-1-pro-preview",
+      "name": "Gemini 3.1 Pro Preview",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-pro-2-0-flash": {
+      "slug": "gemini-pro-2-0-flash",
+      "name": "Gemini Pro 2.0 Flash",
+      "access": "closed",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-pro-v1-5": {
+      "slug": "gemini-pro-v1-5",
+      "name": "Gemini Pro v1.5",
+      "access": "closed",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gemini-2-5-pro": {
+      "slug": "gemini-2-5-pro",
+      "name": "Gemini-2.5-Pro",
+      "access": "closed",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Google DeepMind",
+      "params": null,
+      "links": {
+        "homepage": "https://deepmind.google/models/gemini/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gpt-4o": {
+      "slug": "gpt-4o",
+      "name": "GPT-4o",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni",
+        "timelens"
+      ],
+      "org": "OpenAI",
+      "params": null,
+      "links": {
+        "homepage": "https://openai.com/index/hello-gpt-4o/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gpt-4v": {
+      "slug": "gpt-4v",
+      "name": "GPT-4V",
+      "access": "closed",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "OpenAI",
+      "params": null,
+      "links": {
+        "homepage": "https://openai.com/index/gpt-4v-system-card/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gpt-5": {
+      "slug": "gpt-5",
+      "name": "GPT-5",
+      "access": "closed",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "OpenAI",
+      "params": null,
+      "links": {
+        "homepage": "https://openai.com/index/introducing-gpt-5/"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "gpt4o-strong-cap": {
+      "slug": "gpt4o-strong-cap",
+      "name": "GPT4o + strong cap.",
+      "access": "closed",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "OpenAI",
+      "params": null,
+      "links": {
+        "homepage": "https://openai.com/index/hello-gpt-4o/"
+      },
+      "hf": null,
+      "note": "GPT-4o + 强 caption 级联",
+      "auto": false
+    },
+    "gpt4o-weak-cap": {
+      "slug": "gpt4o-weak-cap",
+      "name": "GPT4o + weak cap.",
+      "access": "closed",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "OpenAI",
+      "params": null,
+      "links": {
+        "homepage": "https://openai.com/index/hello-gpt-4o/"
+      },
+      "hf": null,
+      "note": "GPT-4o + 弱 caption 级联",
+      "auto": false
+    },
+    "grounded-videollm": {
+      "slug": "grounded-videollm",
+      "name": "Grounded-VideoLLM",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Nanjing University",
+      "params": null,
+      "links": {
+        "github": "https://github.com/WHB139426/Grounded-Video-LLM"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "human": {
+      "slug": "human",
+      "name": "Human",
+      "access": "baseline",
+      "org": "人类基线",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "links": {},
+      "skip": true
+    },
+    "human-test-mini": {
+      "slug": "human-test-mini",
+      "name": "Human (test-mini)",
+      "access": null,
+      "org": "人类基线",
+      "benchmarks": [
+        "mmau"
+      ],
+      "links": {},
+      "skip": true
+    },
+    "imagebindllm": {
+      "slug": "imagebindllm",
+      "name": "ImagebindLLM",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "HKU",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Cxxs/ImageBind-LLM"
+      },
+      "hf": {
+        "repo": "Cxxs/ImageBind-LLM",
+        "downloads": 0
+      },
+      "note": null,
+      "auto": false
+    },
+    "instructblip": {
+      "slug": "instructblip",
+      "name": "InstructBLIP",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Salesforce",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Salesforce/instructblip-flan-t5-xl",
+        "modelscope": "https://modelscope.cn/models/Salesforce/instructblip-flan-t5-xl",
+        "github": "https://github.com/salesforce/LAVIS",
+        "paper": "https://arxiv.org/abs/2305.06500"
+      },
+      "hf": {
+        "repo": "Salesforce/instructblip-flan-t5-xl",
+        "downloads": 5126
+      },
+      "note": null,
+      "auto": false
+    },
+    "llama-3-ins-strong-cap": {
+      "slug": "llama-3-ins-strong-cap",
+      "name": "Llama-3-Ins. + strong cap.",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Meta",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "modelscope": "https://modelscope.cn/models/AI-ModelScope/Meta-Llama-3-8B-Instruct"
+      },
+      "hf": {
+        "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "downloads": 580023
+      },
+      "note": "Llama-3 + 强 caption 级联",
+      "auto": false
+    },
+    "llama-3-ins-weak-cap": {
+      "slug": "llama-3-ins-weak-cap",
+      "name": "Llama-3-Ins. + weak cap.",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Meta",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "modelscope": "https://modelscope.cn/models/AI-ModelScope/Meta-Llama-3-8B-Instruct"
+      },
+      "hf": {
+        "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "downloads": 580023
+      },
+      "note": "Llama-3 + 弱 caption 级联",
+      "auto": false
+    },
+    "llava-1-6": {
+      "slug": "llava-1-6",
+      "name": "LLaVA-1.6",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Microsoft Research",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/llava-hf/llava-v1.6-mistral-7b-hf",
+        "modelscope": "https://modelscope.cn/models/llava-hf/llava-v1.6-mistral-7b-hf",
+        "github": "https://github.com/haotian-liu/LLaVA",
+        "paper": "https://arxiv.org/abs/2310.03744"
+      },
+      "hf": {
+        "repo": "llava-hf/llava-v1.6-mistral-7b-hf",
+        "downloads": 138353
+      },
+      "note": null,
+      "auto": false
+    },
+    "ltu": {
+      "slug": "ltu",
+      "name": "LTU",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "CMU",
+      "params": null,
+      "links": {
+        "github": "https://github.com/YuanGongND/ltu"
+      },
+      "hf": null,
+      "note": "LTU 音频理解模型",
+      "auto": false
+    },
+    "ltu-as": {
+      "slug": "ltu-as",
+      "name": "LTU AS",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "CMU",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/speechbrain/speech-llm-LTU-AS-openasqa",
+        "modelscope": "https://modelscope.cn/models/speechbrain/speech-llm-LTU-AS-openasqa",
+        "github": "https://github.com/YuanGongND/ltu",
+        "paper": "https://arxiv.org/abs/2309.14405"
+      },
+      "hf": {
+        "repo": "speechbrain/speech-llm-LTU-AS-openasqa",
+        "downloads": 16
+      },
+      "note": null,
+      "auto": false
+    },
+    "lynx": {
+      "slug": "lynx",
+      "name": "Lynx",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "PatFig",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/strakajk/LynxV4-MegaDescriptor-v2-T-256"
+      },
+      "hf": {
+        "repo": "strakajk/LynxV4-MegaDescriptor-v2-T-256",
+        "downloads": 19463
+      },
+      "note": "Lynx 视觉语言模型",
+      "auto": false
+    },
+    "m2ugen": {
+      "slug": "m2ugen",
+      "name": "M2UGen",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "USTC",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/M2UGen/M2UGen-MusicGen-small",
+        "paper": "https://arxiv.org/abs/2311.11255"
+      },
+      "hf": {
+        "repo": "M2UGen/M2UGen-MusicGen-small",
+        "downloads": 0
+      },
+      "note": null,
+      "auto": false
+    },
+    "mimo-vl-7b": {
+      "slug": "mimo-vl-7b",
+      "name": "MiMo-VL-7B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Xiaomi",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL-2508",
+        "modelscope": "https://modelscope.cn/models/XiaomiMiMo/MiMo-VL-7B-RL-2508",
+        "github": "https://github.com/XiaomiMiMo/MiMo-VL",
+        "paper": "https://arxiv.org/abs/2506.03569"
+      },
+      "hf": {
+        "repo": "XiaomiMiMo/MiMo-VL-7B-RL-2508",
+        "downloads": 5582
+      },
+      "note": null,
+      "auto": false
+    },
+    "minigpt-v2": {
+      "slug": "minigpt-v2",
+      "name": "MiniGPT-v2",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Vision-CAIR",
+      "params": null,
+      "links": {
+        "github": "https://github.com/Vision-CAIR/MiniGPT-4"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "minigpt4": {
+      "slug": "minigpt4",
+      "name": "MiniGPT4",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Vision-CAIR",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Vision-CAIR/MiniGPT-4",
+        "github": "https://github.com/Vision-CAIR/MiniGPT-4"
+      },
+      "hf": {
+        "repo": "Vision-CAIR/MiniGPT-4",
+        "downloads": 0
+      },
+      "note": null,
+      "auto": false
+    },
+    "most-frequent-choice": {
+      "slug": "most-frequent-choice",
+      "name": "Most Frequent Choice",
+      "access": null,
+      "org": "基线",
+      "benchmarks": [
+        "mmau"
+      ],
+      "links": {},
+      "skip": true
+    },
+    "mplugowl": {
+      "slug": "mplugowl",
+      "name": "mPlugOwl",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Alibaba",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/MAGAer13/mplug-owl-llama-7b",
+        "github": "https://github.com/X-PLUG/mPLUG-Owl"
+      },
+      "hf": {
+        "repo": "MAGAer13/mplug-owl-llama-7b",
+        "downloads": 849
+      },
+      "note": null,
+      "auto": false
+    },
+    "mullama": {
+      "slug": "mullama",
+      "name": "MuLLaMa",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "WavLab",
+      "params": null,
+      "links": {},
+      "hf": null,
+      "note": "MuLLaMa 音频语言模型",
+      "auto": false
+    },
+    "musilingo": {
+      "slug": "musilingo",
+      "name": "MusiLingo",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "NUS",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/m-a-p/MusiLingo-short-v1",
+        "modelscope": "https://modelscope.cn/models/m-a-p/MusiLingo-short-v1",
+        "github": "https://github.com/zihaod/MusiLingo"
+      },
+      "hf": {
+        "repo": "m-a-p/MusiLingo-short-v1",
+        "downloads": 20
+      },
+      "note": null,
+      "auto": false
+    },
+    "nvidia-nemotron-3-nano-omni-30b-a3b": {
+      "slug": "nvidia-nemotron-3-nano-omni-30b-a3b",
+      "name": "NVIDIA Nemotron 3 Nano Omni 30B A3B",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "NVIDIA",
+      "params": "30B",
+      "links": {
+        "hf": "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
+      },
+      "hf": {
+        "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+        "downloads": 96787
+      },
+      "note": null,
+      "auto": false
+    },
+    "ola-7b": {
+      "slug": "ola-7b",
+      "name": "Ola (7B)",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Tsinghua University",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/THUdyh/Ola-7b",
+        "github": "https://github.com/Ola-Omni/Ola",
+        "paper": "https://arxiv.org/abs/2502.04328"
+      },
+      "hf": {
+        "repo": "THUdyh/Ola-7b",
+        "downloads": 196
+      },
+      "note": null,
+      "auto": false
+    },
+    "pengi": {
+      "slug": "pengi",
+      "name": "Pengi",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Microsoft",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/penginlabs/Pengin-compact-v0.1b",
+        "github": "https://github.com/microsoft/Pengi"
+      },
+      "hf": {
+        "repo": "penginlabs/Pengin-compact-v0.1b",
+        "downloads": 5
+      },
+      "note": "音频-文本联合模型",
+      "auto": false
+    },
+    "qwen-audio-chat": {
+      "slug": "qwen-audio-chat",
+      "name": "Qwen-Audio-Chat",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen-Audio-Chat",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen-Audio-Chat",
+        "github": "https://github.com/QwenLM/Qwen-Audio",
+        "paper": "https://arxiv.org/abs/2311.07919"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen-Audio-Chat",
+        "downloads": 1773
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen-vl-max": {
+      "slug": "qwen-vl-max",
+      "name": "Qwen-VL-Max",
+      "access": "closed",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "homepage": "https://qwen.ai/"
+      },
+      "hf": null,
+      "note": "API 模型，未开放权重",
+      "auto": false
+    },
+    "qwen2-audio": {
+      "slug": "qwen2-audio",
+      "name": "Qwen2-Audio",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2-Audio-7B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen2-Audio",
+        "paper": "https://arxiv.org/abs/2407.10759"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2-Audio-7B-Instruct",
+        "downloads": 132539
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-audio-7b": {
+      "slug": "qwen2-audio-7b",
+      "name": "Qwen2-Audio (7B)",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2-Audio-7B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen2-Audio",
+        "paper": "https://arxiv.org/abs/2407.10759"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2-Audio-7B-Instruct",
+        "downloads": 132539
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-audio-instruct": {
+      "slug": "qwen2-audio-instruct",
+      "name": "Qwen2-Audio-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2-Audio-7B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen2-Audio",
+        "paper": "https://arxiv.org/abs/2407.10759"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2-Audio-7B-Instruct",
+        "downloads": 132539
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-5-14b-instruct": {
+      "slug": "qwen2-5-14b-instruct",
+      "name": "Qwen2.5-14B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "14B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2.5-14B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen2.5"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2.5-14B-Instruct",
+        "downloads": 360182
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-5-omni-3b-instruct": {
+      "slug": "qwen2-5-omni-3b-instruct",
+      "name": "Qwen2.5-Omni-3B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "3B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2.5-Omni-3B",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2.5-Omni-3B",
+        "github": "https://github.com/QwenLM/Qwen2.5-Omni",
+        "paper": "https://arxiv.org/abs/2503.20215"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2.5-Omni-3B",
+        "downloads": 100880
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-5-omni-7b-instruct": {
+      "slug": "qwen2-5-omni-7b-instruct",
+      "name": "Qwen2.5-Omni-7B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2.5-Omni-7B",
+        "github": "https://github.com/QwenLM/Qwen2.5-Omni",
+        "paper": "https://arxiv.org/abs/2503.20215"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2.5-Omni-7B",
+        "downloads": 162723
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-5-vl-3b-instruct": {
+      "slug": "qwen2-5-vl-3b-instruct",
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "3B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2.5-VL-3B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen2.5-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "downloads": 1901892
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-5-vl-7b": {
+      "slug": "qwen2-5-vl-7b",
+      "name": "Qwen2.5-VL-7B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Qwen",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2.5-VL-7B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen2.5-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "downloads": 3100407
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen2-5-vl-7b-instruct": {
+      "slug": "qwen2-5-vl-7b-instruct",
+      "name": "Qwen2.5-VL-7B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen2.5-VL-7B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen2.5-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "downloads": 3100407
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-omni-30b-a3b-instruct": {
+      "slug": "qwen3-omni-30b-a3b-instruct",
+      "name": "Qwen3-Omni-30B-A3B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "30B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen3-Omni-30B-A3B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen3-Omni"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+        "downloads": 296476
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-omni-30b-a3b-thinking": {
+      "slug": "qwen3-omni-30b-a3b-thinking",
+      "name": "Qwen3-Omni-30B-A3B-Thinking",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "30B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen3-Omni-30B-A3B-Thinking",
+        "github": "https://github.com/QwenLM/Qwen3-Omni"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
+        "downloads": 29813
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-vl-235b-a22b": {
+      "slug": "qwen3-vl-235b-a22b",
+      "name": "Qwen3-VL-235B-A22B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Qwen",
+      "params": "235B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen3-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+        "downloads": 232690
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-vl-30b-a3b-instruct": {
+      "slug": "qwen3-vl-30b-a3b-instruct",
+      "name": "Qwen3-VL-30B-A3B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "30B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen3-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "downloads": 251626
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-vl-4b-instruct": {
+      "slug": "qwen3-vl-4b-instruct",
+      "name": "Qwen3-VL-4B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "4B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen3-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen3-VL-4B-Instruct",
+        "downloads": 1258141
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-vl-8b": {
+      "slug": "qwen3-vl-8b",
+      "name": "Qwen3-VL-8B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Qwen",
+      "params": "8B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen3-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen3-VL-8B-Instruct",
+        "downloads": 3456305
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-vl-8b-instruct": {
+      "slug": "qwen3-vl-8b-instruct",
+      "name": "Qwen3-VL-8B-Instruct",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": "8B",
+      "links": {
+        "hf": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+        "modelscope": "https://modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct",
+        "github": "https://github.com/QwenLM/Qwen3-VL"
+      },
+      "hf": {
+        "repo": "Qwen/Qwen3-VL-8B-Instruct",
+        "downloads": 3456305
+      },
+      "note": null,
+      "auto": false
+    },
+    "qwen3-5-omni-flash": {
+      "slug": "qwen3-5-omni-flash",
+      "name": "Qwen3.5-Omni-Flash",
+      "access": "closed",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "homepage": "https://qwen.ai/"
+      },
+      "hf": null,
+      "note": "API 模型，未开放权重",
+      "auto": false
+    },
+    "qwen3-5-omni-plus": {
+      "slug": "qwen3-5-omni-plus",
+      "name": "Qwen3.5-Omni-Plus",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "homepage": "https://qwen.ai/"
+      },
+      "hf": null,
+      "note": "API 模型，未开放权重",
+      "auto": false
+    },
+    "qwen3-8-omni-flash": {
+      "slug": "qwen3-8-omni-flash",
+      "name": "Qwen3.8-Omni-Flash",
+      "access": "closed",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "homepage": "https://qwen.ai/"
+      },
+      "hf": null,
+      "note": "API 模型，未开放权重",
+      "auto": false
+    },
+    "qwen3-8-omni-flash-thinking-xhigh": {
+      "slug": "qwen3-8-omni-flash-thinking-xhigh",
+      "name": "Qwen3.8-Omni-Flash (thinking / xhigh)",
+      "access": "closed",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Qwen",
+      "params": null,
+      "links": {
+        "homepage": "https://qwen.ai/"
+      },
+      "hf": null,
+      "note": "API 模型，未开放权重",
+      "auto": false
+    },
+    "random-guess": {
+      "slug": "random-guess",
+      "name": "Random Guess",
+      "access": null,
+      "org": "随机基线",
+      "benchmarks": [
+        "mmau"
+      ],
+      "links": {},
+      "skip": true
+    },
+    "salamonn": {
+      "slug": "salamonn",
+      "name": "SALAMONN",
+      "access": "open",
+      "benchmarks": [
+        "mmau"
+      ],
+      "org": "Tsinghua University",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/marcoyang/SALMONN-2-8B",
+        "github": "https://github.com/bytedance/SALMONN"
+      },
+      "hf": {
+        "repo": "marcoyang/SALMONN-2-8B",
+        "downloads": 766
+      },
+      "note": "SALMONN 系列音频语言模型",
+      "auto": false
+    },
+    "shikra": {
+      "slug": "shikra",
+      "name": "Shikra",
+      "access": "open",
+      "benchmarks": [
+        "embspatial"
+      ],
+      "org": "Microsoft Research",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/shikras/shikra-7b-delta-v1",
+        "github": "https://github.com/shikras/shikra"
+      },
+      "hf": {
+        "repo": "shikras/shikra-7b-delta-v1",
+        "downloads": 100
+      },
+      "note": null,
+      "auto": false
+    },
+    "time-r1-7b": {
+      "slug": "time-r1-7b",
+      "name": "Time-R1-7B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Xiaomi",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/Boshenxx/Time-R1-7B",
+        "github": "https://github.com/xiaomi-research/time-r1"
+      },
+      "hf": {
+        "repo": "Boshenxx/Time-R1-7B",
+        "downloads": 158
+      },
+      "note": "开源权重见项目主页",
+      "auto": false
+    },
+    "timelens-7b": {
+      "slug": "timelens-7b",
+      "name": "TimeLens-7B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Tencent ARC",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/TencentARC/TimeLens-7B",
+        "modelscope": "https://modelscope.cn/models/TencentARC/TimeLens-7B",
+        "github": "https://github.com/TencentARC/TimeLens",
+        "paper": "https://arxiv.org/abs/2512.14698"
+      },
+      "hf": {
+        "repo": "TencentARC/TimeLens-7B",
+        "downloads": 501
+      },
+      "note": null,
+      "auto": false
+    },
+    "timelens-8b": {
+      "slug": "timelens-8b",
+      "name": "TimeLens-8B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Tencent ARC",
+      "params": "8B",
+      "links": {
+        "hf": "https://huggingface.co/TencentARC/TimeLens-8B",
+        "modelscope": "https://modelscope.cn/models/TencentARC/TimeLens-8B",
+        "github": "https://github.com/TencentARC/TimeLens",
+        "paper": "https://arxiv.org/abs/2512.14698"
+      },
+      "hf": {
+        "repo": "TencentARC/TimeLens-8B",
+        "downloads": 374
+      },
+      "note": null,
+      "auto": false
+    },
+    "timelens2-2b": {
+      "slug": "timelens2-2b",
+      "name": "TimeLens2-2B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Nanjing University",
+      "params": "2B",
+      "links": {
+        "hf": "https://huggingface.co/MCG-NJU/TimeLens2-2B",
+        "modelscope": "https://modelscope.cn/models/MCG-NJU/TimeLens2-2B",
+        "paper": "https://arxiv.org/abs/2512.14698"
+      },
+      "hf": {
+        "repo": "MCG-NJU/TimeLens2-2B",
+        "downloads": 568
+      },
+      "note": null,
+      "auto": false
+    },
+    "timelens2-4b": {
+      "slug": "timelens2-4b",
+      "name": "TimeLens2-4B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Nanjing University",
+      "params": "4B",
+      "links": {
+        "hf": "https://huggingface.co/MCG-NJU/TimeLens2-4B",
+        "modelscope": "https://modelscope.cn/models/MCG-NJU/TimeLens2-4B",
+        "paper": "https://arxiv.org/abs/2512.14698"
+      },
+      "hf": {
+        "repo": "MCG-NJU/TimeLens2-4B",
+        "downloads": 685
+      },
+      "note": null,
+      "auto": false
+    },
+    "timelens2-8b": {
+      "slug": "timelens2-8b",
+      "name": "TimeLens2-8B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "Nanjing University",
+      "params": "8B",
+      "links": {
+        "hf": "https://huggingface.co/MCG-NJU/TimeLens2-8B",
+        "modelscope": "https://modelscope.cn/models/MCG-NJU/TimeLens2-8B",
+        "paper": "https://arxiv.org/abs/2512.14698"
+      },
+      "hf": {
+        "repo": "MCG-NJU/TimeLens2-8B",
+        "downloads": 364
+      },
+      "note": null,
+      "auto": false
+    },
+    "timesuite": {
+      "slug": "timesuite",
+      "name": "TimeSuite",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "OpenGVLab",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Lanxingxuan/TimeSuite",
+        "github": "https://github.com/OpenGVLab/TimeSuite"
+      },
+      "hf": {
+        "repo": "Lanxingxuan/TimeSuite",
+        "downloads": 0
+      },
+      "note": null,
+      "auto": false
+    },
+    "trace": {
+      "slug": "trace",
+      "name": "TRACE",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "USTC",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/perplexity-ai/PII-Tracer",
+        "modelscope": "https://modelscope.cn/models/perplexity-ai/PII-Tracer",
+        "github": "https://github.com/gyxxyg/TRACE"
+      },
+      "hf": {
+        "repo": "perplexity-ai/PII-Tracer",
+        "downloads": 8926
+      },
+      "note": "视频时序定位，非同名 PII-Tracer",
+      "auto": false
+    },
+    "trace-uni": {
+      "slug": "trace-uni",
+      "name": "TRACE-uni",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "USTC",
+      "params": null,
+      "links": {
+        "hf": "https://huggingface.co/Yongxin-Guo/trace-uni",
+        "github": "https://github.com/gyxxyg/TRACE"
+      },
+      "hf": {
+        "repo": "Yongxin-Guo/trace-uni",
+        "downloads": 28
+      },
+      "note": null,
+      "auto": false
+    },
+    "unified-io-2-l-1b": {
+      "slug": "unified-io-2-l-1b",
+      "name": "Unified-IO-2 L (1B)",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Allen AI",
+      "params": "1B",
+      "links": {
+        "github": "https://github.com/allenai/unified-io-2"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "unified-io-2-xl-3b": {
+      "slug": "unified-io-2-xl-3b",
+      "name": "Unified-IO-2 XL (3B)",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Allen AI",
+      "params": "3B",
+      "links": {
+        "github": "https://github.com/allenai/unified-io-2"
+      },
+      "hf": null,
+      "note": "Allen AI 统一多模态模型",
+      "auto": false
+    },
+    "unified-io-2-xxl-8b": {
+      "slug": "unified-io-2-xxl-8b",
+      "name": "Unified-IO-2 XXL (8B)",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Allen AI",
+      "params": "8B",
+      "links": {
+        "github": "https://github.com/allenai/unified-io-2"
+      },
+      "hf": null,
+      "note": null,
+      "auto": false
+    },
+    "videochat-flash-7b": {
+      "slug": "videochat-flash-7b",
+      "name": "VideoChat-Flash-7B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "OpenGVLab",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/OpenGVLab/VideoChat-Flash-Qwen2-7B_res448",
+        "modelscope": "https://modelscope.cn/models/OpenGVLab/VideoChat-Flash-Qwen2-7B_res448",
+        "github": "https://github.com/OpenGVLab/VideoChat-Flash",
+        "paper": "https://arxiv.org/abs/2501.00574"
+      },
+      "hf": {
+        "repo": "OpenGVLab/VideoChat-Flash-Qwen2-7B_res448",
+        "downloads": 1527
+      },
+      "note": null,
+      "auto": false
+    },
+    "videochat-r1-7b": {
+      "slug": "videochat-r1-7b",
+      "name": "VideoChat-R1-7B",
+      "access": "open",
+      "benchmarks": [
+        "timelens"
+      ],
+      "org": "OpenGVLab",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/OpenGVLab/VideoChat-R1_7B",
+        "modelscope": "https://modelscope.cn/models/OpenGVLab/VideoChat-R1_7B",
+        "github": "https://github.com/OpenGVLab/VideoChat-R1",
+        "paper": "https://arxiv.org/abs/2504.06958"
+      },
+      "hf": {
+        "repo": "OpenGVLab/VideoChat-R1_7B",
+        "downloads": 235
+      },
+      "note": null,
+      "auto": false
+    },
+    "videollama2-7b": {
+      "slug": "videollama2-7b",
+      "name": "VideoLLaMA2 (7B)",
+      "access": "open",
+      "benchmarks": [
+        "daily-omni"
+      ],
+      "org": "Alibaba DAMO",
+      "params": "7B",
+      "links": {
+        "hf": "https://huggingface.co/DAMO-NLP-SG/VideoLLaMA2-7B",
+        "modelscope": "https://modelscope.cn/models/DAMO-NLP-SG/VideoLLaMA2-7B",
+        "github": "https://github.com/DAMO-NLP-SG/VideoLLaMA2",
+        "paper": "https://arxiv.org/abs/2406.07476"
+      },
+      "hf": {
+        "repo": "DAMO-NLP-SG/VideoLLaMA2-7B",
+        "downloads": 221
+      },
+      "note": null,
+      "auto": false
+    }
+  }
+}

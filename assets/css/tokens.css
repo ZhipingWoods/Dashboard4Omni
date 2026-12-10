@@ -1,0 +1,109 @@
+/* design reference: awesome-design-md/linear.app (DESIGN.md)
+   Linear-style near-black canvas + four-step surface ladder + single lavender accent.
+   Light mode re-derives the same semantic roles (elevation via hairline + soft shadow). */
+
+:root {
+  color-scheme: dark;
+
+  /* --- canvas & surfaces ------------------------------------------------ */
+  --canvas: #010102;
+  --surface-1: #0f1011;
+  --surface-2: #141516;
+  --surface-3: #18191a;
+  --hairline: #23252a;
+  --hairline-strong: #34343a;
+
+  /* --- text ------------------------------------------------------------- */
+  --ink: #f7f8f8;
+  --ink-muted: #d0d6e0;
+  --ink-subtle: #8a8f98;
+  --ink-tertiary: #62666d;
+
+  /* --- accent (lavender, used ONLY for brand, CTA, links, focus, rank #1) */
+  --brand: #5e6ad2;
+  --brand-hover: #828fff;
+  --brand-subtle: color-mix(in srgb, #5e6ad2 16%, transparent);
+  --brand-ring: color-mix(in srgb, #5e6ad2 55%, transparent);
+
+  /* --- semantic --------------------------------------------------------- */
+  --success: #2ea043;
+  --warning: #d29922;
+  --danger: #e5484d;
+
+  /* --- elevation -------------------------------------------------------- */
+  --shadow-1: none;
+  --shadow-2: 0 8px 24px -12px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 16px 48px -16px rgba(0, 0, 0, 0.85);
+
+  /* --- type ------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 40px;
+  --text-3xl: 56px;
+
+  /* --- space ------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* --- radius ----------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 170ms;
+
+  --container: 1240px;
+  --nav-h: 57px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #ffffff;
+  --surface-1: #f7f7f8;
+  --surface-2: #f1f2f4;
+  --surface-3: #e9eaee;
+  --hairline: #e3e4e9;
+  --hairline-strong: #d2d4dc;
+
+  --ink: #0b0c0f;
+  --ink-muted: #383d49;
+  --ink-subtle: #62687a;
+  --ink-tertiary: #98a0ad;
+
+  --brand: #4c56c4;
+  --brand-hover: #3c46b4;
+  --brand-subtle: color-mix(in srgb, #4c56c4 10%, transparent);
+  --brand-ring: color-mix(in srgb, #4c56c4 45%, transparent);
+
+  --success: #1a7f37;
+  --warning: #9a6700;
+  --danger: #cf222e;
+
+  --shadow-1: 0 1px 2px rgba(16, 18, 28, 0.06);
+  --shadow-2: 0 6px 20px -10px rgba(16, 18, 28, 0.22);
+  --shadow-pop: 0 18px 40px -18px rgba(16, 18, 28, 0.26);
+}

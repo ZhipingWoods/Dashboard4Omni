@@ -1,0 +1,41 @@
+name: Sync leaderboards
+
+on:
+  schedule:
+    # Mondays 02:17 UTC — picks up whatever the upstream leaderboards shipped last week.
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch upstream leaderboards
+        run: npm run sync -- --fresh
+
+      - name: Refresh model link registry
+        run: npm run models:enrich
+
+      - name: Verify outbound links
+        run: npm run links:verify
+
+      - name: Commit if the snapshot moved
+        run: |
+          git config user.name "omniboard-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data)" ]; then
+            git add data
+            git commit -m "chore(data): sync leaderboards ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No upstream changes."
+          fi

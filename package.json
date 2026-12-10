@@ -1,0 +1,17 @@
+{
+  "name": "omniboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OmniBoard — a static leaderboard dashboard for omni-modal model benchmarks",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "sync:check": "node scripts/sync.mjs --check",
+    "models:enrich": "node scripts/enrich-models.mjs",
+    "links:verify": "node scripts/verify-links.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

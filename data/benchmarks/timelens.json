@@ -1,0 +1,716 @@
+{
+  "id": "timelens",
+  "index": 2,
+  "name": "TimeLens-Bench",
+  "nameZh": "视频时序定位",
+  "domain": "Video Temporal Grounding",
+  "tagline": "视频时序定位 · 带质量校验的 VTG 基准",
+  "description": "TimeLens-Bench 重新审视视频时序定位（VTG）的数据质量，在 Charades / ActivityNet / QVHighlights 三个来源上提供经过质量校验的评测集，指标为 R1@0.3 / R1@0.5 / R1@0.7 与 mIoU，综合分为 12 项指标均值。",
+  "sources": [
+    {
+      "type": "homepage",
+      "label": "项目主页",
+      "url": "https://timelens-arc-lab.github.io/"
+    },
+    {
+      "type": "leaderboard",
+      "label": "官方榜单",
+      "url": "https://timelens-arc-lab.github.io/#leaderboard"
+    },
+    {
+      "type": "paper",
+      "label": "arXiv 2512.14698",
+      "url": "https://arxiv.org/abs/2512.14698"
+    },
+    {
+      "type": "code",
+      "label": "GitHub",
+      "url": "https://github.com/TencentARC/TimeLens"
+    }
+  ],
+  "upstream": {
+    "url": "https://timelens-arc-lab.github.io/static/js/index.js",
+    "adapter": "timelens",
+    "note": "榜单数据内嵌于页面脚本 leaderboardData 常量"
+  },
+  "notes": [
+    "综合分 Avg = 12 项指标（3 数据集 × 4 指标）的算术平均。",
+    "官方页面区分 Proprietary 与 Open-Source 两张表，本看板合并展示并支持按可见性筛选。"
+  ],
+  "primaryMetric": {
+    "key": "avg",
+    "label": "Avg over 12 metrics",
+    "unit": ""
+  },
+  "views": [
+    {
+      "id": "all",
+      "label": "全部模型",
+      "subtitle": "Combined view",
+      "digits": 1,
+      "primary": "avg",
+      "columns": [
+        {
+          "key": "c_r1_03",
+          "label": "Charades R1@0.3",
+          "short": "R1.3",
+          "group": "Charades"
+        },
+        {
+          "key": "c_r1_05",
+          "label": "Charades R1@0.5",
+          "short": "R1.5",
+          "group": "Charades"
+        },
+        {
+          "key": "c_r1_07",
+          "label": "Charades R1@0.7",
+          "short": "R1.7",
+          "group": "Charades"
+        },
+        {
+          "key": "c_miou",
+          "label": "Charades mIoU",
+          "short": "mIoU",
+          "group": "Charades"
+        },
+        {
+          "key": "a_r1_03",
+          "label": "ActivityNet R1@0.3",
+          "short": "R1.3",
+          "group": "ActivityNet"
+        },
+        {
+          "key": "a_r1_05",
+          "label": "ActivityNet R1@0.5",
+          "short": "R1.5",
+          "group": "ActivityNet"
+        },
+        {
+          "key": "a_r1_07",
+          "label": "ActivityNet R1@0.7",
+          "short": "R1.7",
+          "group": "ActivityNet"
+        },
+        {
+          "key": "a_miou",
+          "label": "ActivityNet mIoU",
+          "short": "mIoU",
+          "group": "ActivityNet"
+        },
+        {
+          "key": "q_r1_03",
+          "label": "QVHighlights R1@0.3",
+          "short": "R1.3",
+          "group": "QVHighlights"
+        },
+        {
+          "key": "q_r1_05",
+          "label": "QVHighlights R1@0.5",
+          "short": "R1.5",
+          "group": "QVHighlights"
+        },
+        {
+          "key": "q_r1_07",
+          "label": "QVHighlights R1@0.7",
+          "short": "R1.7",
+          "group": "QVHighlights"
+        },
+        {
+          "key": "q_miou",
+          "label": "QVHighlights mIoU",
+          "short": "mIoU",
+          "group": "QVHighlights"
+        },
+        {
+          "key": "avg",
+          "label": "Avg",
+          "short": "Avg",
+          "group": "综合",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "agibot-wita-omni-1-0",
+          "name": "AGIBOT WITA-Omni 1.0",
+          "access": "closed",
+          "values": {
+            "avg": 66.4,
+            "c_r1_03": 82.34,
+            "c_r1_05": 68.81,
+            "c_r1_07": 39.93,
+            "c_miou": 59.15,
+            "a_r1_03": 75.91,
+            "a_r1_05": 66.4,
+            "a_r1_07": 48.13,
+            "a_miou": 59.67,
+            "q_r1_03": 85.07,
+            "q_r1_05": 77.42,
+            "q_r1_07": 62.88,
+            "q_miou": 71.3
+          },
+          "extra": {
+            "href": "https://www.agibot.com/"
+          },
+          "rank": 1
+        },
+        {
+          "id": "timelens2-8b",
+          "name": "TimeLens2-8B",
+          "access": "open",
+          "values": {
+            "avg": 65.3,
+            "c_r1_03": 80.9,
+            "c_r1_05": 68,
+            "c_r1_07": 38.9,
+            "c_miou": 58.6,
+            "a_r1_03": 74,
+            "a_r1_05": 65.6,
+            "a_r1_07": 46.6,
+            "a_miou": 58.6,
+            "q_r1_03": 84.4,
+            "q_r1_05": 76.1,
+            "q_r1_07": 61.2,
+            "q_miou": 70.2
+          },
+          "extra": {
+            "href": "https://huggingface.co/MCG-NJU/TimeLens2-8B"
+          },
+          "rank": 2
+        },
+        {
+          "id": "timelens2-4b",
+          "name": "TimeLens2-4B",
+          "access": "open",
+          "values": {
+            "avg": 64.7,
+            "c_r1_03": 80.3,
+            "c_r1_05": 66.6,
+            "c_r1_07": 37.5,
+            "c_miou": 57.7,
+            "a_r1_03": 74.6,
+            "a_r1_05": 65.5,
+            "a_r1_07": 47.2,
+            "a_miou": 59,
+            "q_r1_03": 83.3,
+            "q_r1_05": 75.2,
+            "q_r1_07": 60,
+            "q_miou": 69.3
+          },
+          "extra": {
+            "href": "https://huggingface.co/MCG-NJU/TimeLens2-4B"
+          },
+          "rank": 3
+        },
+        {
+          "id": "gemini-2-5-pro",
+          "name": "Gemini-2.5-Pro",
+          "access": "closed",
+          "values": {
+            "avg": 62.9,
+            "c_r1_03": 74.1,
+            "c_r1_05": 61.1,
+            "c_r1_07": 34,
+            "c_miou": 52.8,
+            "a_r1_03": 72.3,
+            "a_r1_05": 64.2,
+            "a_r1_07": 47.1,
+            "a_miou": 58.1,
+            "q_r1_03": 84.1,
+            "q_r1_05": 75.9,
+            "q_r1_07": 61.1,
+            "q_miou": 70.4
+          },
+          "extra": {
+            "href": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-5-pro"
+          },
+          "rank": 4
+        },
+        {
+          "id": "timelens2-2b",
+          "name": "TimeLens2-2B",
+          "access": "open",
+          "values": {
+            "avg": 61,
+            "c_r1_03": 74.2,
+            "c_r1_05": 60.6,
+            "c_r1_07": 33.6,
+            "c_miou": 53.4,
+            "a_r1_03": 71.1,
+            "a_r1_05": 62,
+            "a_r1_07": 43.2,
+            "a_miou": 55.4,
+            "q_r1_03": 81.1,
+            "q_r1_05": 72.8,
+            "q_r1_07": 57.8,
+            "q_miou": 67
+          },
+          "extra": {
+            "href": "https://huggingface.co/MCG-NJU/TimeLens2-2B"
+          },
+          "rank": 5
+        },
+        {
+          "id": "timelens-8b",
+          "name": "TimeLens-8B",
+          "access": "open",
+          "values": {
+            "avg": 60.3,
+            "c_r1_03": 76.6,
+            "c_r1_05": 63,
+            "c_r1_07": 35.2,
+            "c_miou": 55.2,
+            "a_r1_03": 68.9,
+            "a_r1_05": 58.4,
+            "a_r1_07": 40.6,
+            "a_miou": 53.2,
+            "q_r1_03": 80.2,
+            "q_r1_05": 71.6,
+            "q_r1_07": 55.5,
+            "q_miou": 65.5
+          },
+          "extra": {
+            "href": "https://huggingface.co/TencentARC/TimeLens-8B"
+          },
+          "rank": 6
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "name": "Gemini-2.5-Flash",
+          "access": "closed",
+          "values": {
+            "avg": 57.4,
+            "c_r1_03": 68.7,
+            "c_r1_05": 56.1,
+            "c_r1_07": 30.6,
+            "c_miou": 48.6,
+            "a_r1_03": 66.8,
+            "a_r1_05": 57.5,
+            "a_r1_07": 41.3,
+            "a_miou": 52.5,
+            "q_r1_03": 78.2,
+            "q_r1_05": 69.4,
+            "q_r1_07": 55,
+            "q_miou": 64.3
+          },
+          "extra": {
+            "href": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-5-flash"
+          },
+          "rank": 7
+        },
+        {
+          "id": "qwen3-vl-235b-a22b",
+          "name": "Qwen3-VL-235B-A22B",
+          "access": "open",
+          "values": {
+            "avg": 56.8,
+            "c_r1_03": 71.69,
+            "c_r1_05": 50.76,
+            "c_r1_07": 24.47,
+            "c_miou": 47.76,
+            "a_r1_03": 69,
+            "a_r1_05": 57.46,
+            "a_r1_07": 39.26,
+            "a_miou": 52.15,
+            "q_r1_03": 79.62,
+            "q_r1_05": 70.15,
+            "q_r1_07": 54.45,
+            "q_miou": 64.62
+          },
+          "extra": {
+            "href": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+          },
+          "rank": 8
+        },
+        {
+          "id": "qwen3-8-omni-flash",
+          "name": "Qwen3.8-Omni-Flash",
+          "access": "closed",
+          "values": {
+            "avg": 55.3,
+            "c_r1_03": 70.23,
+            "c_r1_05": 44.22,
+            "c_r1_07": 20.49,
+            "c_miou": 45.79,
+            "a_r1_03": 68.88,
+            "a_r1_05": 55.62,
+            "a_r1_07": 38.57,
+            "a_miou": 52.56,
+            "q_r1_03": 78.82,
+            "q_r1_05": 69.38,
+            "q_r1_07": 54.03,
+            "q_miou": 64.61
+          },
+          "extra": {
+            "href": "https://qwen.ai/blog?id=qwen3.8-omni-flash"
+          },
+          "rank": 9
+        },
+        {
+          "id": "gemini-2-0-flash",
+          "name": "Gemini-2.0-Flash",
+          "access": "closed",
+          "values": {
+            "avg": 54.1,
+            "c_r1_03": 66.4,
+            "c_r1_05": 53.5,
+            "c_r1_07": 27.1,
+            "c_miou": 46.7,
+            "a_r1_03": 62.9,
+            "a_r1_05": 54,
+            "a_r1_07": 37.7,
+            "a_miou": 49.3,
+            "q_r1_03": 76.2,
+            "q_r1_05": 66.4,
+            "q_r1_07": 48.3,
+            "q_miou": 60.8
+          },
+          "extra": {
+            "href": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-0-flash"
+          },
+          "rank": 10
+        },
+        {
+          "id": "qwen3-vl-8b",
+          "name": "Qwen3-VL-8B",
+          "access": "open",
+          "values": {
+            "avg": 53.4,
+            "c_r1_03": 69.2,
+            "c_r1_05": 53.4,
+            "c_r1_07": 27.5,
+            "c_miou": 48.3,
+            "a_r1_03": 62.1,
+            "a_r1_05": 51.2,
+            "a_r1_07": 34.4,
+            "a_miou": 46.8,
+            "q_r1_03": 74.2,
+            "q_r1_05": 64.6,
+            "q_r1_07": 49.3,
+            "q_miou": 59.4
+          },
+          "extra": {
+            "href": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+          },
+          "rank": 11
+        },
+        {
+          "id": "timelens-7b",
+          "name": "TimeLens-7B",
+          "access": "open",
+          "values": {
+            "avg": 52.7,
+            "c_r1_03": 70.5,
+            "c_r1_05": 55.6,
+            "c_r1_07": 28.4,
+            "c_miou": 48.8,
+            "a_r1_03": 62.8,
+            "a_r1_05": 51,
+            "a_r1_07": 32.6,
+            "a_miou": 46.2,
+            "q_r1_03": 74.1,
+            "q_r1_05": 62.7,
+            "q_r1_07": 43.1,
+            "q_miou": 56
+          },
+          "extra": {
+            "href": "https://huggingface.co/TencentARC/TimeLens-7B"
+          },
+          "rank": 12
+        },
+        {
+          "id": "qwen3-5-omni-flash",
+          "name": "Qwen3.5-Omni-Flash",
+          "access": "closed",
+          "values": {
+            "avg": 52.5,
+            "c_r1_03": 69.88,
+            "c_r1_05": 44.1,
+            "c_r1_07": 18.97,
+            "c_miou": 44.58,
+            "a_r1_03": 67.62,
+            "a_r1_05": 54.64,
+            "a_r1_07": 37.33,
+            "a_miou": 51.38,
+            "q_r1_03": 72.03,
+            "q_r1_05": 62.56,
+            "q_r1_07": 48.15,
+            "q_miou": 59.16
+          },
+          "extra": {
+            "href": "https://qwen.ai/blog?id=qwen3.5-omni"
+          },
+          "rank": 13
+        },
+        {
+          "id": "gpt-5",
+          "name": "GPT-5",
+          "access": "closed",
+          "values": {
+            "avg": 47.9,
+            "c_r1_03": 59.3,
+            "c_r1_05": 42,
+            "c_r1_07": 22,
+            "c_miou": 40.5,
+            "a_r1_03": 57.4,
+            "a_r1_05": 44.9,
+            "a_r1_07": 30.4,
+            "a_miou": 42.9,
+            "q_r1_03": 72.4,
+            "q_r1_05": 60.4,
+            "q_r1_07": 46.4,
+            "q_miou": 56.8
+          },
+          "extra": {
+            "href": "https://platform.openai.com/docs/models/gpt-5"
+          },
+          "rank": 14
+        },
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "access": "closed",
+          "values": {
+            "avg": 45.6,
+            "c_r1_03": 60.6,
+            "c_r1_05": 44.5,
+            "c_r1_07": 23.5,
+            "c_miou": 41.8,
+            "a_r1_03": 55.2,
+            "a_r1_05": 41.4,
+            "a_r1_07": 25.8,
+            "a_miou": 40.4,
+            "q_r1_03": 69,
+            "q_r1_05": 54.8,
+            "q_r1_07": 38.5,
+            "q_miou": 52.1
+          },
+          "extra": {
+            "href": "https://platform.openai.com/docs/models/gpt-4o"
+          },
+          "rank": 15
+        },
+        {
+          "id": "mimo-vl-7b",
+          "name": "MiMo-VL-7B",
+          "access": "open",
+          "values": {
+            "avg": 39.7,
+            "c_r1_03": 57.9,
+            "c_r1_05": 42.6,
+            "c_r1_07": 20.5,
+            "c_miou": 39.6,
+            "a_r1_03": 49.3,
+            "a_r1_05": 38.7,
+            "a_r1_07": 22.4,
+            "a_miou": 35.5,
+            "q_r1_03": 57.1,
+            "q_r1_05": 42.6,
+            "q_r1_07": 28.4,
+            "q_miou": 41.5
+          },
+          "extra": {
+            "href": "https://github.com/XiaomiMiMo/MiMo-VL"
+          },
+          "rank": 16
+        },
+        {
+          "id": "time-r1-7b",
+          "name": "Time-R1-7B",
+          "access": "open",
+          "values": {
+            "avg": 39.5,
+            "c_r1_03": 57.9,
+            "c_r1_05": 32,
+            "c_r1_07": 16.9,
+            "c_miou": 36.6,
+            "a_r1_03": 44.8,
+            "a_r1_05": 31,
+            "a_r1_07": 19,
+            "a_miou": 33.1,
+            "q_r1_03": 65.8,
+            "q_r1_05": 51.5,
+            "q_r1_07": 36.1,
+            "q_miou": 49.2
+          },
+          "extra": {
+            "href": "https://github.com/xiaomi-research/time-r1"
+          },
+          "rank": 17
+        },
+        {
+          "id": "trace-uni",
+          "name": "TRACE-uni",
+          "access": "open",
+          "values": {
+            "avg": 32.8,
+            "c_r1_03": 38.2,
+            "c_r1_05": 22.9,
+            "c_r1_07": 10.4,
+            "c_miou": 28.1,
+            "a_r1_03": 44.3,
+            "a_r1_05": 35.1,
+            "a_r1_07": 22.6,
+            "a_miou": 33.6,
+            "q_r1_03": 49.9,
+            "q_r1_05": 40,
+            "q_r1_07": 29.2,
+            "q_miou": 39.8
+          },
+          "extra": {
+            "href": "https://github.com/gyxxyg/TRACE"
+          },
+          "rank": 18
+        },
+        {
+          "id": "qwen2-5-vl-7b",
+          "name": "Qwen2.5-VL-7B",
+          "access": "open",
+          "values": {
+            "avg": 32.7,
+            "c_r1_03": 59.7,
+            "c_r1_05": 37.8,
+            "c_r1_07": 16.6,
+            "c_miou": 39.3,
+            "a_r1_03": 44.1,
+            "a_r1_05": 31,
+            "a_r1_07": 16.1,
+            "a_miou": 31.4,
+            "q_r1_03": 41.5,
+            "q_r1_05": 27.8,
+            "q_r1_07": 15.2,
+            "q_miou": 31.6
+          },
+          "extra": {
+            "href": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct"
+          },
+          "rank": 19
+        },
+        {
+          "id": "trace",
+          "name": "TRACE",
+          "access": "open",
+          "values": {
+            "avg": 32,
+            "c_r1_03": 37.2,
+            "c_r1_05": 21.8,
+            "c_r1_07": 9.6,
+            "c_miou": 27.1,
+            "a_r1_03": 43.4,
+            "a_r1_05": 33.9,
+            "a_r1_07": 22,
+            "a_miou": 32.7,
+            "q_r1_03": 49.7,
+            "q_r1_05": 39.1,
+            "q_r1_07": 28.1,
+            "q_miou": 39
+          },
+          "extra": {
+            "href": "https://github.com/gyxxyg/TRACE"
+          },
+          "rank": 20
+        },
+        {
+          "id": "videochat-flash-7b",
+          "name": "VideoChat-Flash-7B",
+          "access": "open",
+          "values": {
+            "avg": 31.1,
+            "c_r1_03": 60.2,
+            "c_r1_05": 37.9,
+            "c_r1_07": 17.8,
+            "c_miou": 39.7,
+            "a_r1_03": 35.5,
+            "a_r1_05": 21.8,
+            "a_r1_07": 10.5,
+            "a_miou": 24.8,
+            "q_r1_03": 45.2,
+            "q_r1_05": 30.6,
+            "q_r1_07": 16.7,
+            "q_miou": 32.7
+          },
+          "extra": {
+            "href": "https://github.com/OpenGVLab/VideoChat-Flash"
+          },
+          "rank": 21
+        },
+        {
+          "id": "grounded-videollm",
+          "name": "Grounded-VideoLLM",
+          "access": "open",
+          "values": {
+            "avg": 30.6,
+            "c_r1_03": 43.3,
+            "c_r1_05": 28.7,
+            "c_r1_07": 13.5,
+            "c_miou": 30,
+            "a_r1_03": 39.2,
+            "a_r1_05": 29.6,
+            "a_r1_07": 19.5,
+            "a_miou": 30,
+            "q_r1_03": 43.7,
+            "q_r1_05": 33.8,
+            "q_r1_07": 22.5,
+            "q_miou": 33.4
+          },
+          "extra": {
+            "href": "https://github.com/WHB139426/Grounded-Video-LLM"
+          },
+          "rank": 22
+        },
+        {
+          "id": "videochat-r1-7b",
+          "name": "VideoChat-R1-7B",
+          "access": "open",
+          "values": {
+            "avg": 25.2,
+            "c_r1_03": 51.9,
+            "c_r1_05": 30.8,
+            "c_r1_07": 11.7,
+            "c_miou": 33.7,
+            "a_r1_03": 35,
+            "a_r1_05": 23.9,
+            "a_r1_07": 11.3,
+            "a_miou": 25,
+            "q_r1_03": 29.3,
+            "q_r1_05": 19.1,
+            "q_r1_07": 9.4,
+            "q_miou": 21.5
+          },
+          "extra": {
+            "href": "https://github.com/OpenGVLab/VideoChat-R1"
+          },
+          "rank": 23
+        },
+        {
+          "id": "timesuite",
+          "name": "TimeSuite",
+          "access": "open",
+          "values": {
+            "avg": 24.7,
+            "c_r1_03": 56.3,
+            "c_r1_05": 35.5,
+            "c_r1_07": 18,
+            "c_miou": 38.1,
+            "a_r1_03": 27.1,
+            "a_r1_05": 17.5,
+            "a_r1_07": 8.6,
+            "a_miou": 19.8,
+            "q_r1_03": 27.1,
+            "q_r1_05": 16.9,
+            "q_r1_07": 9.9,
+            "q_miou": 21.7
+          },
+          "extra": {
+            "href": "https://github.com/OpenGVLab/TimeSuite"
+          },
+          "rank": 24
+        }
+      ],
+      "sortKey": "avg"
+    }
+  ],
+  "asOf": "2026-12-10",
+  "syncedAt": "2026-12-10T05:24:35.797Z"
+}

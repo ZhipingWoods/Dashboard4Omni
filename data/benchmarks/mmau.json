@@ -1,0 +1,549 @@
+{
+  "id": "mmau",
+  "index": 3,
+  "name": "MMAU",
+  "nameZh": "音频理解",
+  "domain": "Audio Understanding & Reasoning",
+  "tagline": "大规模多任务音频理解与推理",
+  "description": "MMAU（Massive Multi-task Audio Understanding）包含约 1 万条人工标注音频问答，覆盖语音、环境声与音乐三大领域、27 类任务，评测音频语言模型在专家级知识下的感知与复杂推理能力。",
+  "sources": [
+    {
+      "type": "homepage",
+      "label": "项目主页",
+      "url": "https://mmaubench.github.io/"
+    },
+    {
+      "type": "leaderboard",
+      "label": "官方榜单",
+      "url": "https://mmaubench.github.io/#leaderboard"
+    },
+    {
+      "type": "paper",
+      "label": "arXiv 2410.19168",
+      "url": "https://arxiv.org/abs/2410.19168"
+    },
+    {
+      "type": "code",
+      "label": "GitHub",
+      "url": "https://github.com/Sakshi113/MMAU"
+    }
+  ],
+  "upstream": {
+    "url": "https://mmaubench.github.io/leaderboard_data.json",
+    "adapter": "mmau",
+    "note": "官方榜单直接以 JSON 提供，便于自动同步"
+  },
+  "freshness": {
+    "level": "lagging",
+    "note": "官方榜单更新较慢，最新条目为 Gemini 2.0 Flash / Audio Flamingo 2 一代；后续模型多在其论文中另行报告。"
+  },
+  "notes": [
+    "Test 为完整测试集，Test-mini 为 1,000 条快速验证集。",
+    "Random Guess / Most Frequent Choice / Human 作为基线保留展示。"
+  ],
+  "primaryMetric": {
+    "key": "avg_test",
+    "label": "Avg · Test",
+    "unit": "%"
+  },
+  "views": [
+    {
+      "id": "all",
+      "label": "全部模型",
+      "subtitle": "Full leaderboard",
+      "digits": 2,
+      "primary": "avg_test",
+      "columns": [
+        {
+          "key": "sound_test",
+          "label": "Sound · Test",
+          "short": "Sound",
+          "group": "完整测试集 Test"
+        },
+        {
+          "key": "music_test",
+          "label": "Music · Test",
+          "short": "Music",
+          "group": "完整测试集 Test"
+        },
+        {
+          "key": "speech_test",
+          "label": "Speech · Test",
+          "short": "Speech",
+          "group": "完整测试集 Test"
+        },
+        {
+          "key": "sound_mini",
+          "label": "Sound · Mini",
+          "short": "Sound",
+          "group": "快速验证 Test-mini"
+        },
+        {
+          "key": "music_mini",
+          "label": "Music · Mini",
+          "short": "Music",
+          "group": "快速验证 Test-mini"
+        },
+        {
+          "key": "speech_mini",
+          "label": "Speech · Mini",
+          "short": "Speech",
+          "group": "快速验证 Test-mini"
+        },
+        {
+          "key": "avg_test",
+          "label": "Avg · Test",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        },
+        {
+          "key": "avg_mini",
+          "label": "Avg · Mini",
+          "short": "Mini",
+          "group": "总分"
+        }
+      ],
+      "rows": [
+        {
+          "id": "gemini-pro-2-0-flash",
+          "name": "Gemini Pro 2.0 Flash",
+          "access": "closed",
+          "values": {
+            "sound_test": 61.73,
+            "sound_mini": 56.46,
+            "music_test": 56.53,
+            "music_mini": 58.68,
+            "speech_test": 61.53,
+            "speech_mini": 51.65,
+            "avg_test": 59.93,
+            "avg_mini": 55.6
+          },
+          "extra": {
+            "upstreamLink": "https://deepmind.google/technologies/gemini/flash/"
+          },
+          "rank": 1
+        },
+        {
+          "id": "audio-flamingo-2",
+          "name": "Audio Flamingo 2",
+          "access": "open",
+          "values": {
+            "sound_test": 65.1,
+            "sound_mini": 61.56,
+            "music_test": 72.9,
+            "music_mini": 73.95,
+            "speech_test": 40.26,
+            "speech_mini": 30.93,
+            "avg_test": 59.42,
+            "avg_mini": 55.48
+          },
+          "extra": {
+            "params": "3B",
+            "upstreamLink": "https://research.nvidia.com/labs/adlr/AF2/"
+          },
+          "rank": 2
+        },
+        {
+          "id": "gpt4o-strong-cap",
+          "name": "GPT4o + strong cap.",
+          "access": "closed",
+          "values": {
+            "sound_test": 55.83,
+            "sound_mini": 57.35,
+            "music_test": 51.73,
+            "music_mini": 49.7,
+            "speech_test": 68.66,
+            "speech_mini": 64.86,
+            "avg_test": 58.74,
+            "avg_mini": 57.3
+          },
+          "extra": {
+            "upstreamLink": "https://huggingface.co/GPT4o-strong-cap"
+          },
+          "rank": 3
+        },
+        {
+          "id": "llama-3-ins-strong-cap",
+          "name": "Llama-3-Ins. + strong cap.",
+          "access": "open",
+          "values": {
+            "sound_test": 49.1,
+            "sound_mini": 50.75,
+            "music_test": 48.93,
+            "music_mini": 48.93,
+            "speech_test": 62.7,
+            "speech_mini": 55.25,
+            "avg_test": 53.57,
+            "avg_mini": 52.1
+          },
+          "extra": {
+            "params": "8B",
+            "upstreamLink": "https://huggingface.co/Llama-3-strong-cap"
+          },
+          "rank": 4
+        },
+        {
+          "id": "gemini-pro-v1-5",
+          "name": "Gemini Pro v1.5",
+          "access": "closed",
+          "values": {
+            "sound_test": 54.46,
+            "sound_mini": 56.75,
+            "music_test": 48.56,
+            "music_mini": 49.4,
+            "speech_test": 55.9,
+            "speech_mini": 58.55,
+            "avg_test": 52.97,
+            "avg_mini": 54.9
+          },
+          "extra": {
+            "upstreamLink": "https://deepmind.google/technologies/gemini/"
+          },
+          "rank": 5
+        },
+        {
+          "id": "qwen2-audio-instruct",
+          "name": "Qwen2-Audio-Instruct",
+          "access": "open",
+          "values": {
+            "sound_test": 45.9,
+            "sound_mini": 54.95,
+            "music_test": 53.26,
+            "music_mini": 50.98,
+            "speech_test": 45.9,
+            "speech_mini": 42.04,
+            "avg_test": 52.5,
+            "avg_mini": 49.2
+          },
+          "extra": {
+            "params": "8.4B"
+          },
+          "rank": 6
+        },
+        {
+          "id": "gpt4o-weak-cap",
+          "name": "GPT4o + weak cap.",
+          "access": "closed",
+          "values": {
+            "sound_test": 35.8,
+            "sound_mini": 39.33,
+            "music_test": 39.52,
+            "music_mini": 41.9,
+            "speech_test": 68.27,
+            "speech_mini": 58.25,
+            "avg_test": 48.65,
+            "avg_mini": 45.7
+          },
+          "extra": {
+            "upstreamLink": "https://huggingface.co/GPT4o-weak-cap"
+          },
+          "rank": 7
+        },
+        {
+          "id": "llama-3-ins-weak-cap",
+          "name": "Llama-3-Ins. + weak cap.",
+          "access": "open",
+          "values": {
+            "sound_test": 33.73,
+            "sound_mini": 34.23,
+            "music_test": 42.36,
+            "music_mini": 38.02,
+            "speech_test": 61.54,
+            "speech_mini": 54.05,
+            "avg_test": 45.87,
+            "avg_mini": 42.1
+          },
+          "extra": {
+            "params": "8B",
+            "upstreamLink": "https://huggingface.co/Llama-3-weak-cap"
+          },
+          "rank": 8
+        },
+        {
+          "id": "qwen-audio-chat",
+          "name": "Qwen-Audio-Chat",
+          "access": "open",
+          "values": {
+            "sound_test": 56.73,
+            "sound_mini": 55.25,
+            "music_test": 40.9,
+            "music_mini": 44,
+            "speech_test": 27.95,
+            "speech_mini": 30.03,
+            "avg_test": 41.86,
+            "avg_mini": 43.1
+          },
+          "extra": {
+            "params": "8.4B"
+          },
+          "rank": 9
+        },
+        {
+          "id": "salamonn",
+          "name": "SALAMONN",
+          "access": "open",
+          "values": {
+            "sound_test": 40.3,
+            "sound_mini": 41,
+            "music_test": 33.76,
+            "music_mini": 34.8,
+            "speech_test": 24.24,
+            "speech_mini": 25.5,
+            "avg_test": 32.77,
+            "avg_mini": 33.7
+          },
+          "extra": {
+            "params": "13B"
+          },
+          "rank": 10
+        },
+        {
+          "id": "gama",
+          "name": "GAMA",
+          "access": "open",
+          "values": {
+            "sound_test": 45.4,
+            "sound_mini": 41.44,
+            "music_test": 30.83,
+            "music_mini": 32.33,
+            "speech_test": 19.21,
+            "speech_mini": 18.91,
+            "avg_test": 31.81,
+            "avg_mini": 30.9
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 11
+        },
+        {
+          "id": "mullama",
+          "name": "MuLLaMa",
+          "access": "open",
+          "values": {
+            "sound_test": 44.8,
+            "sound_mini": 40.84,
+            "music_test": 30.63,
+            "music_mini": 32.63,
+            "speech_test": 16.56,
+            "speech_mini": 22.22,
+            "avg_test": 30.66,
+            "avg_mini": 31.9
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 12
+        },
+        {
+          "id": "gama-it",
+          "name": "GAMA-IT",
+          "access": "open",
+          "values": {
+            "sound_test": 43.23,
+            "sound_mini": 43.24,
+            "music_test": 28,
+            "music_mini": 28.44,
+            "speech_test": 15.84,
+            "speech_mini": 18.91,
+            "avg_test": 29.02,
+            "avg_mini": 30.2
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 13
+        },
+        {
+          "id": "ltu-as",
+          "name": "LTU AS",
+          "access": "open",
+          "values": {
+            "sound_test": 24.96,
+            "sound_mini": 23.35,
+            "music_test": 10.46,
+            "music_mini": 9.1,
+            "speech_test": 21.3,
+            "speech_mini": 20.6,
+            "avg_test": 18.9,
+            "avg_mini": 17.68
+          },
+          "extra": {
+            "params": "7B",
+            "upstreamLink": "https://huggingface.co/LTU"
+          },
+          "rank": 14
+        },
+        {
+          "id": "audio-flamingo-chat",
+          "name": "Audio Flamingo Chat",
+          "access": "open",
+          "values": {
+            "sound_test": 28.26,
+            "sound_mini": 23.42,
+            "music_test": 18.2,
+            "music_mini": 15.26,
+            "speech_test": 10.16,
+            "speech_mini": 11.41,
+            "avg_test": 18.87,
+            "avg_mini": 16.69
+          },
+          "extra": {
+            "params": "2.2B",
+            "upstreamLink": "https://huggingface.co/Audio-Flamingo-Chat"
+          },
+          "rank": 15
+        },
+        {
+          "id": "ltu",
+          "name": "LTU",
+          "access": "open",
+          "values": {
+            "sound_test": 25.86,
+            "sound_mini": 22.52,
+            "music_test": 12.83,
+            "music_mini": 9.69,
+            "speech_test": 16.37,
+            "speech_mini": 17.71,
+            "avg_test": 18.51,
+            "avg_mini": 16.89
+          },
+          "extra": {
+            "params": "7B",
+            "upstreamLink": "https://huggingface.co/LTU"
+          },
+          "rank": 16
+        },
+        {
+          "id": "musilingo",
+          "name": "MusiLingo",
+          "access": "open",
+          "values": {
+            "sound_test": 27.76,
+            "sound_mini": 23.12,
+            "music_test": 6,
+            "music_mini": 3.96,
+            "speech_test": 6.42,
+            "speech_mini": 5.88,
+            "avg_test": 13.39,
+            "avg_mini": 10.98
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 17
+        },
+        {
+          "id": "m2ugen",
+          "name": "M2UGen",
+          "access": "open",
+          "values": {
+            "sound_test": 3.69,
+            "sound_mini": 3.6,
+            "music_test": 30.4,
+            "music_mini": 32.93,
+            "speech_test": 4.53,
+            "speech_mini": 6.36,
+            "avg_test": 12.87,
+            "avg_mini": 14.28
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 18
+        },
+        {
+          "id": "qwen2-audio",
+          "name": "Qwen2-Audio",
+          "access": "open",
+          "values": {
+            "sound_test": 8.2,
+            "sound_mini": 7.5,
+            "music_test": 6.16,
+            "music_mini": 5.14,
+            "speech_test": 4.24,
+            "speech_mini": 3.1,
+            "avg_test": 6.2,
+            "avg_mini": 5.24
+          },
+          "extra": {
+            "params": "8.4B"
+          },
+          "rank": 19
+        },
+        {
+          "id": "pengi",
+          "name": "Pengi",
+          "access": "open",
+          "values": {
+            "sound_test": 8,
+            "sound_mini": 6.1,
+            "music_test": 3.05,
+            "music_mini": 2.9,
+            "speech_test": 1.5,
+            "speech_mini": 1.2,
+            "avg_test": 4.18,
+            "avg_mini": 3.4
+          },
+          "extra": {
+            "params": "323M",
+            "upstreamLink": "https://huggingface.co/Pengi"
+          },
+          "rank": 20
+        },
+        {
+          "id": "most-frequent-choice",
+          "name": "Most Frequent Choice",
+          "access": null,
+          "values": {
+            "sound_test": 25.73,
+            "sound_mini": 27.02,
+            "music_test": 23.73,
+            "music_mini": 20.35,
+            "speech_test": 30.33,
+            "speech_mini": 29.12,
+            "avg_test": 26.5,
+            "avg_mini": 25.5
+          },
+          "baseline": "human"
+        },
+        {
+          "id": "random-guess",
+          "name": "Random Guess",
+          "access": null,
+          "values": {
+            "sound_test": 25.73,
+            "sound_mini": 26.72,
+            "music_test": 26.53,
+            "music_mini": 24.55,
+            "speech_test": 25.5,
+            "speech_mini": 26.72,
+            "avg_test": 25.92,
+            "avg_mini": 26
+          },
+          "baseline": "random"
+        },
+        {
+          "id": "human-test-mini",
+          "name": "Human (test-mini)",
+          "access": null,
+          "values": {
+            "sound_test": null,
+            "sound_mini": 86.31,
+            "music_test": null,
+            "music_mini": 78.22,
+            "speech_test": null,
+            "speech_mini": 82.17,
+            "avg_test": null,
+            "avg_mini": 82.23
+          },
+          "baseline": "human"
+        }
+      ],
+      "sortKey": "avg_test"
+    }
+  ],
+  "asOf": "2026-12-10",
+  "syncedAt": "2026-12-10T05:24:35.797Z"
+}
