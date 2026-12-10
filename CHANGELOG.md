@@ -7,6 +7,13 @@
 
 ### 新增
 
+- **README 默认英文**：`README.md` 改为英文，原中文版移至 `README_zh.md`，两者顶部互链。
+  `docs/preview-*.png` 全部重拍为英文界面；删除已不对应任何现存设计、也无处引用的 `preview-3d.png` 与 `preview-light.png`。
+
+### 修复
+
+- 展开行里的雷达图缩成一个点：`radar()` 先把分数夹到 0–1 再除以 100，所有点都落在圆心 1px 内。改为夹到 0–120（标签位于 118）。
+
 - **英文版（默认）**：页面默认显示英文，导航栏「中文 / EN」一键切换，选择存在 localStorage，支持 `?lang=`。
   数据与界面文案统一采用「英文为基础字段、中文存 `*_zh`」：适配器输出 `category`/`category_zh`、`tagline_zh`、
   `description_zh`、`notes_zh`、`label_zh`、`group_zh` 等；`nameZh` 由 `category`/`category_zh` 取代。

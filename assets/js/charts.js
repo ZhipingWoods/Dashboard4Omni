@@ -41,7 +41,8 @@ export function radar(series, axes, opts) {
   const n = axes.length;
   const point = function (i, v) {
     const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-    const rr = (r * Math.max(0, Math.min(1, v))) / 100;
+    /* v is a 0–100 score; labels sit just outside the rim at 118 */
+    const rr = (r * Math.max(0, Math.min(120, v))) / 100;
     return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr];
   };
   const rings = [25, 50, 75, 100]
