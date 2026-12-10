@@ -143,6 +143,7 @@
       </div>
       <div class="models" id="models-grid"></div>
       <p class="empty" id="models-empty" hidden>没有匹配的模型，换个关键词试试。</p>
+      <nav class="pager-wrap" id="model-pager" aria-label="模型分页"></nav>
     </div>
   </section>
 
@@ -183,13 +184,11 @@
       </aside>
 
       <div class="sources" data-reveal>
-        <h3 class="sources__title">上游来源</h3>
-        <div class="table-wrap">
-          <table class="table table--sources">
-            <thead><tr><th scope="col">榜单</th><th scope="col">方向</th><th scope="col">上游地址</th><th scope="col">同步方式</th><th scope="col">同步日期</th></tr></thead>
-            <tbody id="source-rows"></tbody>
-          </table>
+        <div class="sources__head">
+          <h3 class="sources__title">上游来源</h3>
+          <p class="sources__sub" id="sources-summary"></p>
         </div>
+        <div class="source-grid" id="source-rows"></div>
       </div>
     </div>
   </section>

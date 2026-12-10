@@ -1,4 +1,4 @@
-import { barRows, radar, donut, iso3d, ring, curve, histogram, dotMatrix } from "./charts.js";
+import { barRows, radar, donut, ring, curve, histogram, dotMatrix, dumbbell, topThree } from "./charts.js";
 
 /**
  * OmniBoard — static leaderboard dashboard.
@@ -28,6 +28,8 @@ const state = {
   query: "",
   modelQuery: "",
   modelAccess: "all",
+  modelPage: 1,
+  modelPageSize: 20,
 };
 
 /* ------------------------------------------------------------------ utils -- */
@@ -435,6 +437,10 @@ function renderOverview() {
             "</p>" +
             '<p class="bench-card__unit">' + esc(metric) + " · " + total + " 条成绩</p>" +
           "</div>" +
+          '<div class="bench-card__top3">' +
+            '<p class="bench-card__top3-cap">前三</p>' +
+            topThree(ranked.slice(0, 3).map(function (r) { return { label: r.name, value: r.values[key] }; }), { digits: view.digits }) +
+          "</div>" +
         "</div>" +
 
         '<div class="bench-card__curve">' + curve(scores, { aria: b.name + " 各名次分数曲线" }) +
@@ -504,26 +510,27 @@ function renderAblation() {
     return {
       label: (function (n) {
         const s = n.replace(/\s*\(.*?\)\s*/g, " ").trim();
-        return s.length > 18 ? s.slice(0, 11) + "…" + s.slice(-5) : s;
+        return s.length > 24 ? s.slice(0, 15) + "…" + s.slice(-6) : s;
       })(r.name),
       values: [r.values[full.primary], inVisual.values[visual.primary], inAudio.values[audio.primary]],
       colors: colors,
     };
   });
 
+  const legend = [
+    { label: "视觉 + 音频", color: colors[0] },
+    { label: "仅视觉", color: colors[1] },
+    { label: "仅音频", color: colors[2] },
+  ];
   host.innerHTML =
-    '<figcaption class="figure-card__cap"><span class="figure-card__title">同一批模型，减去一种模态</span>' +
-    '<span class="figure-card__sub">Daily-Omni · 全模态 / 仅视觉 / 仅音频</span></figcaption>' +
-    iso3d(groups, {
-      digits: 1,
-      max: 100,
-      aria: "Daily-Omni 三种模态条件的三维柱状对比",
-      legend: [
-        { label: "视觉 + 音频", color: colors[0] },
-        { label: "仅视觉", color: colors[1] },
-        { label: "仅音频", color: colors[2] },
-      ],
-    });
+    '<figcaption class="figure-card__cap"><div>' +
+      '<span class="figure-card__title">少一种模态，掉多少分</span>' +
+      '<span class="figure-card__sub">同一批模型在三种输入条件下的得分，横线越长说明掉得越狠</span>' +
+    "</div>" +
+    '<ul class="figure-card__legend">' + legend.map(function (l) {
+      return '<li><span style="background:' + l.color + '"></span>' + esc(l.label) + "</li>";
+    }).join("") + "</ul></figcaption>" +
+    dumbbell(groups, { digits: 1, max: 100, colors: colors, legend: legend, labelW: 196, width: 940, aria: "三种模态条件的得分对比" });
 }
 
 function currentBench() {
@@ -979,11 +986,11 @@ function renderModelAnalysis() {
   const matrix = dotMatrix(
     top.map(function (g) {
       const n = g.model.name || "";
-      return { name: n.length > 19 ? n.slice(0, 12) + "…" + n.slice(-5) : n, group: g };
+      return { name: n.length > 15 ? n.slice(0, 9) + "…" + n.slice(-4) : n, group: g };
     }),
     cols,
     function (r, c) { return has(r.group, c); },
-    { aria: "上榜最多的模型与所在榜单", cell: 26, labelW: 280, headH: 86 }
+    { aria: "上榜最多的模型与所在榜单", cell: 20, labelW: 160, headH: 68 }
   );
 
   host.innerHTML =
@@ -998,6 +1005,36 @@ function renderModelAnalysis() {
       '<p class="analysis-matrix__hint">上榜最多的 14 个模型 × 8 个榜单，实心点表示该模型在该榜有成绩。</p>' +
       matrix +
     "</div></div>";
+  /* clicking a matrix row filters the index to that model */
+  host.querySelectorAll(".dm__row-hit").forEach(function (hit) {
+    hit.addEventListener("click", function () {
+      const name = hit.getAttribute("data-name") || "";
+      state.modelQuery = name;
+      const input = document.getElementById("model-search");
+      if (input) input.value = name;
+      renderModels();
+    });
+  });
+}
+
+function renderPager(pageCount) {
+  const host = document.getElementById("model-pager");
+  if (!host) return;
+  if (pageCount <= 1) { host.innerHTML = ""; return; }
+  const page = state.modelPage;
+  const btn = function (n, label, disabled, active) {
+    return '<button class="pager__btn' + (active ? " is-active" : "") + '" type="button" data-page="' + n + '"' +
+      (disabled ? " disabled" : "") + ' aria-current="' + (active ? "page" : "false") + '">' + label + "</button>";
+  };
+  let nums = "";
+  for (let i = 1; i <= pageCount; i++) {
+    if (i === 1 || i === pageCount || Math.abs(i - page) <= 1) nums += btn(i, String(i), false, i === page);
+    else if (Math.abs(i - page) === 2) nums += '<span class="pager__gap">…</span>';
+  }
+  host.innerHTML =
+    '<div class="pager">' +
+    btn(page - 1, "上一页", page === 1) + nums + btn(page + 1, "下一页", page === pageCount) +
+    "</div>";
 }
 
 function renderModels() {
@@ -1021,13 +1058,20 @@ function renderModels() {
       return a.model.name.localeCompare(b.model.name);
     });
 
-  document.getElementById("model-count").textContent = "显示 " + groups.length + " 个模型";
+  const pageSize = state.modelPageSize;
+  const pageCount = Math.max(1, Math.ceil(groups.length / pageSize));
+  if (state.modelPage > pageCount) state.modelPage = pageCount;
+  const pageItems = groups.slice((state.modelPage - 1) * pageSize, state.modelPage * pageSize);
+
+  document.getElementById("model-count").textContent =
+    "第 " + state.modelPage + " / " + pageCount + " 页 · 共 " + groups.length + " 个";
   renderModelAnalysis();
+  renderPager(pageCount);
   const grid = document.getElementById("models-grid");
   document.getElementById("models-empty").hidden = groups.length > 0;
 
   groups.forEach(function (g, i) { g.__idx = i; });
-  grid.innerHTML = groups
+  grid.innerHTML = pageItems
     .map(function (g) {
       const m = g.model;
       const access = m.access || g.slugs.map(function (s) { return (state.models[s] || {}).access; }).filter(Boolean)[0];
@@ -1060,10 +1104,17 @@ function renderModels() {
         '<header class="model-card__head">' +
         '<span class="org-mark">' + orgMark(m.org) + "</span>" +
         '<div class="model-card__id"><h3 class="model-card__name">' + esc(m.name) + "</h3>" +
-        '<p class="model-card__meta">' + esc(m.org || "未标注机构") + (m.params ? " · " + esc(m.params) : "") +
-        (g.count > 1 ? ' <span class="mini-plural">' + g.count + " 个别名</span>" : "") + "</p></div>" +
-        accessTag(access) +
+        ((m.params || g.count > 1)
+          ? '<p class="model-card__meta">' + (m.params ? esc(m.params) : "") +
+            (m.params && g.count > 1 ? " · " : "") +
+            (g.count > 1 ? '<span class="mini-plural">' + g.count + " 个别名</span>" : "") + "</p>"
+          : "") +
+        "</div>" +
         "</header>" +
+        '<div class="model-card__who">' +
+        '<p class="model-card__org">' + esc(m.org || "未标注机构") + "</p>" +
+        accessTag(access) +
+        "</div>" +
         '<div class="model-card__benches">' + chips + "</div>" +
         '<footer class="model-card__links">' +
         (linkHtml || '<span class="model-card__none">暂无公开入口</span>') +
@@ -1075,24 +1126,74 @@ function renderModels() {
 
 /* ---------------------------------------------------------------- sources -- */
 function renderSources() {
-  const rows = state.manifest.benchmarks
-    .slice()
-    .sort(function (a, b) { return (a.index || 0) - (b.index || 0); })
+  const host = document.getElementById("source-rows");
+  if (!host) return;
+  const ordered = state.displayOrder.map(function (id) {
+    return state.manifest.benchmarks.filter(function (b) { return b.id === id; })[0];
+  }).filter(Boolean);
+
+  const KIND = {
+    html: { label: "HTML 表格", glyph: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>' },
+    json: { label: "官方 JSON", glyph: '<path d="M8 4H7a3 3 0 0 0-3 3v3l-1 2 1 2v3a3 3 0 0 0 3 3h1M16 4h1a3 3 0 0 1 3 3v3l1 2-1 2v3a3 3 0 0 1-3 3h-1"/>' },
+    js: { label: "页面常量", glyph: '<path d="m9 8-4 4 4 4M15 8l4 4-4 4"/>' },
+    paper: { label: "论文表格", glyph: '<path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>' },
+  };
+  const kindOf = function (bench) {
+    const a = (bench.upstream && bench.upstream.adapter) || "";
+    if (bench.upstream && bench.upstream.static) return "paper";
+    if (a === "timelens") return "js";
+    if (["mmau", "omnibench", "mmau-pro", "omnivideobench"].indexOf(a) >= 0) return "json";
+    return "html";
+  };
+
+  host.innerHTML = ordered
     .map(function (b) {
       const bench = state.benches[b.id];
-      const src = (bench.sources || []).filter(function (s) { return s.type === "leaderboard" || s.type === "homepage"; })[0] || bench.sources[0];
-      const upstream = bench.upstream || {};
-      const adapter = upstream.adapter + (upstream.static ? "（静态）" : "");
+      const kind = KIND[kindOf(bench)];
+      const src = (bench.sources || []).filter(function (s) { return s.type === "leaderboard" || s.type === "homepage"; })[0] || (bench.sources || [])[0];
+      const fresh = bench.freshness;
+      const live = !fresh && !(bench.upstream && bench.upstream.static);
+
       return (
-        "<tr><td><strong>" + esc(bench.name) + '</strong><br><span class="mono" style="color:var(--ink-tertiary)">' + esc(bench.nameZh) + "</span></td>" +
-        "<td>" + esc(bench.domain) + "</td>" +
-        '<td><a href="' + esc(src ? src.url : "#") + '" target="_blank" rel="noreferrer noopener">' + esc(src ? src.url.replace(/^https?:\/\//, "") : "—") + "</a></td>" +
-        '<td class="mono">' + esc(adapter) + "</td>" +
-        '<td class="mono">' + esc(bench.asOf || "—") + "</td></tr>"
+        '<article class="source-card"' + benchStyle(b.id) + '>' +
+          '<header class="source-card__head">' +
+            '<span class="bench-card__dot"></span>' +
+            '<h4 class="source-card__name">' + esc(bench.name) + "</h4>" +
+            '<span class="source-card__zh">' + esc(bench.nameZh) + "</span>" +
+          "</header>" +
+
+          '<div class="source-card__body">' +
+            '<span class="source-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + kind.glyph + "</svg></span>" +
+            '<div class="source-card__meta">' +
+              '<p class="source-card__kind">' + esc(kind.label) + "</p>" +
+              '<p class="source-card__adapter">' + esc((bench.upstream && bench.upstream.adapter) || "—") + "</p>" +
+            "</div>" +
+            '<span class="source-card__status' + (live ? " is-live" : " is-static") + '">' +
+              (live ? "自动同步" : "静态快照") + "</span>" +
+          "</div>" +
+
+          '<dl class="source-card__dl">' +
+            "<div><dt>方向</dt><dd>" + esc(bench.domain || "—") + "</dd></div>" +
+            "<div><dt>同步日期</dt><dd>" + esc(bench.asOf || "—") + "</dd></div>" +
+            "<div><dt>细项</dt><dd>" + fmtInt((bench.views || []).reduce(function (n, v) { return n + v.rows.length; }, 0)) + " 条</dd></div>" +
+          "</dl>" +
+
+          (src ? '<a class="source-card__link" href="' + esc(src.url) + '" target="_blank" rel="noreferrer noopener">' +
+            esc(src.url.replace(/^https?:\/\//, "").slice(0, 40)) + '<span aria-hidden="true">↗</span></a>' : "") +
+        "</article>"
       );
     })
     .join("");
-  document.getElementById("source-rows").innerHTML = rows;
+
+  const summary = document.getElementById("sources-summary");
+  if (summary) {
+    const auto = ordered.filter(function (b) {
+      const bench = state.benches[b.id];
+      return !(bench.upstream && bench.upstream.static) && !bench.freshness;
+    }).length;
+    summary.textContent = ordered.length + " 个来源 · " + auto + " 个自动同步 · " + (ordered.length - auto) + " 个静态快照";
+  }
+  collectReveals(host);
 }
 
 /* ----------------------------------------------------------------- events -- */
@@ -1226,12 +1327,23 @@ function bindEvents() {
   const modelSearch = document.getElementById("model-search");
   modelSearch.addEventListener("input", function () {
     state.modelQuery = modelSearch.value;
+    state.modelPage = 1;
     renderModels();
+  });
+  document.getElementById("model-pager").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-page]");
+    if (!b || b.disabled) return;
+    const n = Number(b.getAttribute("data-page"));
+    if (!isFinite(n)) return;
+    state.modelPage = n;
+    renderModels();
+    document.getElementById("models").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   document.getElementById("model-filters").addEventListener("click", function (e) {
     const chip = e.target.closest("[data-model-access]");
     if (!chip) return;
     state.modelAccess = chip.getAttribute("data-model-access");
+    state.modelPage = 1;
     Array.prototype.forEach.call(document.querySelectorAll("[data-model-access]"), function (c) {
       c.setAttribute("aria-pressed", String(c === chip));
     });

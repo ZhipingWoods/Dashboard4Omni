@@ -267,13 +267,86 @@ export function dotMatrix(rows, cols, has, opts) {
   let body = "";
   rows.forEach(function (r, ri) {
     const y = headH + ri * cell + cell / 2;
-    body += '<text class="dm__label" x="0" y="' + (y + 3.5) + '">' + esc(r.name) + "</text>";
+    body += '<g class="dm__row-hit" data-name="' + esc(r.name) + '">' +
+      '<rect class="dm__hit" x="0" y="' + (y - cell / 2) + '" width="' + w + '" height="' + cell + '" rx="3"/>' +
+      '<text class="dm__label" x="0" y="' + (y + 3.5) + '">' + esc(r.name) + "</text>";
     cols.forEach(function (c, ci) {
       const on = has(r, c);
-      body += '<circle class="dm__dot' + (on ? " is-on" : "") + '" cx="' + (labelW + ci * cell + cell / 2) + '" cy="' + y + '" r="7"' +
+      body += '<circle class="dm__dot' + (on ? " is-on" : "") + '" cx="' + (labelW + ci * cell + cell / 2) + '" cy="' + y + '" r="4.6"' +
         (on ? ' style="--c:' + c.color + '"' : "") + "/>";
     });
+    body += "</g>";
   });
   return '<svg class="dot-matrix" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(o.aria || "模型与榜单覆盖矩阵") + '">' +
     heads + body + "</svg>";
+}
+
+/**
+ * Dumbbell: one row per model, a dot per input condition, joined by a rail that
+ * shows exactly how far the score falls when a modality is removed. Reads in one
+ * pass where an isometric 3-D chart needs legend + squinting.
+ */
+export function dumbbell(rows, opts) {
+  const o = opts || {};
+  const digits = o.digits == null ? 1 : o.digits;
+  const max = o.max || 100;
+  const labelW = o.labelW || 184;
+  const rowH = 34;
+  const w = o.width || 720;
+  const h = rows.length * rowH + 34;
+  const plotW = w - labelW - 46;
+  const x = function (v) { return labelW + (Math.max(0, Math.min(max, v)) / max) * plotW; };
+  const colors = o.colors || ["var(--bench-1)", "var(--bench-2)", "var(--bench-3)"];
+
+  let grid = "";
+  [0, 25, 50, 75, 100].forEach(function (t) {
+    grid += '<line class="db__grid" x1="' + x(t) + '" y1="12" x2="' + x(t) + '" y2="' + (h - 22) + '"/>' +
+      '<text class="db__tick" x="' + x(t) + '" y="' + (h - 6) + '" text-anchor="middle">' + t + "</text>";
+  });
+
+  const body = rows
+    .map(function (r, i) {
+      const y = 26 + i * rowH;
+      const vs = r.values.map(function (v) { return (v == null ? null : v); });
+      const present = vs.filter(function (v) { return typeof v === "number"; });
+      if (!present.length) return "";
+      const lo = Math.min.apply(null, present), hi = Math.max.apply(null, present);
+      let rail = '<line class="db__rail" x1="' + x(lo).toFixed(1) + '" y1="' + y + '" x2="' + x(hi).toFixed(1) + '" y2="' + y + '"/>';
+      let dots = vs.map(function (v, ci) {
+        if (typeof v !== "number") return "";
+        return '<circle class="db__dot" cx="' + x(v).toFixed(1) + '" cy="' + y + '" r="5.5" fill="' + colors[ci] + '">' +
+          "<title>" + esc(r.label) + " · " + esc((o.legend || [])[ci] ? o.legend[ci].label : "") + " " + v.toFixed(digits) + "</title></circle>";
+      }).join("");
+      /* label only the extremes, plus anything that clears its neighbour by 4+ points,
+         so close scores never print on top of each other */
+      const labelled = [];
+      let lastX = -Infinity;
+      vs.map(function (v, ci) { return { v: v, ci: ci }; })
+        .filter(function (d) { return typeof d.v === "number"; })
+        .sort(function (a, b) { return a.v - b.v; })
+        .forEach(function (d) {
+          const px = x(d.v);
+          const isEdge = d.v === lo || d.v === hi;
+          if (isEdge || px - lastX > 30) { labelled.push({ v: d.v, ci: d.ci, edge: isEdge }); lastX = px; }
+        });
+      let vals = labelled.map(function (d) {
+        const isHi = d.v === hi;
+        return '<text class="db__val' + (isHi ? " is-hi" : "") + '" x="' + (x(d.v) + (isHi ? 11 : 0)).toFixed(1) + '" y="' + (isHi ? (y + 4) : (y - 11)) + '" text-anchor="' + (isHi ? "start" : "middle") + '">' + d.v.toFixed(digits) + "</text>";
+      }).join("");
+      return '<g class="db__row"><text class="db__label" x="0" y="' + (y + 4) + '">' + esc(r.label) + "</text>" + rail + dots + vals + "</g>";
+    })
+    .join("");
+
+  return '<svg class="dumbbell" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(o.aria || "条件对比哑铃图") + '">' + grid + body + "</svg>";
+}
+
+/** Compact ranked list for the empty corner of an overview card. */
+export function topThree(items, opts) {
+  const o = opts || {};
+  const digits = o.digits == null ? 1 : o.digits;
+  return '<ol class="top3">' + items.map(function (it, i) {
+    return '<li class="top3__row"><span class="top3__rank">' + (i + 1) + "</span>" +
+      '<span class="top3__name" title="' + esc(it.label) + '">' + esc(it.label) + "</span>" +
+      '<span class="top3__val">' + Number(it.value).toFixed(digits) + "</span></li>";
+  }).join("") + "</ol>";
 }
