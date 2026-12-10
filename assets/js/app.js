@@ -229,8 +229,8 @@ function renderHero() {
   if (lede) {
     const shown = names.slice(0, 4).join("、");
     lede.innerHTML =
-      "把 " + esc(shown) + (names.length > 4 ? " 等 " + names.length + " 个" : " " + names.length + " 个") +
-      "公开榜单收进同一块屏幕，并从官方上游定期同步。每个模型都附上权重、代码与数据集入口。";
+      esc(shown) + (names.length > 4 ? " 等 " + names.length + " 个" : " " + names.length + " 个") +
+      "榜单，每条成绩都来自官方发布，并为模型附上权重、代码与数据入口。";
   }
   const overviewTitle = document.getElementById("overview-title");
   if (overviewTitle) overviewTitle.textContent = (ZH_NUM[state.order.length] || state.order.length) + " 个方向，一张总览";
@@ -713,12 +713,12 @@ function renderModels() {
         paper: ["i-paper", "arXiv 论文"],
         homepage: ["i-link", "官方主页"],
       };
+      const shortLabels = { hf: "HuggingFace", modelscope: "ModelScope", github: "GitHub", paper: "arXiv", homepage: "主页" };
       const linkHtml = order
         .map(function (key) {
           const url = g.links[key];
-          const meta = icons[key];
           if (!url) return "";
-          return '<a class="link-ico" href="' + esc(url) + '" target="_blank" rel="noreferrer noopener" title="' + meta[1] + '" aria-label="' + esc(m.name) + " " + meta[1] + '"><svg class="ico" aria-hidden="true"><use href="#' + meta[0] + '"></use></svg></a>';
+          return '<a class="link-ico" href="' + esc(url) + '" target="_blank" rel="noreferrer noopener">' + shortLabels[key] + '</a>';
         })
         .join("");
       return (
@@ -888,12 +888,7 @@ function bindEvents() {
     renderModels();
   });
 
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("omniboard:theme", next); } catch (e) {}
-    syncThemeIcon();
-  });
+  /* the reference system is light-only, so there is no theme control any more */
 
   window.addEventListener("hashchange", function () {
     const h = readHash();
@@ -903,12 +898,6 @@ function bindEvents() {
       renderPanel();
     }
   });
-}
-
-function syncThemeIcon() {
-  const light = document.documentElement.dataset.theme === "light";
-  const use = document.querySelector("#theme-toggle use");
-  if (use) use.setAttribute("href", light ? "#i-moon" : "#i-sun");
 }
 
 /* ------------------------------------------------------------------- boot -- */
@@ -939,7 +928,6 @@ async function init() {
   renderPanel();
   renderModels();
   renderSources();
-  syncThemeIcon();
   bindEvents();
   syncHash();
 }
