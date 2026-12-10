@@ -20,10 +20,23 @@ let seq = 0; const pending = new Map();
 ws.addEventListener("message", (ev) => { const m = JSON.parse(ev.data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(JSON.stringify(m.error))) : p.resolve(m.result); } });
 const send = (method, params = {}) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); ws.send(JSON.stringify({ id, method, params })); });
 await send("Page.enable");
+await send("Runtime.enable");
+const errors = [];
+ws.addEventListener("message", (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.method === "Runtime.exceptionThrown") {
+    const d = m.params.exceptionDetails;
+    errors.push("EXC: " + (d.exception && (d.exception.description || d.exception.value)) + " @" + d.url + ":" + d.lineNumber);
+  }
+  if (m.method === "Runtime.consoleAPICalled" && (m.params.type === "error" || m.params.type === "warning")) {
+    errors.push(m.params.type.toUpperCase() + ": " + m.params.args.map((a) => a.value || a.description || "").join(" "));
+  }
+});
 await send("Page.navigate", { url });
 await sleep(2600);
 if (Number(scrollY)) { await send("Runtime.evaluate", { expression: "window.scrollTo(0," + Number(scrollY) + ")" }); await sleep(300); }
 const r = await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true });
+if (errors.length) console.log("PAGE ERRORS:\n" + errors.slice(0, 6).join("\n"));
 if (r.exceptionDetails) console.log("EXCEPTION", JSON.stringify(r.exceptionDetails).slice(0, 400));
 else console.log(typeof r.result.value === "string" ? r.result.value : JSON.stringify(r.result, null, 2));
 try { process.kill(-child.pid, "SIGKILL"); } catch {}

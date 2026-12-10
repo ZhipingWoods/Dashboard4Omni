@@ -13,8 +13,21 @@ import * as dailyOmni from "./adapters/daily-omni.mjs";
 import * as timelens from "./adapters/timelens.mjs";
 import * as mmau from "./adapters/mmau.mjs";
 import * as embspatial from "./adapters/embspatial.mjs";
+import * as worldsense from "./adapters/worldsense.mjs";
+import * as omnibench from "./adapters/omnibench.mjs";
+import * as mmauPro from "./adapters/mmaau-pro.mjs";
+import * as omniVideoBench from "./adapters/omnivideobench.mjs";
 
-const ADAPTERS = [dailyOmni, timelens, mmau, embspatial];
+const ADAPTERS = [
+  dailyOmni,
+  timelens,
+  mmau,
+  embspatial,
+  worldsense,
+  omnibench,
+  mmauPro,
+  omniVideoBench,
+];
 const OUT_DIR = "data/benchmarks";
 const args = new Set(process.argv.slice(2));
 const checkMode = args.has("--check");
@@ -36,8 +49,13 @@ function sortRows(view) {
     if (bv === null) return -1;
     return bv - av;
   });
-  rankable.forEach((r, i) => {
-    r.rank = i + 1;
+  let nextRank = 0;
+  rankable.forEach((r) => {
+    if (r.values[key] === null || r.values[key] === undefined) {
+      delete r.rank;
+    } else {
+      r.rank = ++nextRank;
+    }
   });
   baselines.sort((a, b) => (b.values[key] ?? 0) - (a.values[key] ?? 0));
   baselines.forEach((r) => {

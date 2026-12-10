@@ -1,0 +1,761 @@
+{
+  "id": "worldsense",
+  "index": 5,
+  "name": "WorldSense",
+  "nameZh": "真实世界理解",
+  "domain": "Real-world Omni Understanding",
+  "tagline": "真实场景下的音视频世界知识与常识推理",
+  "description": "WorldSense 从真实世界的音视频素材出发，覆盖科技、文化政治、日常生活、影视、表演、游戏、体育、音乐八个领域，评测模型把「看到的画面」和「听到的声音」结合成世界知识的能力。8,260 道题中有大量题目必须同时依赖音频与视觉才能作答，因此同时收录纯视觉（V）与纯音频（A）模型的成绩作为对照。",
+  "sources": [
+    {
+      "type": "homepage",
+      "label": "项目主页",
+      "url": "https://jaaackhongggg.github.io/WorldSense/"
+    },
+    {
+      "type": "leaderboard",
+      "label": "官方榜单",
+      "url": "https://jaaackhongggg.github.io/WorldSense/#leaderboard"
+    },
+    {
+      "type": "paper",
+      "label": "arXiv 2502.04326",
+      "url": "https://arxiv.org/abs/2502.04326"
+    }
+  ],
+  "upstream": {
+    "url": "https://jaaackhongggg.github.io/WorldSense/",
+    "adapter": "worldsense",
+    "note": "解析官方页面中的 Leaderboard 表格"
+  },
+  "notes": [
+    "「模态」列标注该模型接受的输入：A+V = 音视频全模态，V = 仅视觉，A = 仅音频。",
+    "纯视觉/纯音频模型的存在说明该榜并非只考全模态模型，横向比较时需注意输入模态差异。"
+  ],
+  "primaryMetric": {
+    "key": "average",
+    "label": "Average accuracy",
+    "unit": "%"
+  },
+  "views": [
+    {
+      "id": "all",
+      "label": "全部领域",
+      "subtitle": "八领域平均",
+      "digits": 1,
+      "primary": "average",
+      "columns": [
+        {
+          "key": "tech-science",
+          "label": "Tech & Science",
+          "short": "Tech & Science",
+          "group": "领域"
+        },
+        {
+          "key": "culture-politics",
+          "label": "Culture & Politics",
+          "short": "Culture & Politics",
+          "group": "领域"
+        },
+        {
+          "key": "daily-life",
+          "label": "Daily Life",
+          "short": "Daily Life",
+          "group": "领域"
+        },
+        {
+          "key": "film-tv",
+          "label": "Film & TV",
+          "short": "Film & TV",
+          "group": "领域"
+        },
+        {
+          "key": "performance",
+          "label": "Performance",
+          "short": "Performance",
+          "group": "领域"
+        },
+        {
+          "key": "games",
+          "label": "Games",
+          "short": "Games",
+          "group": "领域"
+        },
+        {
+          "key": "sports",
+          "label": "Sports",
+          "short": "Sports",
+          "group": "领域"
+        },
+        {
+          "key": "music",
+          "label": "Music",
+          "short": "Music",
+          "group": "领域"
+        },
+        {
+          "key": "average",
+          "label": "Average",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "doubao-seed-2-0-lite-0428",
+          "name": "Doubao-Seed-2.0-Lite-0428",
+          "access": null,
+          "values": {
+            "tech-science": 69,
+            "culture-politics": 71.2,
+            "daily-life": 64.9,
+            "film-tv": 67.5,
+            "performance": 71.9,
+            "games": 70.4,
+            "sports": 63.5,
+            "music": 65.5,
+            "average": 67.3
+          },
+          "extra": {
+            "affiliation": "ByteDance",
+            "modality": "A+V"
+          },
+          "rank": 1
+        },
+        {
+          "id": "gemini-3-1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "access": null,
+          "values": {
+            "tech-science": 67.3,
+            "culture-politics": 66.7,
+            "daily-life": 67.5,
+            "film-tv": 68.6,
+            "performance": 70.8,
+            "games": 61.8,
+            "sports": 59.3,
+            "music": 63.3,
+            "average": 65.5
+          },
+          "extra": {
+            "affiliation": "Google",
+            "modality": "A+V"
+          },
+          "rank": 2
+        },
+        {
+          "id": "gemini-2-5-pro-adaptive-thinking",
+          "name": "Gemini 2.5 Pro Adaptive-Thinking",
+          "access": null,
+          "values": {
+            "tech-science": 64.9,
+            "culture-politics": 66,
+            "daily-life": 65.8,
+            "film-tv": 68.1,
+            "performance": 69.7,
+            "games": 65.7,
+            "sports": 63.5,
+            "music": 61.3,
+            "average": 65.1
+          },
+          "extra": {
+            "affiliation": "Google",
+            "modality": "A+V"
+          },
+          "rank": 3
+        },
+        {
+          "id": "qwen3-5-omni-plus",
+          "name": "Qwen3.5-Omni-Plus",
+          "access": null,
+          "values": {
+            "tech-science": 66.9,
+            "culture-politics": 66,
+            "daily-life": 62.2,
+            "film-tv": 65.2,
+            "performance": 68.9,
+            "games": 57.1,
+            "sports": 56.3,
+            "music": 61.6,
+            "average": 62.8
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "modality": "A+V"
+          },
+          "rank": 4
+        },
+        {
+          "id": "qwen3-5-omni-flash",
+          "name": "Qwen3.5-Omni-Flash",
+          "access": null,
+          "values": {
+            "tech-science": 59,
+            "culture-politics": 59.9,
+            "daily-life": 57.3,
+            "film-tv": 60.2,
+            "performance": 59.9,
+            "games": 52.4,
+            "sports": 54.2,
+            "music": 58.4,
+            "average": 57.8
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "modality": "A+V"
+          },
+          "rank": 5
+        },
+        {
+          "id": "video-salmonn-2-72b",
+          "name": "video-SALMONN 2+ 72B",
+          "access": null,
+          "values": {
+            "tech-science": 59,
+            "culture-politics": 63.1,
+            "daily-life": 54,
+            "film-tv": 59.9,
+            "performance": 58.1,
+            "games": 54.1,
+            "sports": 51.9,
+            "music": 54.4,
+            "average": 56.5
+          },
+          "extra": {
+            "affiliation": "Tsinghua & ByteDance",
+            "params": "72B",
+            "modality": "A+V"
+          },
+          "rank": 6
+        },
+        {
+          "id": "nemotron3-nano-omni",
+          "name": "Nemotron3-Nano-Omni",
+          "access": null,
+          "values": {
+            "tech-science": 60.8,
+            "culture-politics": 57.9,
+            "daily-life": 54.7,
+            "film-tv": 59.4,
+            "performance": 53.2,
+            "games": 52.8,
+            "sports": 50,
+            "music": 53.2,
+            "average": 55.4
+          },
+          "extra": {
+            "affiliation": "Nvidia",
+            "params": "30B-A3B",
+            "modality": "A+V"
+          },
+          "rank": 7
+        },
+        {
+          "id": "qwen3-omni",
+          "name": "Qwen3-Omni",
+          "access": null,
+          "values": {
+            "tech-science": 58.7,
+            "culture-politics": 60.5,
+            "daily-life": 54.5,
+            "film-tv": 53.8,
+            "performance": 55.4,
+            "games": 46.8,
+            "sports": 48.8,
+            "music": 52.2,
+            "average": 54
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "30B-A3B",
+            "modality": "A+V"
+          },
+          "rank": 8
+        },
+        {
+          "id": "gemini-2-5-flash-thinking",
+          "name": "Gemini 2.5 Flash Thinking",
+          "access": null,
+          "values": {
+            "tech-science": 51.8,
+            "culture-politics": 50.2,
+            "daily-life": 54.1,
+            "film-tv": 51.2,
+            "performance": 59.6,
+            "games": 50.6,
+            "sports": 51.6,
+            "music": 51.5,
+            "average": 52.3
+          },
+          "extra": {
+            "affiliation": "Google",
+            "modality": "A+V"
+          },
+          "rank": 9
+        },
+        {
+          "id": "gemini-2-5-flash-no-thinking",
+          "name": "Gemini 2.5 Flash No-Thinking",
+          "access": null,
+          "values": {
+            "tech-science": 55.1,
+            "culture-politics": 48.2,
+            "daily-life": 53,
+            "film-tv": 48.8,
+            "performance": 56.2,
+            "games": 47.2,
+            "sports": 46.3,
+            "music": 50,
+            "average": 50.9
+          },
+          "extra": {
+            "affiliation": "Google",
+            "modality": "A+V"
+          },
+          "rank": 10
+        },
+        {
+          "id": "video-salmonn-2-7b",
+          "name": "video-SALMONN 2+ 7B",
+          "access": null,
+          "values": {
+            "tech-science": 57.1,
+            "culture-politics": 54.4,
+            "daily-life": 48.9,
+            "film-tv": 50.9,
+            "performance": 49.1,
+            "games": 51.1,
+            "sports": 44.9,
+            "music": 51,
+            "average": 50.9
+          },
+          "extra": {
+            "affiliation": "Tsinghua & ByteDance",
+            "params": "7B",
+            "modality": "A+V"
+          },
+          "rank": 11
+        },
+        {
+          "id": "video-salmonn-2-3b",
+          "name": "video-SALMONN 2+ 3B",
+          "access": null,
+          "values": {
+            "tech-science": 54.5,
+            "culture-politics": 51.5,
+            "daily-life": 49.5,
+            "film-tv": 49.3,
+            "performance": 43.8,
+            "games": 48.1,
+            "sports": 44.4,
+            "music": 46.8,
+            "average": 48.8
+          },
+          "extra": {
+            "affiliation": "Tsinghua & ByteDance",
+            "params": "3B",
+            "modality": "A+V"
+          },
+          "rank": 12
+        },
+        {
+          "id": "gemini-1-5-pro",
+          "name": "Gemini 1.5 Pro",
+          "access": null,
+          "values": {
+            "tech-science": 53.7,
+            "culture-politics": 47.2,
+            "daily-life": 50.3,
+            "film-tv": 50.4,
+            "performance": 52.4,
+            "games": 46.8,
+            "sports": 40.2,
+            "music": 42,
+            "average": 48
+          },
+          "extra": {
+            "affiliation": "Google",
+            "modality": "A+V"
+          },
+          "rank": 13
+        },
+        {
+          "id": "qwen-2-5-omni",
+          "name": "Qwen 2.5 Omni",
+          "access": null,
+          "values": {
+            "tech-science": 47.8,
+            "culture-politics": 49.8,
+            "daily-life": 43.6,
+            "film-tv": 43.8,
+            "performance": 48.3,
+            "games": 39.1,
+            "sports": 43.5,
+            "music": 47.3,
+            "average": 45.4
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "modality": "A+V"
+          },
+          "rank": 14
+        },
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "access": null,
+          "values": {
+            "tech-science": 48,
+            "culture-politics": 44,
+            "daily-life": 38.3,
+            "film-tv": 43.5,
+            "performance": 41.9,
+            "games": 41.2,
+            "sports": 42.6,
+            "music": 42.7,
+            "average": 42.6
+          },
+          "extra": {
+            "affiliation": "OpenAI",
+            "modality": "V"
+          },
+          "rank": 15
+        },
+        {
+          "id": "llava-video",
+          "name": "LLaVA-Video",
+          "access": null,
+          "values": {
+            "tech-science": 41.6,
+            "culture-politics": 38.6,
+            "daily-life": 40.6,
+            "film-tv": 42.1,
+            "performance": 40.4,
+            "games": 39.7,
+            "sports": 37,
+            "music": 40.9,
+            "average": 40.2
+          },
+          "extra": {
+            "affiliation": "Bytedance & NTU S-Lab",
+            "params": "7B",
+            "modality": "V"
+          },
+          "rank": 16
+        },
+        {
+          "id": "internvl2-5",
+          "name": "InternVL2.5",
+          "access": null,
+          "values": {
+            "tech-science": 43.7,
+            "culture-politics": 40.9,
+            "daily-life": 34.6,
+            "film-tv": 39.7,
+            "performance": 37.8,
+            "games": 36.2,
+            "sports": 39.4,
+            "music": 41.1,
+            "average": 39.1
+          },
+          "extra": {
+            "affiliation": "Shanghai AI Lab",
+            "params": "8B",
+            "modality": "V"
+          },
+          "rank": 17
+        },
+        {
+          "id": "llava-onevision",
+          "name": "LLaVA-OneVision",
+          "access": null,
+          "values": {
+            "tech-science": 38.9,
+            "culture-politics": 38.9,
+            "daily-life": 36.3,
+            "film-tv": 37.6,
+            "performance": 37.8,
+            "games": 37.9,
+            "sports": 36.3,
+            "music": 39.1,
+            "average": 37.7
+          },
+          "extra": {
+            "affiliation": "Bytedance & NTU S-Lab",
+            "params": "7B",
+            "modality": "V"
+          },
+          "rank": 18
+        },
+        {
+          "id": "vita-1-5",
+          "name": "VITA-1.5",
+          "access": null,
+          "values": {
+            "tech-science": 38.2,
+            "culture-politics": 35.9,
+            "daily-life": 34.3,
+            "film-tv": 39.8,
+            "performance": 41.2,
+            "games": 32.6,
+            "sports": 34.7,
+            "music": 39.9,
+            "average": 36.9
+          },
+          "extra": {
+            "affiliation": "NJU & Tecent Youtu Lab",
+            "params": "7B",
+            "modality": "A+V"
+          },
+          "rank": 19
+        },
+        {
+          "id": "claude-3-5-sonnet",
+          "name": "Claude 3.5 Sonnet",
+          "access": null,
+          "values": {
+            "tech-science": 43.7,
+            "culture-politics": 31.7,
+            "daily-life": 30.6,
+            "film-tv": 36.5,
+            "performance": 30.7,
+            "games": 31.9,
+            "sports": 36.6,
+            "music": 33.9,
+            "average": 34.8
+          },
+          "extra": {
+            "affiliation": "Anthropic",
+            "modality": "V"
+          },
+          "rank": 20
+        },
+        {
+          "id": "mplug-owl3",
+          "name": "mPLUG-Owl3",
+          "access": null,
+          "values": {
+            "tech-science": 37.5,
+            "culture-politics": 31.4,
+            "daily-life": 31,
+            "film-tv": 34.1,
+            "performance": 33.3,
+            "games": 33.2,
+            "sports": 32.1,
+            "music": 30.5,
+            "average": 32.9
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "modality": "V"
+          },
+          "rank": 21
+        },
+        {
+          "id": "qwen2-audio",
+          "name": "Qwen2-Audio",
+          "access": null,
+          "values": {
+            "tech-science": 33.5,
+            "culture-politics": 33.7,
+            "daily-life": 32.7,
+            "film-tv": 33.2,
+            "performance": 28.5,
+            "games": 28.3,
+            "sports": 28.8,
+            "music": 40.9,
+            "average": 32.8
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "modality": "A"
+          },
+          "rank": 22
+        },
+        {
+          "id": "qwen2-vl",
+          "name": "Qwen2-VL",
+          "access": null,
+          "values": {
+            "tech-science": 33.5,
+            "culture-politics": 29,
+            "daily-life": 28.4,
+            "film-tv": 33.6,
+            "performance": 30.3,
+            "games": 32.3,
+            "sports": 34.7,
+            "music": 38.5,
+            "average": 32.4
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "modality": "V"
+          },
+          "rank": 23
+        },
+        {
+          "id": "llama3-2",
+          "name": "LLaMA3.2",
+          "access": null,
+          "values": {
+            "tech-science": 27.5,
+            "culture-politics": 25.7,
+            "daily-life": 28.9,
+            "film-tv": 25.9,
+            "performance": 27.7,
+            "games": 21.1,
+            "sports": 29,
+            "music": 26.8,
+            "average": 27.1
+          },
+          "extra": {
+            "affiliation": "Meta",
+            "params": "7B",
+            "modality": "V"
+          },
+          "rank": 24
+        },
+        {
+          "id": "unified-io-2-xxl",
+          "name": "Unified-IO-2 XXL",
+          "access": null,
+          "values": {
+            "tech-science": 27.1,
+            "culture-politics": 31.7,
+            "daily-life": 23.9,
+            "film-tv": 23.7,
+            "performance": 25.5,
+            "games": 23.7,
+            "sports": 25.7,
+            "music": 27.3,
+            "average": 25.9
+          },
+          "extra": {
+            "affiliation": "AllenAI",
+            "params": "7B",
+            "modality": "A+V"
+          },
+          "rank": 25
+        },
+        {
+          "id": "videollama-2",
+          "name": "VideoLLaMA 2",
+          "access": null,
+          "values": {
+            "tech-science": 29.4,
+            "culture-politics": 25.4,
+            "daily-life": 21.8,
+            "film-tv": 24.5,
+            "performance": 26.2,
+            "games": 24.6,
+            "sports": 25.5,
+            "music": 27.1,
+            "average": 25.4
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "modality": "A+V"
+          },
+          "rank": 26
+        },
+        {
+          "id": "unified-io-2-xl",
+          "name": "Unified-IO-2 XL",
+          "access": null,
+          "values": {
+            "tech-science": 26.5,
+            "culture-politics": 24.4,
+            "daily-life": 22.5,
+            "film-tv": 23.5,
+            "performance": 24.7,
+            "games": 28,
+            "sports": 25.7,
+            "music": 24.2,
+            "average": 24.7
+          },
+          "extra": {
+            "affiliation": "AllenAI",
+            "params": "3B",
+            "modality": "A+V"
+          },
+          "rank": 27
+        },
+        {
+          "id": "unified-io-2-l",
+          "name": "Unified-IO-2 L",
+          "access": null,
+          "values": {
+            "tech-science": 19.3,
+            "culture-politics": 22.8,
+            "daily-life": 23.1,
+            "film-tv": 25.6,
+            "performance": 25.8,
+            "games": 24.1,
+            "sports": 22.9,
+            "music": 25.3,
+            "average": 23.3
+          },
+          "extra": {
+            "affiliation": "AllenAI",
+            "params": "1B",
+            "modality": "A+V"
+          },
+          "rank": 28
+        },
+        {
+          "id": "onellm",
+          "name": "OneLLM",
+          "access": null,
+          "values": {
+            "tech-science": 26.7,
+            "culture-politics": 25.1,
+            "daily-life": 19,
+            "film-tv": 22.7,
+            "performance": 27,
+            "games": 23.7,
+            "sports": 22.4,
+            "music": 19.8,
+            "average": 22.8
+          },
+          "extra": {
+            "affiliation": "CUHK & Shanghai AI Lab",
+            "params": "7B",
+            "modality": "A+V"
+          },
+          "rank": 29
+        },
+        {
+          "id": "video-llava",
+          "name": "Video-LLaVA",
+          "access": null,
+          "values": {
+            "tech-science": 23.6,
+            "culture-politics": 20.8,
+            "daily-life": 19.1,
+            "film-tv": 17.3,
+            "performance": 23.6,
+            "games": 17.2,
+            "sports": 20.8,
+            "music": 20.1,
+            "average": 20.3
+          },
+          "extra": {
+            "affiliation": "PKU",
+            "params": "7B",
+            "modality": "V"
+          },
+          "rank": 30
+        }
+      ],
+      "sortKey": "average"
+    }
+  ],
+  "asOf": "2026-12-10",
+  "syncedAt": "2026-12-10T07:08:18.570Z"
+}

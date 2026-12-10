@@ -1,0 +1,915 @@
+{
+  "id": "mmau-pro",
+  "index": 7,
+  "name": "MMAU-Pro",
+  "nameZh": "音频通用智能",
+  "domain": "Audio General Intelligence",
+  "tagline": "MMAU 的升级版：更难的音频推理与专项能力",
+  "description": "MMAU-Pro 是 MMAU 的全面升级（5,305 道题），把考察范围从「听懂声音」推进到「用声音推理」：除语音、音乐、环境声三类单模态，还给出两两组合与三模态混合任务，并单独评测空间音频、声音克隆/音色、多音频混叠、开放式问答与指令遵循等专项能力。",
+  "sources": [
+    {
+      "type": "homepage",
+      "label": "项目主页",
+      "url": "https://sonalkum.github.io/mmau-pro/"
+    },
+    {
+      "type": "leaderboard",
+      "label": "官方榜单",
+      "url": "https://sonalkum.github.io/mmau-pro/#leaderboard"
+    },
+    {
+      "type": "paper",
+      "label": "arXiv 2508.13992",
+      "url": "https://arxiv.org/abs/2508.13992"
+    }
+  ],
+  "upstream": {
+    "url": "https://sonalkum.github.io/mmau-pro/results.json",
+    "adapter": "mmau-pro",
+    "note": "官方页面以 results.json 提供分数"
+  },
+  "notes": [
+    "「-」表示该模型未评测该项能力（例如不支持开放式问答或指令遵循）。",
+    "MMAU-Pro 与榜单中的 MMAU 并非同一基准：题量、难度与维度均不同，不要跨榜比较分数。"
+  ],
+  "primaryMetric": {
+    "key": "average",
+    "label": "Average accuracy",
+    "unit": "%"
+  },
+  "views": [
+    {
+      "id": "all",
+      "label": "全部能力",
+      "subtitle": "单模态 / 组合 / 专项能力",
+      "digits": 1,
+      "primary": "average",
+      "columns": [
+        {
+          "key": "sound",
+          "label": "Sound",
+          "short": "Sound",
+          "group": "单模态"
+        },
+        {
+          "key": "music",
+          "label": "Music",
+          "short": "Music",
+          "group": "单模态"
+        },
+        {
+          "key": "speech",
+          "label": "Speech",
+          "short": "Speech",
+          "group": "单模态"
+        },
+        {
+          "key": "sound_music",
+          "label": " Sound + Music",
+          "short": "S+M",
+          "group": "双模态组合"
+        },
+        {
+          "key": "speech_music",
+          "label": "Speech + Music",
+          "short": "Sp+M",
+          "group": "双模态组合"
+        },
+        {
+          "key": "speech_sound",
+          "label": "Speech + Sound",
+          "short": "Sp+S",
+          "group": "双模态组合"
+        },
+        {
+          "key": "sound_music_speech",
+          "label": "Sound + Music + Speech",
+          "short": "S+M+Sp",
+          "group": "三模态"
+        },
+        {
+          "key": "spatial",
+          "label": "Spatial Audio",
+          "short": "Spatial",
+          "group": "专项能力"
+        },
+        {
+          "key": "voice",
+          "label": "Voice / Timbre",
+          "short": "Voice",
+          "group": "专项能力"
+        },
+        {
+          "key": "multi_audio",
+          "label": "Multi-Audio",
+          "short": "Multi",
+          "group": "专项能力"
+        },
+        {
+          "key": "open_ended",
+          "label": "Open-ended",
+          "short": "Open",
+          "group": "专项能力"
+        },
+        {
+          "key": "if",
+          "label": "Instruction Following",
+          "short": "IF",
+          "group": "专项能力"
+        },
+        {
+          "key": "average",
+          "label": "Average",
+          "short": "Avg",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "gemini-3-1-pro-preview",
+          "name": "Gemini-3.1 Pro Preview",
+          "access": null,
+          "values": {
+            "sound": 60,
+            "music": 76,
+            "speech": 88.9,
+            "sound_music": 52,
+            "speech_music": 82.6,
+            "speech_sound": 76.1,
+            "sound_music_speech": 71.4,
+            "spatial": 46.8,
+            "voice": 82.1,
+            "multi_audio": 75.3,
+            "open_ended": 68.3,
+            "if": 64.4,
+            "average": 72.2
+          },
+          "rank": 1
+        },
+        {
+          "id": "gemini-3-7-flash",
+          "name": "Gemini-3.7 Flash",
+          "access": null,
+          "values": {
+            "sound": 56.4,
+            "music": 71.7,
+            "speech": 89.7,
+            "sound_music": 38,
+            "speech_music": 78.3,
+            "speech_sound": 76.1,
+            "sound_music_speech": 85.7,
+            "spatial": 44.9,
+            "voice": 87.9,
+            "multi_audio": 69.8,
+            "open_ended": 66.7,
+            "if": 93.1,
+            "average": 70.4
+          },
+          "rank": 2
+        },
+        {
+          "id": "gemini-3-6-flash",
+          "name": "Gemini-3.6 Flash",
+          "access": null,
+          "values": {
+            "sound": 55.3,
+            "music": 71.1,
+            "speech": 86.6,
+            "sound_music": 38,
+            "speech_music": 84.8,
+            "speech_sound": 70.5,
+            "sound_music_speech": 71.4,
+            "spatial": 46.8,
+            "voice": 84.8,
+            "multi_audio": 71.9,
+            "open_ended": 67.4,
+            "if": 93.1,
+            "average": 69.6
+          },
+          "rank": 3
+        },
+        {
+          "id": "gemini-3-5-flash",
+          "name": "Gemini-3.5 Flash",
+          "access": null,
+          "values": {
+            "sound": 56.8,
+            "music": 70.7,
+            "speech": 85,
+            "sound_music": 46,
+            "speech_music": 67.4,
+            "speech_sound": 75,
+            "sound_music_speech": 71.4,
+            "spatial": 40.9,
+            "voice": 73.8,
+            "multi_audio": 73,
+            "open_ended": 68,
+            "if": 75.9,
+            "average": 68.5
+          },
+          "rank": 4
+        },
+        {
+          "id": "qwen3-omni-30b-a3b-instruct",
+          "name": "Qwen3-Omni-30B-A3B-Instruct",
+          "access": null,
+          "values": {
+            "sound": 47.4,
+            "music": 74.9,
+            "speech": 73.2,
+            "sound_music": 50,
+            "speech_music": 65.2,
+            "speech_sound": 59.1,
+            "sound_music_speech": 57.1,
+            "spatial": 30.2,
+            "voice": 66.2,
+            "multi_audio": 64.2,
+            "open_ended": null,
+            "if": null,
+            "average": 62.9
+          },
+          "extra": {
+            "params": "30B-A3B"
+          },
+          "rank": 5
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "name": "Gemini-2.5 Flash",
+          "access": null,
+          "values": {
+            "sound": 51.9,
+            "music": 64.9,
+            "speech": 73.4,
+            "sound_music": 42.8,
+            "speech_music": 58.7,
+            "speech_sound": 61.3,
+            "sound_music_speech": 42.8,
+            "spatial": 36.3,
+            "voice": 71.7,
+            "multi_audio": 21.2,
+            "open_ended": 67.5,
+            "if": 95.1,
+            "average": 59.2
+          },
+          "rank": 6
+        },
+        {
+          "id": "gpt-audio",
+          "name": "gpt-audio",
+          "access": null,
+          "values": {
+            "sound": 46.2,
+            "music": 67.3,
+            "speech": 73.1,
+            "sound_music": 36,
+            "speech_music": 54.3,
+            "speech_sound": 58,
+            "sound_music_speech": 57.1,
+            "spatial": 30.2,
+            "voice": 49.3,
+            "multi_audio": 63.5,
+            "open_ended": null,
+            "if": null,
+            "average": 58.8
+          },
+          "rank": 7
+        },
+        {
+          "id": "gemini-2-0-flash",
+          "name": "Gemini-2.0 Flash",
+          "access": null,
+          "values": {
+            "sound": 48.4,
+            "music": 56.9,
+            "speech": 69.5,
+            "sound_music": 39.6,
+            "speech_music": 57.6,
+            "speech_sound": 55.9,
+            "sound_music_speech": 42.8,
+            "spatial": 34.6,
+            "voice": 68.6,
+            "multi_audio": 26.5,
+            "open_ended": 66.8,
+            "if": 94.2,
+            "average": 55.7
+          },
+          "rank": 8
+        },
+        {
+          "id": "gpt4o-audio",
+          "name": "GPT4o-Audio",
+          "access": null,
+          "values": {
+            "sound": 44.7,
+            "music": 63.1,
+            "speech": 68.2,
+            "sound_music": 40.4,
+            "speech_music": 43.5,
+            "speech_sound": 62.5,
+            "sound_music_speech": 57.1,
+            "spatial": 21.4,
+            "voice": 57.5,
+            "multi_audio": 32.6,
+            "open_ended": 43.2,
+            "if": 82.5,
+            "average": 52.5
+          },
+          "rank": 9
+        },
+        {
+          "id": "qwen2-5-omni-7b",
+          "name": "Qwen2.5-Omni-7B",
+          "access": null,
+          "values": {
+            "sound": 47.6,
+            "music": 61.5,
+            "speech": 57.4,
+            "sound_music": 40,
+            "speech_music": 53.2,
+            "speech_sound": 60.2,
+            "sound_music_speech": 28.5,
+            "spatial": 41.2,
+            "voice": 60,
+            "multi_audio": 24.3,
+            "open_ended": 52.3,
+            "if": 61.3,
+            "average": 52.2
+          },
+          "extra": {
+            "params": "10.7B"
+          },
+          "rank": 10
+        },
+        {
+          "id": "audio-flamingo-3",
+          "name": "Audio Flamingo 3",
+          "access": null,
+          "values": {
+            "sound": 55.9,
+            "music": 61.7,
+            "speech": 58.8,
+            "sound_music": 40,
+            "speech_music": 41.3,
+            "speech_sound": 47.7,
+            "sound_music_speech": 57.1,
+            "spatial": 26.8,
+            "voice": 58.6,
+            "multi_audio": 26,
+            "open_ended": 44.2,
+            "if": 33.3,
+            "average": 51.7
+          },
+          "extra": {
+            "params": "8.4B"
+          },
+          "rank": 11
+        },
+        {
+          "id": "kimi-audio-7b-instruct",
+          "name": "Kimi-Audio-7B-Instruct",
+          "access": null,
+          "values": {
+            "sound": 45.9,
+            "music": 50.4,
+            "speech": 55.8,
+            "sound_music": 46,
+            "speech_music": 37,
+            "speech_sound": 51.1,
+            "sound_music_speech": 57.1,
+            "spatial": 46.2,
+            "voice": 32.1,
+            "multi_audio": 45.1,
+            "open_ended": null,
+            "if": null,
+            "average": 48.3
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 12
+        },
+        {
+          "id": "gpt4o-mini-audio",
+          "name": "GPT4o-mini-Audio",
+          "access": null,
+          "values": {
+            "sound": 40.2,
+            "music": 59.7,
+            "speech": 66.1,
+            "sound_music": 35.3,
+            "speech_music": 42.2,
+            "speech_sound": 55.9,
+            "sound_music_speech": 42.8,
+            "spatial": 12,
+            "voice": 52.7,
+            "multi_audio": 22.4,
+            "open_ended": 41.6,
+            "if": 79.7,
+            "average": 48.3
+          },
+          "rank": 13
+        },
+        {
+          "id": "ming-lite-omni-1-5",
+          "name": "Ming-Lite-Omni-1.5",
+          "access": null,
+          "values": {
+            "sound": 47.9,
+            "music": 56.2,
+            "speech": 49.1,
+            "sound_music": 30,
+            "speech_music": 39.1,
+            "speech_sound": 45.4,
+            "sound_music_speech": 42.8,
+            "spatial": 31.7,
+            "voice": 44.5,
+            "multi_audio": 37.4,
+            "open_ended": 42.7,
+            "if": 48.2,
+            "average": 47.4
+          },
+          "extra": {
+            "params": "18.9B"
+          },
+          "rank": 14
+        },
+        {
+          "id": "kimi-audio",
+          "name": "Kimi-Audio",
+          "access": null,
+          "values": {
+            "sound": 46,
+            "music": 57.6,
+            "speech": 52.2,
+            "sound_music": 46,
+            "speech_music": 54.3,
+            "speech_sound": 48.9,
+            "sound_music_speech": 42.8,
+            "spatial": 43.7,
+            "voice": 50.6,
+            "multi_audio": 17.2,
+            "open_ended": 34.5,
+            "if": 42.3,
+            "average": 46.6
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 15
+        },
+        {
+          "id": "qwen2-5-omni-3b",
+          "name": "Qwen2.5-Omni-3B",
+          "access": null,
+          "values": {
+            "sound": 38.5,
+            "music": 60.3,
+            "speech": 53.9,
+            "sound_music": 40,
+            "speech_music": 45.6,
+            "speech_sound": 46.6,
+            "sound_music_speech": 42.8,
+            "spatial": 28.9,
+            "voice": 46.5,
+            "multi_audio": 11.4,
+            "open_ended": 47.6,
+            "if": 58.4,
+            "average": 46.1
+          },
+          "extra": {
+            "params": "5.5B"
+          },
+          "rank": 16
+        },
+        {
+          "id": "audio-flamingo-2",
+          "name": "Audio Flamingo 2",
+          "access": null,
+          "values": {
+            "sound": 39.5,
+            "music": 55.7,
+            "speech": 43,
+            "sound_music": 36,
+            "speech_music": 34.8,
+            "speech_sound": 29.5,
+            "sound_music_speech": 14.8,
+            "spatial": 44.1,
+            "voice": 37.2,
+            "multi_audio": 15.5,
+            "open_ended": 43.2,
+            "if": 29.6,
+            "average": 42.6
+          },
+          "extra": {
+            "params": "3.2B"
+          },
+          "rank": 17
+        },
+        {
+          "id": "desta2-5-audio",
+          "name": "DeSTA2.5-Audio",
+          "access": null,
+          "values": {
+            "sound": 35.7,
+            "music": 48.2,
+            "speech": 49.9,
+            "sound_music": 22,
+            "speech_music": 36.9,
+            "speech_sound": 35.2,
+            "sound_music_speech": 28.6,
+            "spatial": 28,
+            "voice": 51,
+            "multi_audio": 19.8,
+            "open_ended": 36.4,
+            "if": 46.5,
+            "average": 40.6
+          },
+          "extra": {
+            "params": "8.8B"
+          },
+          "rank": 18
+        },
+        {
+          "id": "gemma-3n-e4b-it",
+          "name": "Gemma-3n-E4B-it",
+          "access": null,
+          "values": {
+            "sound": 42.4,
+            "music": 46.4,
+            "speech": 44.9,
+            "sound_music": 38,
+            "speech_music": 45.6,
+            "speech_sound": 31.8,
+            "sound_music_speech": 57.1,
+            "spatial": 21.8,
+            "voice": 58.3,
+            "multi_audio": 19.6,
+            "open_ended": 28.5,
+            "if": 36.4,
+            "average": 39.7
+          },
+          "extra": {
+            "params": "7.5B"
+          },
+          "rank": 19
+        },
+        {
+          "id": "salmonn-13b",
+          "name": "SALMONN 13B",
+          "access": null,
+          "values": {
+            "sound": 43.6,
+            "music": 47.2,
+            "speech": 37.3,
+            "sound_music": 28,
+            "speech_music": 47.8,
+            "speech_sound": 38.4,
+            "sound_music_speech": 42.8,
+            "spatial": 30.8,
+            "voice": 53.2,
+            "multi_audio": 17.4,
+            "open_ended": 33.6,
+            "if": 38.5,
+            "average": 39.6
+          },
+          "extra": {
+            "params": "13B"
+          },
+          "rank": 20
+        },
+        {
+          "id": "audio-reasoner",
+          "name": "Audio-Reasoner",
+          "access": null,
+          "values": {
+            "sound": 34.2,
+            "music": 50.1,
+            "speech": 44,
+            "sound_music": 26,
+            "speech_music": 36.9,
+            "speech_sound": 43.2,
+            "sound_music_speech": 28.6,
+            "spatial": 20.3,
+            "voice": 43.4,
+            "multi_audio": 22.6,
+            "open_ended": 38.6,
+            "if": 43.4,
+            "average": 39.5
+          },
+          "extra": {
+            "params": "8.4B"
+          },
+          "rank": 21
+        },
+        {
+          "id": "phi4-mm",
+          "name": "Phi4-MM",
+          "access": null,
+          "values": {
+            "sound": 25.7,
+            "music": 47.8,
+            "speech": 47.6,
+            "sound_music": 30,
+            "speech_music": 39.1,
+            "speech_sound": 30.1,
+            "sound_music_speech": 28.6,
+            "spatial": 39.7,
+            "voice": 42.7,
+            "multi_audio": 11.4,
+            "open_ended": 42.5,
+            "if": 65.4,
+            "average": 38.7
+          },
+          "extra": {
+            "params": "5.5B"
+          },
+          "rank": 22
+        },
+        {
+          "id": "desta2",
+          "name": "DeSTA2",
+          "access": null,
+          "values": {
+            "sound": 31,
+            "music": 43.3,
+            "speech": 46.5,
+            "sound_music": 32.6,
+            "speech_music": 47.8,
+            "speech_sound": 39.7,
+            "sound_music_speech": 42.8,
+            "spatial": 32.6,
+            "voice": 54.8,
+            "multi_audio": 13.2,
+            "open_ended": 25.4,
+            "if": 41.5,
+            "average": 36.7
+          },
+          "extra": {
+            "params": "8.2B"
+          },
+          "rank": 23
+        },
+        {
+          "id": "gemma-3n-e2b-it",
+          "name": "Gemma-3n-E2B-it",
+          "access": null,
+          "values": {
+            "sound": 40.1,
+            "music": 44.1,
+            "speech": 41.3,
+            "sound_music": 26,
+            "speech_music": 33.2,
+            "speech_sound": 30.6,
+            "sound_music_speech": 28.6,
+            "spatial": 12,
+            "voice": 51.4,
+            "multi_audio": 11.4,
+            "open_ended": 23.2,
+            "if": 29.6,
+            "average": 35.4
+          },
+          "extra": {
+            "params": "5.1B"
+          },
+          "rank": 24
+        },
+        {
+          "id": "caption-gpt4o",
+          "name": "Caption + GPT4o",
+          "access": null,
+          "values": {
+            "sound": 38.6,
+            "music": 40.6,
+            "speech": 38.4,
+            "sound_music": 21.6,
+            "speech_music": 38.2,
+            "speech_sound": 25.5,
+            "sound_music_speech": 28.6,
+            "spatial": 9.5,
+            "voice": 38.6,
+            "multi_audio": 24.7,
+            "open_ended": 27.6,
+            "if": 88.2,
+            "average": 35.3
+          },
+          "rank": 25
+        },
+        {
+          "id": "salmonn-7b",
+          "name": "SALMONN 7B",
+          "access": null,
+          "values": {
+            "sound": 32.2,
+            "music": 44.9,
+            "speech": 38.3,
+            "sound_music": 22,
+            "speech_music": 34.8,
+            "speech_sound": 28.4,
+            "sound_music_speech": 28.6,
+            "spatial": 26.5,
+            "voice": 36.5,
+            "multi_audio": 11.4,
+            "open_ended": 31.2,
+            "if": 33.9,
+            "average": 34.5
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 26
+        },
+        {
+          "id": "r1-aqa",
+          "name": "R1-AQA",
+          "access": null,
+          "values": {
+            "sound": 47.9,
+            "music": 31.9,
+            "speech": 33.7,
+            "sound_music": 32,
+            "speech_music": 36.9,
+            "speech_sound": 20.4,
+            "sound_music_speech": 28.5,
+            "spatial": 23.6,
+            "voice": 32.7,
+            "multi_audio": 11.4,
+            "open_ended": 38.5,
+            "if": 44.2,
+            "average": 34.1
+          },
+          "extra": {
+            "params": "8.2B"
+          },
+          "rank": 27
+        },
+        {
+          "id": "baichuan-omni-1-5",
+          "name": "Baichuan-Omni-1.5",
+          "access": null,
+          "values": {
+            "sound": 34.6,
+            "music": 32.5,
+            "speech": 36.5,
+            "sound_music": 30,
+            "speech_music": 19.5,
+            "speech_sound": 30.7,
+            "sound_music_speech": 28.5,
+            "spatial": 21.2,
+            "voice": 40,
+            "multi_audio": 28.8,
+            "open_ended": 39.7,
+            "if": 47.2,
+            "average": 33.9
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 28
+        },
+        {
+          "id": "captions-qwen235b-a22b",
+          "name": "Captions + Qwen235B-A22B",
+          "access": null,
+          "values": {
+            "sound": 36.4,
+            "music": 41.3,
+            "speech": 36.1,
+            "sound_music": 18.6,
+            "speech_music": 37.4,
+            "speech_sound": 24.5,
+            "sound_music_speech": 14.3,
+            "spatial": 5.8,
+            "voice": 35.6,
+            "multi_audio": 22.5,
+            "open_ended": 25.6,
+            "if": 85.5,
+            "average": 33.7
+          },
+          "extra": {
+            "params": "235B"
+          },
+          "rank": 29
+        },
+        {
+          "id": "gama",
+          "name": "GAMA",
+          "access": null,
+          "values": {
+            "sound": 45.4,
+            "music": 41.2,
+            "speech": 29.8,
+            "sound_music": 24,
+            "speech_music": 27.9,
+            "speech_sound": 27.3,
+            "sound_music_speech": 14.8,
+            "spatial": 12,
+            "voice": 28.4,
+            "multi_audio": 20.2,
+            "open_ended": 24.2,
+            "if": 31.7,
+            "average": 33.2
+          },
+          "extra": {
+            "params": "7.4B"
+          },
+          "rank": 30
+        },
+        {
+          "id": "mellow",
+          "name": "Mellow",
+          "access": null,
+          "values": {
+            "sound": 27.6,
+            "music": 32.9,
+            "speech": 27.9,
+            "sound_music": 24,
+            "speech_music": 34.8,
+            "speech_sound": 27.3,
+            "sound_music_speech": 14.3,
+            "spatial": 23.7,
+            "voice": 28.3,
+            "multi_audio": 20.8,
+            "open_ended": 21.4,
+            "if": 23.5,
+            "average": 27.5
+          },
+          "extra": {
+            "params": "167M"
+          },
+          "rank": 31
+        },
+        {
+          "id": "bat",
+          "name": "BAT",
+          "access": null,
+          "values": {
+            "sound": 28.9,
+            "music": 22.7,
+            "speech": 25.9,
+            "sound_music": 30,
+            "speech_music": 23.9,
+            "speech_sound": 25,
+            "sound_music_speech": 14.8,
+            "spatial": 23.7,
+            "voice": 24.5,
+            "multi_audio": 20.2,
+            "open_ended": 24.6,
+            "if": 31.8,
+            "average": 24.8
+          },
+          "extra": {
+            "params": "7B"
+          },
+          "rank": 32
+        },
+        {
+          "id": "human",
+          "name": "Human",
+          "access": null,
+          "values": {
+            "sound": 78.2,
+            "music": 70.5,
+            "speech": 82.3,
+            "sound_music": 79.3,
+            "speech_music": 78.5,
+            "speech_sound": 82.4,
+            "sound_music_speech": 85.7,
+            "spatial": 88.2,
+            "voice": 68.4,
+            "multi_audio": 79.8,
+            "open_ended": 77.3,
+            "if": 100,
+            "average": 77.9
+          },
+          "baseline": "human"
+        },
+        {
+          "id": "random-choice",
+          "name": "Random Choice",
+          "access": null,
+          "values": {
+            "sound": 28.3,
+            "music": 26.1,
+            "speech": 29.4,
+            "sound_music": 24.2,
+            "speech_music": 25.2,
+            "speech_sound": 30.5,
+            "sound_music_speech": 14.8,
+            "spatial": 21.2,
+            "voice": 29.3,
+            "multi_audio": 25.2,
+            "open_ended": null,
+            "if": null,
+            "average": 23.4
+          },
+          "baseline": "random"
+        }
+      ],
+      "sortKey": "average"
+    }
+  ],
+  "asOf": "2026-12-10",
+  "syncedAt": "2026-12-10T07:08:18.570Z"
+}

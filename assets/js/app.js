@@ -4,10 +4,9 @@
  * Data contract lives in scripts/sync.mjs (benchmarks) and scripts/enrich-models.mjs (registry).
  */
 const SITE_REPO = "https://github.com/"; /* replace with your repo, or serve from *.github.io for auto-detect */
-const BENCH_ORDER = ["daily-omni", "timelens", "mmau", "embspatial"];
-
 const state = {
   manifest: null,
+  order: [],          /* benchmark ids in upstream index order */
   benches: {},        /* id -> benchmark payload */
   models: {},         /* slug -> registry entry */
   active: "daily-omni",
@@ -62,7 +61,7 @@ function orgMark(org) {
 function accessTag(access) {
   if (access === "open") return '<span class="tag tag--open">开源</span>';
   if (access === "closed") return '<span class="tag tag--closed">闭源</span>';
-  return '<span class="tag tag--base">基线</span>';
+  return "";
 }
 
 function pillRow(links, compact) {
@@ -103,6 +102,10 @@ async function loadData() {
     manifest.benchmarks.map(function (b) { return getJson(b.file); })
   );
   state.manifest = manifest;
+  state.order = manifest.benchmarks
+    .slice()
+    .sort(function (a, b) { return (a.index || 0) - (b.index || 0); })
+    .map(function (b) { return b.id; });
   state.models = registry.models || {};
   payloads.forEach(function (p) { state.benches[p.id] = p; });
 }
@@ -207,6 +210,8 @@ function repoUrl() {
   return SITE_REPO;
 }
 
+const ZH_NUM = { 4: "四", 5: "五", 6: "六", 7: "七", 8: "八", 9: "九", 10: "十", 11: "十一", 12: "十二" };
+
 function renderHero() {
   const modelList = Object.keys(state.models).filter(function (k) { return !state.models[k].skip; });
   let rows = 0;
@@ -218,6 +223,17 @@ function renderHero() {
   modelList.forEach(function (k) {
     links += Object.keys(state.models[k].links || {}).length;
   });
+
+  const names = state.manifest.benchmarks.map(function (b) { return b.name; });
+  const lede = document.getElementById("hero-lede");
+  if (lede) {
+    const shown = names.slice(0, 4).join("、");
+    lede.innerHTML =
+      "把 " + esc(shown) + (names.length > 4 ? " 等 " + names.length + " 个" : " " + names.length + " 个") +
+      "公开榜单收进同一块屏幕，并从官方上游定期同步。每个模型都附上权重、代码与数据集入口。";
+  }
+  const overviewTitle = document.getElementById("overview-title");
+  if (overviewTitle) overviewTitle.textContent = (ZH_NUM[state.order.length] || state.order.length) + " 个方向，一张总览";
 
   const stats = [
     ["榜单", state.manifest.benchmarks.length, ""],
@@ -240,7 +256,7 @@ function renderHero() {
       const score = top.values[view.primary];
       return (
         '<div class="ticker__item">' +
-        '<p class="ticker__bench">' + esc(b.id) + "</p>" +
+        '<p class="ticker__bench">' + esc(b.name) + "</p>" +
         '<p class="ticker__model">' + esc(top.name) + "</p>" +
         '<p class="ticker__score">' + fmt(score, bench.views[0].digits) + " <span style=\"opacity:.5\">" + (view.primary === "avg" || view.primary === "avg_test" ? "Avg" : "Acc") + "</span></p>" +
         "</div>"
@@ -255,7 +271,9 @@ function renderOverview() {
     .map(function (b, idx) {
       const bench = state.benches[b.id];
       const view = bench.views[0];
-      const list = visibleRows(bench, { id: "overview", primary: view.primary, rows: view.rows }).ranked;
+      const list = view.rows
+        .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
+        .sort(function (a, b) { return b.values[view.primary] - a.values[view.primary]; });
       const max = columnMax(view.rows, view.primary) || 1;
       const top3 = list.slice(0, 3);
       const bars = top3
@@ -277,7 +295,7 @@ function renderOverview() {
         '<div><h3 class="ov-card__title">' + esc(b.name) + '</h3><p class="ov-card__tagline">' + esc(b.tagline) + "</p></div>" +
         '<div class="ov-card__top1"><b>' + (list[0] ? fmt(list[0].values[view.primary], view.digits) : "—") + "</b><span>" + esc(list[0] ? list[0].name : "") + "</span></div>" +
         '<div class="ov-mini">' + bars + "</div>" +
-        '<div class="ov-card__foot"><span>' + visibleRows(bench, { id: "o", primary: view.primary, rows: view.rows }).ranked.length + " 条成绩</span>" +
+        '<div class="ov-card__foot"><span>' + view.rows.filter(function (r) { return !r.baseline; }).length + " 条成绩</span>" +
         '<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></div>' +
         "</a>"
       );
@@ -401,7 +419,9 @@ function renderPanel() {
   const body = rows
     .map(function (r, i) {
       const model = state.models[r.id] || {};
-      const org = model.org || "—";
+      const extra = r.extra || {};
+      const org = extra.affiliation || model.org || "—";
+      const params = extra.params || model.params || null;
       const access = rowAccess(r);
       const expanded = state.expanded.has(bench.id + ":" + view.id + ":" + r.id);
       const multi = (model.benchmarks || []).length > 1;
@@ -432,7 +452,7 @@ function renderPanel() {
         '<td class="lt__model"><span class="cell"><span class="org-mark">' + orgMark(org) + "</span>" +
         '<span style="min-width:0"><span class="lt__name">' + esc(r.name) +
         (multi ? '<span class="mini">×' + (model.benchmarks || []).length + "</span>" : "") +
-        '</span><span class="lt__sub">' + esc(org) + (model.params ? " · " + esc(model.params) : "") + "</span></span></span></td>" +
+        '</span><span class="lt__sub">' + esc(org) + (params ? " · " + esc(params) : "") + (extra.modality ? " · " + esc(extra.modality) : "") + "</span></span></span></td>" +
         tds +
         '<td><button class="row-toggle" type="button" data-row-toggle="' + esc(r.id) + '" aria-expanded="' + expanded + '" aria-label="展开 ' + esc(r.name) + ' 的详情"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button></td>' +
         "</tr>";
@@ -460,6 +480,20 @@ function renderPanel() {
         })
         .join("");
 
+      const EXTRA_LABELS = {
+        affiliation: "机构", params: "参数量", modality: "输入模态", kind: "模型类型",
+        date: "发布日期", frames: "帧数", audio: "音频输入",
+      };
+      const extraRows = Object.keys(extra)
+        .filter(function (k) { return k !== "upstreamLink" && extra[k] !== null && extra[k] !== undefined; })
+        .map(function (k) {
+          let value = extra[k];
+          if (k === "audio") value = value === false ? "未使用音轨" : "使用音轨";
+          const label = EXTRA_LABELS[k] || k;
+          return '<div class="metric"><span class="metric__k">' + esc(label) + '</span><span class="metric__v">' + esc(value) + "</span></div>";
+        })
+        .join("");
+
       const detail =
         '<tr class="detail' + (expanded ? "" : "") + '"><td colspan="' + (cols.length + 3) + '">' +
         '<div class="detail__grid"><div>' +
@@ -473,6 +507,7 @@ function renderPanel() {
         "</div></div>" +
         (otherBenches ? '<div><p class="detail__label">其他榜单</p><div class="detail__bench">' + otherBenches + "</div></div>" : "") +
         '<div><p class="detail__label">官方榜位</p><p class="detail__note">#' + (r.rank || "—") + " · 主指标 " + esc(primaryCol ? primaryCol.label : primary) + "</p></div>" +
+        (extraRows ? '<div><p class="detail__label">榜单标注</p><div class="metrics">' + extraRows + "</div></div>" : "") +
         "</div></div></td></tr>";
 
       return mainRow + detail;
@@ -519,13 +554,42 @@ function renderPanel() {
 
 /* ----------------------------------------------------------------- models -- */
 /**
+ * The four upstream leaderboards disagree on how to spell the same model
+ * ("Qwen2.5-Omni" vs "qwen2-5-omni-7b-instruct"). These pairs are the same
+ * weights, so the library collapses them into one card; the leaderboard tables
+ * keep their own spellings.
+ */
+const MERGE_INTO = {
+  "qwen-2-5-omni": "qwen2-5-omni-7b-instruct",
+  "qwen2-5-omni": "qwen2-5-omni-7b-instruct",
+  "qwen2-5-omni-7b": "qwen2-5-omni-7b-instruct",
+  "qwen2-5-omni-3b": "qwen2-5-omni-3b-instruct",
+  "qwen2-5-vl-7b": "qwen2-5-vl-7b-instruct",
+  "qwen2-audio": "qwen2-audio-instruct",
+  "qwen2-vl": "qwen2-vl-chat",
+  "qwen3-vl-8b": "qwen3-vl-8b-instruct",
+  "qwen3-omni": "qwen3-omni-30b-a3b-instruct",
+  "minicpm-o": "minicpm-o-2-6",
+  "videollama-2": "videollama2-7b",
+  "videollama2": "videollama2-7b",
+  "kimi-audio": "kimi-audio-7b-instruct",
+  "vita": "vita-1-5",
+  "unified-io-2-l": "unifiedio2-large",
+  "unified-io-2-xl": "unifiedio2-xlarge",
+  "unified-io-2-xxl": "unifiedio2-xxlarge",
+  "unifiedio2-large": "unified-io-2-l",
+  "unifiedio2-xlarge": "unified-io-2-xl",
+  "unifiedio2-xxlarge": "unified-io-2-xxl",
+};
+
+/**
  * Which benchmarks a model appears on. The primary table wins; a model that only
  * shows up in one of Daily-Omni's modality-ablation tables still gets a card, with
  * the view name surfaced in the chip tooltip.
  */
 function modelBenchStats(slug) {
   const out = [];
-  BENCH_ORDER.forEach(function (id) {
+  state.order.forEach(function (id) {
     const bench = state.benches[id];
     if (!bench) return;
     let hit = null;
@@ -553,34 +617,85 @@ function modelBenchStats(slug) {
   return out;
 }
 
+function modelGroupKey(slug) {
+  const target = MERGE_INTO[slug];
+  if (target && state.models[target]) return target;
+  return slug;
+}
+
+function buildModelGroups() {
+  const groups = new Map();
+  Object.keys(state.models).forEach(function (slug) {
+    const model = state.models[slug];
+    if (model.skip) return;
+    const benches = modelBenchStats(slug);
+    if (!benches.length) return;
+    const key = modelGroupKey(slug);
+    let group = groups.get(key);
+    if (!group) {
+      group = { key: key, slugs: [], benches: [], links: {}, model: null };
+      groups.set(key, group);
+    }
+    group.slugs.push(slug);
+    group.benches = group.benches.concat(benches);
+  });
+
+  const list = [];
+  groups.forEach(function (group) {
+    const primary = state.models[group.key] || state.models[group.slugs[0]];
+    const links = {};
+    [group.key].concat(group.slugs).forEach(function (slug) {
+      const l = (state.models[slug] || {}).links || {};
+      Object.keys(l).forEach(function (k) { if (!links[k]) links[k] = l[k]; });
+    });
+    /* keep one entry per benchmark; prefer the primary table's score */
+    const byBench = new Map();
+    group.benches.forEach(function (b) {
+      const prev = byBench.get(b.id);
+      if (!prev || (b.viewLabel === null && prev.viewLabel !== null)) byBench.set(b.id, b);
+    });
+    list.push({
+      key: group.key,
+      model: primary,
+      slugs: group.slugs,
+      count: group.slugs.length,
+      links: links,
+      benches: Array.from(byBench.values()),
+    });
+  });
+  return list;
+}
+
 function renderModels() {
   const q = state.modelQuery.trim().toLowerCase();
-  const entries = Object.keys(state.models)
-    .map(function (slug) {
-      const m = state.models[slug];
-      const benches = modelBenchStats(slug);
-      return { slug: slug, m: m, benches: benches };
-    })
-    .filter(function (e) { return !e.m.skip && e.benches.length > 0; })
-    .filter(function (e) {
-      if (state.modelAccess !== "all" && e.m.access !== state.modelAccess) return false;
+  const groups = buildModelGroups()
+    .filter(function (g) {
+      if (state.modelAccess !== "all") {
+        const access = g.model.access || g.slugs.map(function (s) { return (state.models[s] || {}).access; }).filter(Boolean)[0];
+        if (access !== state.modelAccess) return false;
+      }
       if (!q) return true;
-      const hay = (e.m.name + " " + (e.m.org || "") + " " + e.benches.map(function (b) { return b.name; }).join(" ")).toLowerCase();
+      const hay = (
+        g.model.name + " " + (g.model.org || "") + " " +
+        g.slugs.join(" ") + " " +
+        g.benches.map(function (b) { return b.name; }).join(" ")
+      ).toLowerCase();
       return hay.indexOf(q) !== -1;
     })
     .sort(function (a, b) {
       if (b.benches.length !== a.benches.length) return b.benches.length - a.benches.length;
-      return a.m.name.localeCompare(b.m.name);
+      return a.model.name.localeCompare(b.model.name);
     });
 
-  document.getElementById("model-count").textContent = "显示 " + entries.length + " 个模型";
+  document.getElementById("model-count").textContent = "显示 " + groups.length + " 个模型";
   const grid = document.getElementById("models-grid");
-  document.getElementById("models-empty").hidden = entries.length > 0;
+  document.getElementById("models-empty").hidden = groups.length > 0;
 
-  grid.innerHTML = entries
-    .map(function (e) {
-      const m = e.m;
-      const chips = e.benches
+  grid.innerHTML = groups
+    .map(function (g) {
+      const m = g.model;
+      const access = m.access || g.slugs.map(function (s) { return (state.models[s] || {}).access; }).filter(Boolean)[0];
+      const chips = g.benches
         .map(function (b) {
           return (
             '<a class="bench-chip" href="#leaderboards" data-bench="' + esc(b.id) + '" data-bench-view="' + esc(b.viewId) + '" title="' + esc(b.name) + (b.viewLabel ? "（" + esc(b.viewLabel) + "）" : "") + " · 第 " + b.rank + ' 名">' +
@@ -588,7 +703,6 @@ function renderModels() {
           );
         })
         .join("");
-      const links = m.links || {};
       const order = ["hf", "modelscope", "github", "paper", "homepage"];
       const icons = {
         hf: ["i-hub", "HuggingFace"],
@@ -599,7 +713,7 @@ function renderModels() {
       };
       const linkHtml = order
         .map(function (key) {
-          const url = links[key];
+          const url = g.links[key];
           const meta = icons[key];
           if (!url) return "";
           return '<a class="link-ico" href="' + esc(url) + '" target="_blank" rel="noreferrer noopener" title="' + meta[1] + '" aria-label="' + esc(m.name) + " " + meta[1] + '"><svg class="ico" aria-hidden="true"><use href="#' + meta[0] + '"></use></svg></a>';
@@ -610,8 +724,9 @@ function renderModels() {
         '<header class="model-card__head">' +
         '<span class="org-mark">' + orgMark(m.org) + "</span>" +
         '<div class="model-card__id"><h3 class="model-card__name">' + esc(m.name) + "</h3>" +
-        '<p class="model-card__meta">' + esc(m.org || "未标注机构") + (m.params ? " · " + esc(m.params) : "") + "</p></div>" +
-        accessTag(m.access) +
+        '<p class="model-card__meta">' + esc(m.org || "未标注机构") + (m.params ? " · " + esc(m.params) : "") +
+        (g.count > 1 ? ' <span class="mini-plural">' + g.count + " 个别名</span>" : "") + "</p></div>" +
+        accessTag(access) +
         "</header>" +
         '<div class="model-card__benches">' + chips + "</div>" +
         '<footer class="model-card__links">' +
@@ -625,6 +740,8 @@ function renderModels() {
 /* ---------------------------------------------------------------- sources -- */
 function renderSources() {
   const rows = state.manifest.benchmarks
+    .slice()
+    .sort(function (a, b) { return (a.index || 0) - (b.index || 0); })
     .map(function (b) {
       const bench = state.benches[b.id];
       const src = (bench.sources || []).filter(function (s) { return s.type === "leaderboard" || s.type === "homepage"; })[0] || bench.sources[0];
@@ -809,7 +926,8 @@ async function init() {
   }
 
   const fromHash = readHash();
-  state.active = fromHash ? fromHash.bench : BENCH_ORDER.filter(function (id) { return state.benches[id]; })[0];
+  const firstBench = state.order.filter(function (id) { return state.benches[id]; })[0];
+  state.active = fromHash ? fromHash.bench : firstBench;
   state.view = fromHash ? fromHash.view : state.benches[state.active].views[0].id;
 
   renderNav();

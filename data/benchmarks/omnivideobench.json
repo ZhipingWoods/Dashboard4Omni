@@ -1,0 +1,443 @@
+{
+  "id": "omnivideobench",
+  "index": 8,
+  "name": "OmniVideoBench",
+  "nameZh": "长视频音视频理解",
+  "domain": "Audio-Visual Long-Video Understanding",
+  "tagline": "把「看画面」和「听声音」同时推到长视频上",
+  "description": "OmniVideoBench 由东南大学等机构提出，专门衡量全模态模型在音视频同时输入时的视频理解能力。题目按视频时长划分为 0–1 分钟、1–5 分钟、5–10 分钟与 10–30 分钟四档，用来观察模型随视频变长时的衰减情况。",
+  "sources": [
+    {
+      "type": "homepage",
+      "label": "项目主页",
+      "url": "https://omnivideobench.github.io/omnivideobench_home/"
+    },
+    {
+      "type": "leaderboard",
+      "label": "官方榜单",
+      "url": "https://omnivideobench.github.io/omnivideobench_home/#leaderboard"
+    },
+    {
+      "type": "paper",
+      "label": "arXiv 2510.10689",
+      "url": "https://arxiv.org/abs/2510.10689"
+    }
+  ],
+  "upstream": {
+    "url": "https://omnivideobench.github.io/omnivideobench_home/static/data/leaderboard.json",
+    "adapter": "omnivideobench",
+    "note": "官方页面以 leaderboard.json 提供分数"
+  },
+  "notes": [
+    "「无音频」标记表示该模型在评测时未使用音轨（纯视觉输入），与真正同时使用音视频的模型不可直接比较。",
+    "时长分档用于观察长视频衰减；总分与各档分数的平均值口径略有差异。"
+  ],
+  "primaryMetric": {
+    "key": "overall",
+    "label": "Overall accuracy",
+    "unit": "%"
+  },
+  "views": [
+    {
+      "id": "all",
+      "label": "全部时长",
+      "subtitle": "按视频时长分档",
+      "digits": 2,
+      "primary": "overall",
+      "columns": [
+        {
+          "key": "short",
+          "label": "(0, 1] min",
+          "short": "0–1m",
+          "group": "视频时长"
+        },
+        {
+          "key": "medium",
+          "label": "(1, 5] min",
+          "short": "1–5m",
+          "group": "视频时长"
+        },
+        {
+          "key": "long",
+          "label": "(5, 10] min",
+          "short": "5–10m",
+          "group": "视频时长"
+        },
+        {
+          "key": "ultraLong",
+          "label": "(10, 30] min",
+          "short": "10–30m",
+          "group": "视频时长"
+        },
+        {
+          "key": "overall",
+          "label": "Overall",
+          "short": "Overall",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "gemini-3-pro-preview",
+          "name": "Gemini-3-Pro-Preview",
+          "access": null,
+          "values": {
+            "overall": 61.8,
+            "short": 62.42,
+            "medium": 66.18,
+            "long": 57.02,
+            "ultraLong": 59.76
+          },
+          "extra": {
+            "affiliation": "Google",
+            "upstreamLink": "https://deepmind.google/models/gemini/pro/"
+          },
+          "rank": 1
+        },
+        {
+          "id": "gemini-2-5-pro",
+          "name": "Gemini-2.5-Pro",
+          "access": null,
+          "values": {
+            "overall": 58.9,
+            "short": 57.83,
+            "medium": 64.43,
+            "long": 55.02,
+            "ultraLong": 55.94
+          },
+          "extra": {
+            "affiliation": "Google",
+            "upstreamLink": "https://deepmind.google/models/gemini/pro/"
+          },
+          "rank": 2
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "name": "Gemini-3-Flash-Preview",
+          "access": null,
+          "values": {
+            "overall": 55.1,
+            "short": 58.43,
+            "medium": 55.1,
+            "long": 55.9,
+            "ultraLong": 52.29
+          },
+          "extra": {
+            "affiliation": "Google",
+            "upstreamLink": "https://deepmind.google/models/gemini/flash/"
+          },
+          "rank": 3
+        },
+        {
+          "id": "gemini-2-5-flash",
+          "name": "Gemini-2.5-Flash",
+          "access": null,
+          "values": {
+            "overall": 52.4,
+            "short": 55.42,
+            "medium": 55.1,
+            "long": 47.37,
+            "ultraLong": 52.11
+          },
+          "extra": {
+            "affiliation": "Google",
+            "upstreamLink": "https://deepmind.google/models/gemini/flash/"
+          },
+          "rank": 4
+        },
+        {
+          "id": "gemini-2-0-flash",
+          "name": "Gemini-2.0-Flash",
+          "access": null,
+          "values": {
+            "overall": 41.5,
+            "short": 49.4,
+            "medium": 43.15,
+            "long": 41.05,
+            "ultraLong": 34.87
+          },
+          "extra": {
+            "affiliation": "Google",
+            "upstreamLink": "https://github.com/Gemini-2-0-Flash/"
+          },
+          "rank": 5
+        },
+        {
+          "id": "qwen3-omni",
+          "name": "Qwen3-Omni",
+          "access": null,
+          "values": {
+            "overall": 38.4,
+            "short": 45.78,
+            "medium": 37.03,
+            "long": 38.86,
+            "ultraLong": 35.11
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "30B",
+            "frames": "256",
+            "upstreamLink": "https://qwen3omni.org/"
+          },
+          "rank": 6
+        },
+        {
+          "id": "omnivinci",
+          "name": "OmniVinci",
+          "access": null,
+          "values": {
+            "overall": 32.1,
+            "short": 38.55,
+            "medium": 34.11,
+            "long": 30.13,
+            "ultraLong": 27.1
+          },
+          "extra": {
+            "affiliation": "NVIDIA",
+            "params": "7B",
+            "frames": "256",
+            "upstreamLink": "https://github.com/NVlabs/OmniVinci"
+          },
+          "rank": 7
+        },
+        {
+          "id": "qwen2-5-vl",
+          "name": "Qwen2.5-VL",
+          "access": null,
+          "values": {
+            "overall": 31.8,
+            "short": 38.55,
+            "medium": 31.2,
+            "long": 29.26,
+            "ultraLong": 30.53
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "32B",
+            "frames": "120",
+            "audio": false,
+            "upstreamLink": "https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct"
+          },
+          "rank": 8
+        },
+        {
+          "id": "gemini-2-0-flash",
+          "name": "Gemini-2.0-Flash",
+          "access": null,
+          "values": {
+            "overall": 31.3,
+            "short": 33.73,
+            "medium": 35.86,
+            "long": 32.75,
+            "ultraLong": 22.48
+          },
+          "extra": {
+            "affiliation": "Google",
+            "frames": "120",
+            "audio": false,
+            "upstreamLink": "https://github.com/Gemini-2-0-Flash/"
+          },
+          "rank": 9
+        },
+        {
+          "id": "baichuan-omni-1-5",
+          "name": "Baichuan-Omni-1.5",
+          "access": null,
+          "values": {
+            "overall": 30.7,
+            "short": 28.92,
+            "medium": 31.78,
+            "long": 28.38,
+            "ultraLong": 32.44
+          },
+          "extra": {
+            "affiliation": "Baichuan",
+            "params": "7B",
+            "frames": "120",
+            "upstreamLink": "https://github.com/westlake-baichuan-mllm/bc-omni"
+          },
+          "rank": 10
+        },
+        {
+          "id": "humanomniv2",
+          "name": "HumanOmniV2",
+          "access": null,
+          "values": {
+            "overall": 30.5,
+            "short": 36.57,
+            "medium": 29.36,
+            "long": 29.6,
+            "ultraLong": 29.25
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "frames": "120",
+            "upstreamLink": "https://github.com/HumanMLLM/HumanOmniV2"
+          },
+          "rank": 11
+        },
+        {
+          "id": "vita-1-5",
+          "name": "VITA-1.5",
+          "access": null,
+          "values": {
+            "overall": 30.5,
+            "short": 31.33,
+            "medium": 27.41,
+            "long": 30.57,
+            "ultraLong": 33.97
+          },
+          "extra": {
+            "affiliation": "NJU",
+            "params": "7B",
+            "frames": "16",
+            "upstreamLink": "https://github.com/VITA-MLLM/VITA"
+          },
+          "rank": 12
+        },
+        {
+          "id": "qwen2-5-vl",
+          "name": "Qwen2.5-VL",
+          "access": null,
+          "values": {
+            "overall": 29.8,
+            "short": 25.9,
+            "medium": 30.03,
+            "long": 31.88,
+            "ultraLong": 30.15
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "frames": "120",
+            "audio": false,
+            "upstreamLink": "https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct"
+          },
+          "rank": 13
+        },
+        {
+          "id": "minicpm-o",
+          "name": "MiniCPM-o",
+          "access": null,
+          "values": {
+            "overall": 29.7,
+            "short": 31.43,
+            "medium": 28.49,
+            "long": 34.53,
+            "ultraLong": 26.15
+          },
+          "extra": {
+            "affiliation": "OpenBMB",
+            "params": "7B",
+            "frames": "120",
+            "upstreamLink": "https://github.com/shaneholloman/minicpm-o?tab=readme-ov-file"
+          },
+          "rank": 14
+        },
+        {
+          "id": "qwen2-5-vl",
+          "name": "Qwen2.5-VL",
+          "access": null,
+          "values": {
+            "overall": 29.5,
+            "short": 33.13,
+            "medium": 30.03,
+            "long": 31.88,
+            "ultraLong": 24.43
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "72B",
+            "frames": "120",
+            "audio": false,
+            "upstreamLink": "https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct"
+          },
+          "rank": 15
+        },
+        {
+          "id": "qwen2-5-omni",
+          "name": "Qwen2.5-Omni",
+          "access": null,
+          "values": {
+            "overall": 29.3,
+            "short": 41.57,
+            "medium": 27.41,
+            "long": 25.33,
+            "ultraLong": 26.72
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "frames": "120",
+            "upstreamLink": "https://github.com/QwenLM/Qwen2.5-Omni"
+          },
+          "rank": 16
+        },
+        {
+          "id": "videollama2",
+          "name": "VideoLLaMA2",
+          "access": null,
+          "values": {
+            "overall": 29.2,
+            "short": 32,
+            "medium": 28.2,
+            "long": 29.6,
+            "ultraLong": 28.29
+          },
+          "extra": {
+            "affiliation": "DAMO-NLP-SG",
+            "params": "7B",
+            "frames": "30",
+            "upstreamLink": "https://huggingface.co/DAMO-NLP-SG/VideoLLaMA2-7B"
+          },
+          "rank": 17
+        },
+        {
+          "id": "deepseek-v3-1",
+          "name": "DeepSeek-V3.1",
+          "access": null,
+          "values": {
+            "overall": 27.6,
+            "short": 30.91,
+            "medium": 27.57,
+            "long": 25,
+            "ultraLong": 26.44
+          },
+          "extra": {
+            "affiliation": "DeepSeek",
+            "params": "671B",
+            "frames": "_",
+            "audio": false,
+            "upstreamLink": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1"
+          },
+          "rank": 18
+        },
+        {
+          "id": "qwen2-5-omni",
+          "name": "Qwen2.5-Omni",
+          "access": null,
+          "values": {
+            "overall": 26.4,
+            "short": 28.31,
+            "medium": 27.11,
+            "long": 24.45,
+            "ultraLong": 25.95
+          },
+          "extra": {
+            "affiliation": "Alibaba",
+            "params": "7B",
+            "frames": "120",
+            "audio": false,
+            "upstreamLink": "https://github.com/QwenLM/Qwen2.5-Omni"
+          },
+          "rank": 19
+        }
+      ],
+      "sortKey": "overall"
+    }
+  ],
+  "asOf": "2026-12-10",
+  "syncedAt": "2026-12-10T07:08:18.570Z"
+}

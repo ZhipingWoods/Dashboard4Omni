@@ -30,6 +30,15 @@ const BLOCKED_OWNERS = new Set([
   "ldm-3d", "openvino", "onnx-community", "webml", "xenova", "reka", "huggingartists",
 ]);
 
+/** Name-prefix fallbacks so closed API families always get a sane org/homepage. */
+const PREFIX_RULES = [
+  { test: /^Gemini/i, org: "Google DeepMind", homepage: "https://deepmind.google/models/gemini/" },
+  { test: /^Claude/i, org: "Anthropic", homepage: "https://www.anthropic.com/claude" },
+  { test: /^Doubao/i, org: "ByteDance", homepage: "https://www.volcengine.com/product/doubao" },
+  { test: /^Reka/i, org: "Reka AI", homepage: "https://www.reka.ai/" },
+  { test: /^Qwen.*(Plus|Flash|Max)$/i, org: "Qwen", homepage: "https://qwen.ai/" },
+];
+
 const args = new Set(process.argv.slice(2));
 const OFFLINE = args.has("--offline");
 
@@ -196,6 +205,24 @@ function extractParams(name) {
 function orgLabel(owner) {
   if (!owner) return null;
   const map = {
+    "openbmb": "OpenBMB",
+    "tsinghua-ee": "Tsinghua University",
+    "VITA-MLLM": "Nanjing University",
+    "Tongyi-ConvAI": "Alibaba Tongyi",
+    "moonshotai": "Moonshot AI",
+    "inclusionAI": "Ant Group",
+    "mispeech": "CMU",
+    "lmms-lab": "LLaVA Team",
+    "llava-hf": "LLaVA Team",
+    "HuggingFaceM4": "HuggingFace",
+    "nyu-visionx": "NYU VisionX",
+    "internlm": "Shanghai AI Lab",
+    "mPLUG": "Alibaba",
+    "LanguageBind": "PKU",
+    "DAMO-NLP-SG": "Alibaba DAMO",
+    "deepseek-community": "DeepSeek",
+    "DeSTA-ntu": "NTU",
+    "OpenGVLab": "OpenGVLab",
     "Qwen": "Qwen",
     "nvidia": "NVIDIA",
     "allenai": "Allen AI",
@@ -264,10 +291,6 @@ async function main() {
     const priorLinks = prev.links ?? {};
     const base = { slug, name: info.name, access: info.access ?? prev.access ?? null, benchmarks: info.benchmarks };
 
-    if (prev.auto === false && priorLinks.hf) {
-      return { ...base, ...prev, benchmarks: info.benchmarks };
-    }
-
     const o = overrides[slug] ?? {};
 
     if (o.skip) {
@@ -312,18 +335,19 @@ async function main() {
 
     // --- merge curated + overrides --------------------------------------
     const c = curated[slug] ?? {};
+    const rule = PREFIX_RULES.find(function (r) { return r.test.test(info.name); }) || null;
     const links = {
       hf: hfRepo ? `https://huggingface.co/${hfRepo}` : null,
       modelscope: msRepo ? `https://modelscope.cn/models/${msRepo}` : null,
       github: o.github ?? c.github ?? null,
-      homepage: o.homepage ?? c.homepage ?? null,
+      homepage: o.homepage ?? c.homepage ?? (rule ? rule.homepage : null),
       paper: o.paper ?? c.paper ?? null,
     };
     for (const k of Object.keys(links)) if (!links[k]) delete links[k];
 
     return {
       ...base,
-      org: o.org ?? c.org ?? orgLabel(hfRepo ? hfRepo.split("/")[0] : null),
+      org: o.org ?? c.org ?? (rule ? rule.org : null) ?? orgLabel(hfRepo ? hfRepo.split("/")[0] : null),
       params: o.params ?? prev.params ?? extractParams(info.name) ?? null,
       links,
       hf: hfRepo ? { repo: hfRepo, downloads: hfMeta?.downloads ?? null } : null,

@@ -1,0 +1,1585 @@
+{
+  "id": "omnibench",
+  "index": 6,
+  "name": "OmniBench",
+  "nameZh": "三模态理解",
+  "domain": "Tri-modal (Image + Audio + Text) Understanding",
+  "tagline": "图像、音频、文本三种模态的联合理解",
+  "description": "OmniBench 由 m-a-p 与中山大学等机构提出，专门评测模型「同时看图和听声音」的能力。同一批题目在四种输入条件下各跑一遍：图像+音频、文本+图像、文本+音频、文本+图像+音频，因此可以直接读出「加回一种模态到底涨了多少」。",
+  "sources": [
+    {
+      "type": "homepage",
+      "label": "项目主页",
+      "url": "https://m-a-p.ai/OmniBench/"
+    },
+    {
+      "type": "leaderboard",
+      "label": "官方榜单",
+      "url": "https://m-a-p.ai/OmniBench/#leaderboard"
+    },
+    {
+      "type": "paper",
+      "label": "arXiv 2409.15272",
+      "url": "https://arxiv.org/abs/2409.15272"
+    },
+    {
+      "type": "dataset",
+      "label": "HuggingFace Dataset",
+      "url": "https://huggingface.co/datasets/m-a-p/OmniBench"
+    }
+  ],
+  "upstream": {
+    "url": "https://m-a-p.ai/OmniBench/leaderboard_data.json",
+    "adapter": "omnibench",
+    "note": "官方榜单以 JSON 提供（含四种模态条件的分项成绩）"
+  },
+  "notes": [
+    "各条件的上报并不完整：只有部分模型同时给出四种条件的成绩，缺失项显示为「—」。",
+    "OLM = Omni-Language Model（原生支持音频），VLM/ALM 组合 = 视觉模型 + 音频模型拼接，接入方式不同。"
+  ],
+  "primaryMetric": {
+    "key": "overall",
+    "label": "Overall accuracy (image + audio)",
+    "unit": "%"
+  },
+  "views": [
+    {
+      "id": "conditions",
+      "label": "模态条件对比",
+      "subtitle": "四种输入条件下的总成绩",
+      "digits": 2,
+      "primary": "full",
+      "columns": [
+        {
+          "key": "full",
+          "label": "图像 + 音频（全模态）",
+          "short": "全模态",
+          "group": "输入模态",
+          "primary": true
+        },
+        {
+          "key": "textual-image",
+          "label": "文本 + 图像",
+          "short": "文本+图像",
+          "group": "输入模态",
+          "primary": false
+        },
+        {
+          "key": "textual-audio",
+          "label": "文本 + 音频",
+          "short": "文本+音频",
+          "group": "输入模态",
+          "primary": false
+        },
+        {
+          "key": "textual-full",
+          "label": "文本 + 图像 + 音频",
+          "short": "文本+全模态",
+          "group": "输入模态",
+          "primary": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "qwen2-5-omni",
+          "name": "Qwen2.5-Omni",
+          "access": "open",
+          "values": {
+            "full": 56.13,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": 55.25,
+            "sound-event": 60,
+            "music": 52.83,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 56.13
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-03-27",
+            "upstreamLink": "https://github.com/QwenLM/Qwen2.5-Omni"
+          },
+          "rank": 1
+        },
+        {
+          "id": "gemini-1-5-pro",
+          "name": "Gemini-1.5-Pro",
+          "access": "closed",
+          "values": {
+            "full": 42.91,
+            "textual-image": 38.62,
+            "textual-audio": 44.4,
+            "textual-full": 42.03,
+            "speech": 42.67,
+            "sound-event": null,
+            "music": 46.23,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 42.91
+          },
+          "extra": {
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 2
+        },
+        {
+          "id": "baichuan-omni-1-5",
+          "name": "Baichuan-Omni-1.5",
+          "access": "open",
+          "values": {
+            "full": 42.9,
+            "textual-image": 37.7,
+            "textual-audio": 47.9,
+            "textual-full": 46.9,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 42.9
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 3
+        },
+        {
+          "id": "minicpm-o-2-6",
+          "name": "MiniCPM-o 2.6",
+          "access": "open",
+          "values": {
+            "full": 40.5,
+            "textual-image": 30.8,
+            "textual-audio": 53.2,
+            "textual-full": 46.3,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 40.5
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 4
+        },
+        {
+          "id": "unifiedio2-xlarge",
+          "name": "UnifiedIO2-xlarge",
+          "access": "open",
+          "values": {
+            "full": 38,
+            "textual-image": 32.22,
+            "textual-audio": 43.17,
+            "textual-full": 33.8,
+            "speech": 39.56,
+            "sound-event": null,
+            "music": 29.25,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 38
+          },
+          "extra": {
+            "params": "3.2B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 5
+        },
+        {
+          "id": "openomni",
+          "name": "OpenOmni",
+          "access": "open",
+          "values": {
+            "full": 37.4,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": 36.65,
+            "story-description": 45.65,
+            "plot-inference": 32.91,
+            "object-identification-and-description": 44.08,
+            "contextual-and-environmental-questions": 48.23,
+            "identity-and-relationship": 34.38,
+            "text-and-symbols": 24,
+            "count-and-quantity": 33.33,
+            "overall": 37.4
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-08",
+            "upstreamLink": "https://arxiv.org/abs/2501.04561"
+          },
+          "rank": 6
+        },
+        {
+          "id": "video-salmonn",
+          "name": "video-Salmonn",
+          "access": "open",
+          "values": {
+            "full": 35.64,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": 34.11,
+            "sound-event": null,
+            "music": 56.6,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 35.64
+          },
+          "extra": {
+            "params": "13B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 7
+        },
+        {
+          "id": "unifiedio2-xxlarge",
+          "name": "UnifiedIO2-xxlarge",
+          "access": "open",
+          "values": {
+            "full": 33.98,
+            "textual-image": 32.05,
+            "textual-audio": 40.81,
+            "textual-full": 34.15,
+            "speech": 34.24,
+            "sound-event": null,
+            "music": 24.53,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 33.98
+          },
+          "extra": {
+            "params": "6.8B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 8
+        },
+        {
+          "id": "vita-1-5",
+          "name": "VITA-1.5",
+          "access": "open",
+          "values": {
+            "full": 33.4,
+            "textual-image": 29.6,
+            "textual-audio": 48.5,
+            "textual-full": 47.2,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 33.4
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 9
+        },
+        {
+          "id": "vita",
+          "name": "VITA",
+          "access": "open",
+          "values": {
+            "full": 33.1,
+            "textual-image": 31.79,
+            "textual-audio": 42.03,
+            "textual-full": 44.22,
+            "speech": 31.52,
+            "sound-event": 32.45,
+            "music": 46.23,
+            "action-and-activity": 35.86,
+            "story-description": 33.04,
+            "plot-inference": 29.54,
+            "object-identification-and-description": 33.65,
+            "contextual-and-environmental-questions": 41.84,
+            "identity-and-relationship": 21.88,
+            "text-and-symbols": 16,
+            "count-and-quantity": 6.67,
+            "overall": 33.1
+          },
+          "extra": {
+            "params": "8x7B",
+            "kind": "Omni-Language Model",
+            "date": "2024-10-14",
+            "upstreamLink": "https://huggingface.co/multimodal-art-projection/VITA"
+          },
+          "rank": 10
+        },
+        {
+          "id": "baichuan-omni",
+          "name": "Baichuan-Omni",
+          "access": "closed",
+          "values": {
+            "full": 32.2,
+            "textual-image": 26.5,
+            "textual-audio": 42.6,
+            "textual-full": 44.2,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 32.2
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 11
+        },
+        {
+          "id": "reka-core-20240501",
+          "name": "Reka-core-20240501",
+          "access": "closed",
+          "values": {
+            "full": 30.39,
+            "textual-image": 29.42,
+            "textual-audio": 46.58,
+            "textual-full": 42.23,
+            "speech": 31.89,
+            "sound-event": null,
+            "music": 33.02,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 30.39
+          },
+          "extra": {
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 12
+        },
+        {
+          "id": "unifiedio2-large",
+          "name": "UnifiedIO2-large",
+          "access": "open",
+          "values": {
+            "full": 27.06,
+            "textual-image": 29.16,
+            "textual-audio": 34.33,
+            "textual-full": 30.74,
+            "speech": 25.94,
+            "sound-event": null,
+            "music": 30.19,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 27.06
+          },
+          "extra": {
+            "params": "1.1B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 13
+        },
+        {
+          "id": "anygpt",
+          "name": "AnyGPT",
+          "access": "open",
+          "values": {
+            "full": 18.04,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": 17.77,
+            "sound-event": null,
+            "music": 13.21,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 18.04
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 14
+        },
+        {
+          "id": "cambrian",
+          "name": "Cambrian",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 42.12,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "8B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "cambrian",
+          "name": "Cambrian",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": 43.08,
+            "textual-audio": 45.01,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "13B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "cambrian",
+          "name": "Cambrian",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 46.76,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "34B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "claude-3-5-sonnet",
+          "name": "Claude-3.5-Sonnet",
+          "access": "closed",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 59.37,
+            "textual-full": 56.83,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "deepseek-vl-chat",
+          "name": "Deepseek-VL-Chat",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 39.67,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "gpt-4v-0409",
+          "name": "GPT-4V-0409",
+          "access": "closed",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 33.36,
+            "textual-full": 29.95,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "gpt-4v-preview",
+          "name": "GPT-4V-Preview",
+          "access": "closed",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 38.18,
+            "textual-full": 33.27,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "gpt4-o-0806",
+          "name": "GPT4-o (0806)",
+          "access": "closed",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 51.14,
+            "textual-full": 53.77,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "gpt4-o-mini",
+          "name": "GPT4-o-mini",
+          "access": "closed",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 49.04,
+            "textual-full": 51.05,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "idefics2",
+          "name": "Idefics2",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 45.1,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "8B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "internvl-2",
+          "name": "InternVL-2",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 42.29,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "2B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "internvl-2",
+          "name": "InternVL-2",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": 47.55,
+            "textual-audio": 50.79,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "8B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "internvl-2",
+          "name": "InternVL-2",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 51.75,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "26B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "internvl-2",
+          "name": "InternVL-2",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": 47.2,
+            "textual-audio": 54.29,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "40B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "llava-onevision",
+          "name": "LLaVA-OneVision",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 38,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "0.5B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "llava-onevision",
+          "name": "LLaVA-OneVision",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 47.02,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "mantis-idefics2",
+          "name": "Mantis-Idefics2",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 46.15,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "8B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "qwen2-vl-chat",
+          "name": "Qwen2-VL-Chat",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 42.47,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "2B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "qwen2-vl-chat",
+          "name": "Qwen2-VL-Chat",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 48.6,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        },
+        {
+          "id": "xcomposer2-4khd",
+          "name": "XComposer2-4KHD",
+          "access": "open",
+          "values": {
+            "full": null,
+            "textual-image": null,
+            "textual-audio": 43.96,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": null
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "VLM / ALM 组合",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          }
+        }
+      ],
+      "sortKey": "full"
+    },
+    {
+      "id": "tasks",
+      "label": "全模态任务细分",
+      "subtitle": "图像 + 音频条件下的 11 类任务",
+      "digits": 2,
+      "primary": "overall",
+      "columns": [
+        {
+          "key": "speech",
+          "label": "Speech",
+          "short": "Speech",
+          "group": "音频感知"
+        },
+        {
+          "key": "sound-event",
+          "label": "Sound Event",
+          "short": "Sound Event",
+          "group": "音频感知"
+        },
+        {
+          "key": "music",
+          "label": "Music",
+          "short": "Music",
+          "group": "音频感知"
+        },
+        {
+          "key": "action-and-activity",
+          "label": "Action & Activity",
+          "short": "Action & Activity",
+          "group": "视觉理解"
+        },
+        {
+          "key": "story-description",
+          "label": "Story Description",
+          "short": "Story Description",
+          "group": "视觉理解"
+        },
+        {
+          "key": "plot-inference",
+          "label": "Plot Inference",
+          "short": "Plot Inference",
+          "group": "视觉理解"
+        },
+        {
+          "key": "object-identification-and-description",
+          "label": "Object Identification",
+          "short": "Object Identification",
+          "group": "细节感知"
+        },
+        {
+          "key": "contextual-and-environmental-questions",
+          "label": "Contextual & Environmental",
+          "short": "Contextual & Environmental",
+          "group": "细节感知"
+        },
+        {
+          "key": "identity-and-relationship",
+          "label": "Identity & Relationship",
+          "short": "Identity & Relationship",
+          "group": "细节感知"
+        },
+        {
+          "key": "text-and-symbols",
+          "label": "Text & Symbols",
+          "short": "Text & Symbols",
+          "group": "细节感知"
+        },
+        {
+          "key": "count-and-quantity",
+          "label": "Count & Quantity",
+          "short": "Count & Quantity",
+          "group": "细节感知"
+        },
+        {
+          "key": "overall",
+          "label": "Overall",
+          "short": "Overall",
+          "group": "总分",
+          "primary": true
+        }
+      ],
+      "rows": [
+        {
+          "id": "qwen2-5-omni",
+          "name": "Qwen2.5-Omni",
+          "access": "open",
+          "values": {
+            "full": 56.13,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": 55.25,
+            "sound-event": 60,
+            "music": 52.83,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 56.13
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-03-27",
+            "upstreamLink": "https://github.com/QwenLM/Qwen2.5-Omni"
+          },
+          "rank": 1
+        },
+        {
+          "id": "gemini-1-5-pro",
+          "name": "Gemini-1.5-Pro",
+          "access": "closed",
+          "values": {
+            "full": 42.91,
+            "textual-image": 38.62,
+            "textual-audio": 44.4,
+            "textual-full": 42.03,
+            "speech": 42.67,
+            "sound-event": null,
+            "music": 46.23,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 42.91
+          },
+          "extra": {
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 2
+        },
+        {
+          "id": "baichuan-omni-1-5",
+          "name": "Baichuan-Omni-1.5",
+          "access": "open",
+          "values": {
+            "full": 42.9,
+            "textual-image": 37.7,
+            "textual-audio": 47.9,
+            "textual-full": 46.9,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 42.9
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 3
+        },
+        {
+          "id": "minicpm-o-2-6",
+          "name": "MiniCPM-o 2.6",
+          "access": "open",
+          "values": {
+            "full": 40.5,
+            "textual-image": 30.8,
+            "textual-audio": 53.2,
+            "textual-full": 46.3,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 40.5
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 4
+        },
+        {
+          "id": "unifiedio2-xlarge",
+          "name": "UnifiedIO2-xlarge",
+          "access": "open",
+          "values": {
+            "full": 38,
+            "textual-image": 32.22,
+            "textual-audio": 43.17,
+            "textual-full": 33.8,
+            "speech": 39.56,
+            "sound-event": null,
+            "music": 29.25,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 38
+          },
+          "extra": {
+            "params": "3.2B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 5
+        },
+        {
+          "id": "openomni",
+          "name": "OpenOmni",
+          "access": "open",
+          "values": {
+            "full": 37.4,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": 36.65,
+            "story-description": 45.65,
+            "plot-inference": 32.91,
+            "object-identification-and-description": 44.08,
+            "contextual-and-environmental-questions": 48.23,
+            "identity-and-relationship": 34.38,
+            "text-and-symbols": 24,
+            "count-and-quantity": 33.33,
+            "overall": 37.4
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-08",
+            "upstreamLink": "https://arxiv.org/abs/2501.04561"
+          },
+          "rank": 6
+        },
+        {
+          "id": "video-salmonn",
+          "name": "video-Salmonn",
+          "access": "open",
+          "values": {
+            "full": 35.64,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": 34.11,
+            "sound-event": null,
+            "music": 56.6,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 35.64
+          },
+          "extra": {
+            "params": "13B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 7
+        },
+        {
+          "id": "unifiedio2-xxlarge",
+          "name": "UnifiedIO2-xxlarge",
+          "access": "open",
+          "values": {
+            "full": 33.98,
+            "textual-image": 32.05,
+            "textual-audio": 40.81,
+            "textual-full": 34.15,
+            "speech": 34.24,
+            "sound-event": null,
+            "music": 24.53,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 33.98
+          },
+          "extra": {
+            "params": "6.8B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 8
+        },
+        {
+          "id": "vita-1-5",
+          "name": "VITA-1.5",
+          "access": "open",
+          "values": {
+            "full": 33.4,
+            "textual-image": 29.6,
+            "textual-audio": 48.5,
+            "textual-full": 47.2,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 33.4
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 9
+        },
+        {
+          "id": "vita",
+          "name": "VITA",
+          "access": "open",
+          "values": {
+            "full": 33.1,
+            "textual-image": 31.79,
+            "textual-audio": 42.03,
+            "textual-full": 44.22,
+            "speech": 31.52,
+            "sound-event": 32.45,
+            "music": 46.23,
+            "action-and-activity": 35.86,
+            "story-description": 33.04,
+            "plot-inference": 29.54,
+            "object-identification-and-description": 33.65,
+            "contextual-and-environmental-questions": 41.84,
+            "identity-and-relationship": 21.88,
+            "text-and-symbols": 16,
+            "count-and-quantity": 6.67,
+            "overall": 33.1
+          },
+          "extra": {
+            "params": "8x7B",
+            "kind": "Omni-Language Model",
+            "date": "2024-10-14",
+            "upstreamLink": "https://huggingface.co/multimodal-art-projection/VITA"
+          },
+          "rank": 10
+        },
+        {
+          "id": "baichuan-omni",
+          "name": "Baichuan-Omni",
+          "access": "closed",
+          "values": {
+            "full": 32.2,
+            "textual-image": 26.5,
+            "textual-audio": 42.6,
+            "textual-full": 44.2,
+            "speech": null,
+            "sound-event": null,
+            "music": null,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 32.2
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2025-01-26",
+            "upstreamLink": "https://github.com/baichuan-inc/Baichuan-Omni-1.5"
+          },
+          "rank": 11
+        },
+        {
+          "id": "reka-core-20240501",
+          "name": "Reka-core-20240501",
+          "access": "closed",
+          "values": {
+            "full": 30.39,
+            "textual-image": 29.42,
+            "textual-audio": 46.58,
+            "textual-full": 42.23,
+            "speech": 31.89,
+            "sound-event": null,
+            "music": 33.02,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 30.39
+          },
+          "extra": {
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 12
+        },
+        {
+          "id": "unifiedio2-large",
+          "name": "UnifiedIO2-large",
+          "access": "open",
+          "values": {
+            "full": 27.06,
+            "textual-image": 29.16,
+            "textual-audio": 34.33,
+            "textual-full": 30.74,
+            "speech": 25.94,
+            "sound-event": null,
+            "music": 30.19,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 27.06
+          },
+          "extra": {
+            "params": "1.1B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 13
+        },
+        {
+          "id": "anygpt",
+          "name": "AnyGPT",
+          "access": "open",
+          "values": {
+            "full": 18.04,
+            "textual-image": null,
+            "textual-audio": null,
+            "textual-full": null,
+            "speech": 17.77,
+            "sound-event": null,
+            "music": 13.21,
+            "action-and-activity": null,
+            "story-description": null,
+            "plot-inference": null,
+            "object-identification-and-description": null,
+            "contextual-and-environmental-questions": null,
+            "identity-and-relationship": null,
+            "text-and-symbols": null,
+            "count-and-quantity": null,
+            "overall": 18.04
+          },
+          "extra": {
+            "params": "7B",
+            "kind": "Omni-Language Model",
+            "date": "2024-09-22",
+            "upstreamLink": "https://arxiv.org/abs/2409.15272"
+          },
+          "rank": 14
+        }
+      ],
+      "sortKey": "overall"
+    }
+  ],
+  "asOf": "2026-12-10",
+  "syncedAt": "2026-12-10T07:08:18.570Z"
+}

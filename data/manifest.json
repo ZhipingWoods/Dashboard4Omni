@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T05:24:35.797Z",
-  "elapsedMs": 11,
+  "generatedAt": "2026-12-10T07:08:18.570Z",
+  "elapsedMs": 42,
   "benchmarks": [
     {
       "id": "daily-omni",
@@ -188,6 +188,192 @@
         "type": "paper",
         "label": "arXiv 2406.05756",
         "url": "https://arxiv.org/abs/2406.05756"
+      }
+    },
+    {
+      "id": "worldsense",
+      "index": 5,
+      "name": "WorldSense",
+      "nameZh": "真实世界理解",
+      "domain": "Real-world Omni Understanding",
+      "tagline": "真实场景下的音视频世界知识与常识推理",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/worldsense.json",
+      "views": [
+        {
+          "id": "all",
+          "label": "全部领域",
+          "rows": 30
+        }
+      ],
+      "primary": "average",
+      "top": {
+        "id": "doubao-seed-2-0-lite-0428",
+        "name": "Doubao-Seed-2.0-Lite-0428",
+        "access": null,
+        "values": {
+          "tech-science": 69,
+          "culture-politics": 71.2,
+          "daily-life": 64.9,
+          "film-tv": 67.5,
+          "performance": 71.9,
+          "games": 70.4,
+          "sports": 63.5,
+          "music": 65.5,
+          "average": 67.3
+        },
+        "extra": {
+          "affiliation": "ByteDance",
+          "modality": "A+V"
+        },
+        "rank": 1
+      },
+      "source": {
+        "type": "leaderboard",
+        "label": "官方榜单",
+        "url": "https://jaaackhongggg.github.io/WorldSense/#leaderboard"
+      }
+    },
+    {
+      "id": "omnibench",
+      "index": 6,
+      "name": "OmniBench",
+      "nameZh": "三模态理解",
+      "domain": "Tri-modal (Image + Audio + Text) Understanding",
+      "tagline": "图像、音频、文本三种模态的联合理解",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/omnibench.json",
+      "views": [
+        {
+          "id": "conditions",
+          "label": "模态条件对比",
+          "rows": 34
+        },
+        {
+          "id": "tasks",
+          "label": "全模态任务细分",
+          "rows": 14
+        }
+      ],
+      "primary": "full",
+      "top": {
+        "id": "qwen2-5-omni",
+        "name": "Qwen2.5-Omni",
+        "access": "open",
+        "values": {
+          "full": 56.13,
+          "textual-image": null,
+          "textual-audio": null,
+          "textual-full": null,
+          "speech": 55.25,
+          "sound-event": 60,
+          "music": 52.83,
+          "action-and-activity": null,
+          "story-description": null,
+          "plot-inference": null,
+          "object-identification-and-description": null,
+          "contextual-and-environmental-questions": null,
+          "identity-and-relationship": null,
+          "text-and-symbols": null,
+          "count-and-quantity": null,
+          "overall": 56.13
+        },
+        "extra": {
+          "params": "7B",
+          "kind": "Omni-Language Model",
+          "date": "2025-03-27",
+          "upstreamLink": "https://github.com/QwenLM/Qwen2.5-Omni"
+        },
+        "rank": 1
+      },
+      "source": {
+        "type": "leaderboard",
+        "label": "官方榜单",
+        "url": "https://m-a-p.ai/OmniBench/#leaderboard"
+      }
+    },
+    {
+      "id": "mmau-pro",
+      "index": 7,
+      "name": "MMAU-Pro",
+      "nameZh": "音频通用智能",
+      "domain": "Audio General Intelligence",
+      "tagline": "MMAU 的升级版：更难的音频推理与专项能力",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/mmau-pro.json",
+      "views": [
+        {
+          "id": "all",
+          "label": "全部能力",
+          "rows": 34
+        }
+      ],
+      "primary": "average",
+      "top": {
+        "id": "gemini-3-1-pro-preview",
+        "name": "Gemini-3.1 Pro Preview",
+        "access": null,
+        "values": {
+          "sound": 60,
+          "music": 76,
+          "speech": 88.9,
+          "sound_music": 52,
+          "speech_music": 82.6,
+          "speech_sound": 76.1,
+          "sound_music_speech": 71.4,
+          "spatial": 46.8,
+          "voice": 82.1,
+          "multi_audio": 75.3,
+          "open_ended": 68.3,
+          "if": 64.4,
+          "average": 72.2
+        },
+        "rank": 1
+      },
+      "source": {
+        "type": "leaderboard",
+        "label": "官方榜单",
+        "url": "https://sonalkum.github.io/mmau-pro/#leaderboard"
+      }
+    },
+    {
+      "id": "omnivideobench",
+      "index": 8,
+      "name": "OmniVideoBench",
+      "nameZh": "长视频音视频理解",
+      "domain": "Audio-Visual Long-Video Understanding",
+      "tagline": "把「看画面」和「听声音」同时推到长视频上",
+      "asOf": "2026-12-10",
+      "file": "data/benchmarks/omnivideobench.json",
+      "views": [
+        {
+          "id": "all",
+          "label": "全部时长",
+          "rows": 19
+        }
+      ],
+      "primary": "overall",
+      "top": {
+        "id": "gemini-3-pro-preview",
+        "name": "Gemini-3-Pro-Preview",
+        "access": null,
+        "values": {
+          "overall": 61.8,
+          "short": 62.42,
+          "medium": 66.18,
+          "long": 57.02,
+          "ultraLong": 59.76
+        },
+        "extra": {
+          "affiliation": "Google",
+          "upstreamLink": "https://deepmind.google/models/gemini/pro/"
+        },
+        "rank": 1
+      },
+      "source": {
+        "type": "leaderboard",
+        "label": "官方榜单",
+        "url": "https://omnivideobench.github.io/omnivideobench_home/#leaderboard"
       }
     }
   ]

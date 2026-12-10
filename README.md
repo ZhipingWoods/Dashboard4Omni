@@ -1,6 +1,6 @@
 # OmniBoard · 全模态模型评测看板
 
-把 **Daily-Omni、TimeLens-Bench、MMAU、EmbSpatial-Bench** 四个方向的全模态评测榜单收进同一块屏幕：在同一处对比排名、查看分项指标，并直接跳到每个模型的权重、代码与数据集入口。
+把 **8 个全模态评测榜单**收进同一块屏幕：在同一处对比排名、查看分项指标，并直接跳到每个模型的权重、代码与数据集入口。
 
 纯静态站点（零前端依赖、零构建步骤），数据由脚本从官方上游自动同步，每周由 GitHub Actions 提交差异并部署到 GitHub Pages。
 
@@ -16,13 +16,17 @@
 | 02 | **TimeLens-Bench** | 视频时序定位（VTG） | 12 项指标均值 | [项目主页](https://timelens-arc-lab.github.io/) | 读取页面内嵌 `leaderboardData` |
 | 03 | **MMAU** | 音频理解与推理 | Avg / Test (%) | [项目主页](https://mmaubench.github.io/) | 直接读取官方 JSON |
 | 04 | **EmbSpatial-Bench** | 具身空间理解 | Accuracy (%) | [论文 Table 2](https://arxiv.org/abs/2406.05756) | 解析论文 HTML 表格（该基准无在线榜单） |
+| 05 | **WorldSense** | 真实世界音视频理解 | 8 领域平均 (%) | [项目主页](https://jaaackhongggg.github.io/WorldSense/) | 解析官方 Leaderboard 表格 |
+| 06 | **OmniBench** | 图文音三模态理解 | Overall (%) | [项目主页](https://m-a-p.ai/OmniBench/) | 官方 `leaderboard_data.json`（4 种模态条件） |
+| 07 | **MMAU-Pro** | 音频通用智能 | Average (%) | [项目主页](https://sonalkum.github.io/mmau-pro/) | 官方 `results.json` |
+| 08 | **OmniVideoBench** | 长视频音视频理解 | Overall (%) | [项目主页](https://omnivideobench.github.io/omnivideobench_home/) | 官方 `leaderboard.json`（按时长分档） |
 
 每个榜单的**分数、条目、口径全部来自其官方发布**，本项目不产生任何评测数字，只做搬运、归一化与展示。
 
 ## 特性
 
 - **四榜统一视图**：概览卡片 → 榜单表格 → 模型库，三级信息密度。
-- **分榜单多视图**：Daily-Omni 的全模态 / 仅视觉 / 仅音频 / 纯视觉 / 纯音频 / 纯文本六张官方表格可切换查看，便于做模态消融。
+- **分榜单多视图**：Daily-Omni 的 6 张模态消融表、OmniBench 的 4 种输入条件可切换查看，直接读出「加回一种模态涨了多少」。
 - **表格可交互**：按任意指标列排序、按开源/闭源筛选、按名称搜索、点击行展开完整指标。
 - **模型库卡片**：每个模型给出去重后的 HuggingFace / ModelScope / GitHub / arXiv / 官方主页入口，并标注它在哪些榜单上出现过及其名次。
 - **链接可访问性校验**：所有入口在写入前逐个做 HTTP 校验，404 不会被渲染。
@@ -52,7 +56,7 @@ npm run links:verify     # 校验所有出站链接，--fix 可自动剔除失�
 官方上游 (HTML / 内嵌 JS / JSON)
         │  scripts/adapters/*.mjs        每个榜单一个适配器，输出统一 schema
         ▼
-data/benchmarks/*.json                  排序、排名、口径标注（提交入库）
+data/benchmarks/*.json                  8 个榜单：排序、排名、口径标注（提交入库）
         │  scripts/enrich-models.mjs     名称 → 官方仓库检索 + 存在性校验
         ▼
 data/models.json                         模型注册表：机构、参数量、入口链接
@@ -89,9 +93,9 @@ index.html                               静态站点 → GitHub Pages
 │   ├── css/app.css            组件与布局
 │   └── js/app.js              数据加载 + 渲染 + 交互（无框架）
 ├── data/
-│   ├── benchmarks/*.json      四个榜单的归一化快照
+│   ├── benchmarks/*.json      八个榜单的归一化快照
 │   ├── manifest.json          索引（首屏概览直接读它）
-│   └── models.json            模型注册表（88 个条目）
+│   └── models.json            模型注册表（170 个条目，含机构与 4 类入口）
 ├── scripts/
 │   ├── sync.mjs               同步入口（--fresh / --check）
 │   ├── adapters/*.mjs         各榜单适配器
@@ -132,7 +136,7 @@ index.html                               静态站点 → GitHub Pages
 
 **OmniBoard** is a static dashboard that aggregates four public omni-modal leaderboards — Daily-Omni, TimeLens-Bench, MMAU and EmbSpatial-Bench — with per-benchmark tables, modality ablations, and model cards linking to verified HuggingFace / ModelScope / GitHub / arXiv pages.
 
-Everything is plain HTML/CSS/JS with no build step. `npm run sync` re-fetches each upstream (HTML tables, an inline JS constant, an official JSON, and a paper table respectively) into normalized JSON; a scheduled GitHub Action commits the diff weekly and redeploys GitHub Pages. All 196 outbound links (181 model entries + 15 sources) are HTTP-verified in CI.
+Everything is plain HTML/CSS/JS with no build step. `npm run sync` re-fetches each upstream (HTML tables, an inline JS constant, an official JSON, and a paper table respectively) into normalized JSON; a scheduled GitHub Action commits the diff weekly and redeploys GitHub Pages. All 310+ outbound links are HTTP-verified in CI.
 
 ```bash
 npm run serve     # http://localhost:4173

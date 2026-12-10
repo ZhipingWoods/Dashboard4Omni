@@ -74,8 +74,8 @@
         <div class="hero__copy">
           <p class="eyebrow">OPEN LEADERBOARD · OMNI-MODAL</p>
           <h1 class="hero__title">全模态模型的<br>统一评测看板。</h1>
-          <p class="hero__lede">
-            把 Daily-Omni、TimeLens-Bench、MMAU、EmbSpatial-Bench 四个方向的公开榜单收进同一块屏幕，
+          <p class="hero__lede" id="hero-lede">
+            把 Daily-Omni、TimeLens-Bench、MMAU、EmbSpatial-Bench 等公开榜单收进同一块屏幕，
             并从官方上游定期同步。每个模型都附上权重、代码与数据集入口。
           </p>
           <div class="hero__cta">
@@ -94,8 +94,8 @@
       <div class="section__head">
         <div>
           <p class="eyebrow">01 — OVERVIEW</p>
-          <h2 class="section__title">四个方向，一张总览</h2>
-          <p class="section__desc">每张卡片是一个榜单的当前状态：收录条目、榜首模型，以及前五名的得分分布。</p>
+          <h2 class="section__title" id="overview-title">各方向，一张总览</h2>
+          <p class="section__desc">每张卡片是一个榜单的当前状态：收录条目、榜首模型，以及前三名的得分分布。</p>
         </div>
         <a class="link-arrow" href="#leaderboards">进入榜单<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
@@ -153,10 +153,10 @@
           <h3 class="card__title"><svg class="ico" aria-hidden="true"><use href="#i-bolt"></use></svg>自动同步</h3>
           <p class="prose">每个榜单配置一个适配器，从官方页面或官方 JSON 抓取并归一化；<code>npm run sync</code> 可随时本地重跑，GitHub Actions 每周自动执行并提交差异。</p>
           <ul class="ticks">
-            <li>Daily-Omni：解析官方页面中的 6 张 HTML 表格（全模态 / 模态消融）</li>
-            <li>TimeLens-Bench：读取页面内嵌的 <code>leaderboardData</code> 常量</li>
-            <li>MMAU：直接读取官方 <code>leaderboard_data.json</code></li>
-            <li>EmbSpatial-Bench：解析论文 Table 2（该基准无在线榜单）</li>
+            <li>HTML 表格：Daily-Omni（6 张表）、WorldSense、EmbSpatial-Bench（论文 Table 2）</li>
+            <li>页面内嵌常量：TimeLens-Bench（<code>leaderboardData</code>）</li>
+            <li>官方 JSON：MMAU、OmniBench、MMAU-Pro、OmniVideoBench</li>
+            <li>新增一个榜单 = 新增一个适配器，前端无需改动</li>
           </ul>
         </article>
         <article class="card card--pad">
