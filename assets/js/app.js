@@ -1,4 +1,4 @@
-import { barRows, radar, donut, iso3d } from "./charts.js";
+import { barRows, radar, donut, iso3d, ring, curve, histogram, dotMatrix } from "./charts.js";
 
 /**
  * OmniBoard — static leaderboard dashboard.
@@ -119,6 +119,35 @@ function benchStyle(id, extra) {
   return parts ? ' style="' + parts + '"' : "";
 }
 
+/** Which modalities each board feeds in — drawn as glyphs on its card. */
+const MODALITIES = {
+  "daily-omni": ["vision", "audio", "text"],
+  timelens: ["video", "text"],
+  mmau: ["audio", "text"],
+  embspatial: ["vision", "space", "text"],
+  worldsense: ["vision", "audio"],
+  omnibench: ["vision", "audio", "text"],
+  "mmau-pro": ["audio", "text"],
+  omnivideobench: ["video", "audio"],
+};
+const MODALITY_LABEL = { vision: "视觉", audio: "音频", text: "文本", video: "视频", space: "空间" };
+const MODALITY_GLYPH = {
+  vision: '<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/>',
+  audio: '<path d="M4 14v-4M8 17V7M12 19V5M16 16V8M20 13v-2"/>',
+  text: '<path d="M5 7h14M5 12h10M5 17h7"/>',
+  video: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 12 6-3.5v7L15 12Z"/>',
+  space: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/>',
+};
+function modalityGlyphs(id) {
+  const list = MODALITIES[id] || [];
+  return list
+    .map(function (m) {
+      return '<span class="modality"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+        MODALITY_GLYPH[m] + "</svg><em>" + MODALITY_LABEL[m] + "</em></span>";
+    })
+    .join("");
+}
+
 /* ----------------------------------------------------------------- motion -- */
 const REDUCED_MOTION = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -147,6 +176,7 @@ function runMotion(root) {
   });
   const grow = function () {
     root.querySelectorAll("[data-w]").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+    root.querySelectorAll("[data-h]").forEach(function (el) { el.style.height = el.getAttribute("data-h") + "%"; });
     root.querySelectorAll("[data-wv]").forEach(function (el) { el.style.setProperty("--w", el.getAttribute("data-wv")); });
   };
   if (REDUCED_MOTION) grow();
@@ -371,103 +401,58 @@ function renderOverview() {
   const ordered = state.displayOrder.map(function (id) {
     return state.manifest.benchmarks.filter(function (b) { return b.id === id; })[0];
   }).filter(Boolean);
+
   grid.innerHTML = ordered
     .map(function (b, idx) {
       const bench = state.benches[b.id];
       const view = bench.views[0];
-      const list = view.rows
-        .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
-        .sort(function (a, b) { return b.values[view.primary] - a.values[view.primary]; });
-      const allScores = view.rows
-        .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
-        .map(function (r) { return r.values[view.primary]; });
-      const lo = Math.min.apply(null, allScores);
-      const hi = Math.max.apply(null, allScores);
-      const span = hi - lo || 1;
-      const ticks = view.rows
-        .filter(function (r) { return !r.baseline && typeof r.values[view.primary] === "number"; })
-        .map(function (r) {
-          const left = 2 + ((r.values[view.primary] - lo) / span) * 94;
-          const lead = list[0] && r.id === list[0].id;
-          return '<span class="dist__tick' + (lead ? " dist__tick--lead" : "") + '" style="left:' + left.toFixed(2) + '%"></span>';
-        })
-        .join("");
-
-      /* how far ahead is the leader? a number says more than three identical bars */
-      const gap = list.length > 1 ? list[0].values[view.primary] - list[1].values[view.primary] : null;
+      const key = view.primary;
+      const ranked = view.rows
+        .filter(function (r) { return !r.baseline && typeof r.values[key] === "number"; })
+        .sort(function (a, b2) { return b2.values[key] - a.values[key]; });
+      const scores = ranked.map(function (r) { return r.values[key]; });
+      const lead = ranked[0];
+      const gap = ranked.length > 1 ? lead.values[key] - ranked[1].values[key] : null;
       const total = view.rows.filter(function (r) { return !r.baseline; }).length;
-      const footText = gap === null
-        ? total + " 条成绩"
-        : "+" + fmt(gap, view.digits) + " 领先第二名";
+      const metric = (view.columns.filter(function (c) { return c.key === key; })[0] || {}).short || key;
+
       return (
-        '<a class="ov-card" href="#leaderboards" data-bench="' + esc(b.id) + '" data-reveal' + benchStyle(b.id, "--i:" + idx) + ' aria-current="' + (b.id === state.active) + '">' +
-        '<div class="ov-card__top"><span class="ov-card__index">' + pad2(idx + 1) + '</span><span class="tag">' + esc(b.nameZh) + "</span></div>" +
-        '<div><h3 class="ov-card__title">' + esc(b.name) + '</h3><p class="ov-card__tagline">' + esc(b.tagline) + "</p></div>" +
-        '<div class="ov-card__top1"><b data-count="' + (list[0] ? list[0].values[view.primary] : 0) + '" data-digits="' + view.digits + '">0</b><span>' + esc(list[0] ? list[0].name : "") + "</span></div>" +
-        '<div class="dist" aria-hidden="true">' + ticks + "</div>" +
-        '<div class="dist__scale"><span>' + fmt(lo, view.digits) + "</span><span>全场分布 · " + allScores.length + " 个模型</span><span>" + fmt(hi, view.digits) + "</span></div>" +
-        '<div class="ov-card__foot"><span>' + footText + ' · ' + total + " 条</span>" +
-        '<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></div>' +
-        "</a>"
+        '<article class="bench-card" data-bench-id="' + esc(b.id) + '" data-reveal' + benchStyle(b.id, "--i:" + idx) + ' aria-current="' + (b.id === state.active) + '">' +
+        '<header class="bench-card__head">' +
+          '<span class="bench-card__dot"></span>' +
+          '<h3 class="bench-card__name">' + esc(b.name) + "</h3>" +
+          '<span class="bench-card__zh">' + esc(b.nameZh) + "</span>" +
+        "</header>" +
+
+        '<div class="bench-card__main">' +
+          '<div class="bench-card__ring">' +
+            ring(lead.values[key], { aria: b.name + " 榜首 " + fmt(lead.values[key], view.digits) }) +
+          "</div>" +
+          '<div class="bench-card__meta">' +
+            '<p class="bench-card__leader" title="' + esc(lead.name) + '">' + esc(lead.name) + "</p>" +
+            '<p class="bench-card__delta">' +
+              (gap === null ? "唯一上榜" : "领先第二名 <b>+" + fmt(gap, view.digits) + "</b>") +
+            "</p>" +
+            '<p class="bench-card__unit">' + esc(metric) + " · " + total + " 条成绩</p>" +
+          "</div>" +
+        "</div>" +
+
+        '<div class="bench-card__curve">' + curve(scores, { aria: b.name + " 各名次分数曲线" }) +
+          '<span class="bench-card__curve-cap">1 → ' + total + " 名</span></div>" +
+
+        '<div class="bench-card__glyphs">' + modalityGlyphs(b.id) + "</div>" +
+
+        '<footer class="bench-card__foot">' +
+          '<a class="text-link bench-card__go" href="#leaderboards" data-bench="' + esc(b.id) + '">查看榜单<span aria-hidden="true">→</span></a>' +
+          '<span class="bench-card__avg">中位 ' + fmt(scores.length ? scores[Math.floor(scores.length / 2)] : 0, view.digits) + "</span>" +
+        "</footer>" +
+        "</article>"
       );
     })
     .join("");
 
   runMotion(grid);
   collectReveals(grid);
-}
-
-/**
- * Daily-Omni publishes the same models under three input conditions. That is a
- * genuine third dimension, so it gets the one 3-D chart on the page.
- */
-function renderAblation() {
-  const host = document.getElementById("ablation");
-  const bench = state.benches["daily-omni"];
-  if (!host || !bench) return;
-  const full = bench.views.filter(function (v) { return v.id === "omni-av"; })[0];
-  const visual = bench.views.filter(function (v) { return v.id === "omni-visual"; })[0];
-  const audio = bench.views.filter(function (v) { return v.id === "omni-audio"; })[0];
-  if (!full || !visual || !audio) return;
-  /* only models that actually appear under all three conditions can be compared */
-  const visualById = {};
-  visual.rows.forEach(function (r) { visualById[r.id] = r; });
-  const audioById = {};
-  audio.rows.forEach(function (r) { audioById[r.id] = r; });
-  const top = full.rows
-    .filter(function (r) {
-      return !r.baseline &&
-        typeof r.values[full.primary] === "number" &&
-        visualById[r.id] && typeof visualById[r.id].values[visual.primary] === "number" &&
-        audioById[r.id] && typeof audioById[r.id].values[audio.primary] === "number";
-    })
-    .slice(0, 5);
-  const colors = ["var(--bench-1)", "var(--bench-2)", "var(--bench-3)"];
-  const groups = top.map(function (r) {
-    const inVisual = visualById[r.id];
-    const inAudio = audioById[r.id];
-    return {
-      label: (function (n) {
-        const s = n.replace(/\s*\(.*?\)\s*/g, " ").trim();
-        return s.length > 18 ? s.slice(0, 11) + "…" + s.slice(-5) : s;
-      })(r.name),
-      values: [r.values[full.primary], inVisual ? inVisual.values[visual.primary] : null, inAudio ? inAudio.values[audio.primary] : null],
-      colors: colors,
-    };
-  });
-  host.innerHTML =
-    '<figcaption class="figure-card__cap"><span class="figure-card__title">同一批模型，减去一种模态</span>' +
-    '<span class="figure-card__sub">Daily-Omni · 全模态 / 仅视觉 / 仅音频</span></figcaption>' +
-    iso3d(groups, {
-      digits: 1,
-      max: 100,
-      aria: "Daily-Omni 前三模态条件的三维柱状对比",
-      legend: [
-        { label: "视觉 + 音频", color: colors[0] },
-        { label: "仅视觉", color: colors[1] },
-        { label: "仅音频", color: colors[2] },
-      ],
-    });
 }
 
 function renderTabs() {
@@ -483,13 +468,64 @@ function renderTabs() {
       );
     })
     .join("");
-  Array.prototype.forEach.call(
-    document.querySelectorAll(".ov-card"),
-    function (card) { card.setAttribute("aria-current", String(card.getAttribute("data-bench") === state.active)); }
-  );
 }
 
-/* ------------------------------------------------------------- leaderboard -- */
+/**
+ * Daily-Omni publishes the same models under three input conditions. That is a
+ * genuine third dimension, so it gets the one 3-D chart on the page.
+ */
+function renderAblation() {
+  const host = document.getElementById("ablation");
+  const bench = state.benches["daily-omni"];
+  if (!host || !bench) return;
+  const full = bench.views.filter(function (v) { return v.id === "omni-av"; })[0];
+  const visual = bench.views.filter(function (v) { return v.id === "omni-visual"; })[0];
+  const audio = bench.views.filter(function (v) { return v.id === "omni-audio"; })[0];
+  if (!full || !visual || !audio) return;
+
+  const visualById = {};
+  visual.rows.forEach(function (r) { visualById[r.id] = r; });
+  const audioById = {};
+  audio.rows.forEach(function (r) { audioById[r.id] = r; });
+
+  const top = full.rows
+    .filter(function (r) {
+      return !r.baseline &&
+        typeof r.values[full.primary] === "number" &&
+        visualById[r.id] && typeof visualById[r.id].values[visual.primary] === "number" &&
+        audioById[r.id] && typeof audioById[r.id].values[audio.primary] === "number";
+    })
+    .slice(0, 5);
+
+  const colors = ["var(--bench-1)", "var(--bench-2)", "var(--bench-3)"];
+  const groups = top.map(function (r) {
+    const inVisual = visualById[r.id];
+    const inAudio = audioById[r.id];
+    return {
+      label: (function (n) {
+        const s = n.replace(/\s*\(.*?\)\s*/g, " ").trim();
+        return s.length > 18 ? s.slice(0, 11) + "…" + s.slice(-5) : s;
+      })(r.name),
+      values: [r.values[full.primary], inVisual.values[visual.primary], inAudio.values[audio.primary]],
+      colors: colors,
+    };
+  });
+
+  host.innerHTML =
+    '<figcaption class="figure-card__cap"><span class="figure-card__title">同一批模型，减去一种模态</span>' +
+    '<span class="figure-card__sub">Daily-Omni · 全模态 / 仅视觉 / 仅音频</span></figcaption>' +
+    iso3d(groups, {
+      digits: 1,
+      max: 100,
+      aria: "Daily-Omni 三种模态条件的三维柱状对比",
+      legend: [
+        { label: "视觉 + 音频", color: colors[0] },
+        { label: "仅视觉", color: colors[1] },
+        { label: "仅音频", color: colors[2] },
+      ],
+    });
+}
+
 function currentBench() {
   return state.benches[state.active];
 }
@@ -614,12 +650,28 @@ function renderPanelInner() {
       "</div>"
     : "";
 
+  const values = chartItems.map(function (it) { return it.value; });
+  const rail =
+    '<aside class="chart-rail">' +
+      '<section class="rail-card">' +
+        '<h4 class="rail-card__title">名次曲线</h4>' +
+        '<p class="rail-card__hint">分数随名次的下滑</p>' +
+        curve(values, { width: 240, height: 72, aria: "名次与分数曲线" }) +
+      "</section>" +
+      '<section class="rail-card">' +
+        '<h4 class="rail-card__title">分数分布</h4>' +
+        '<p class="rail-card__hint">各分数区间的模型数</p>' +
+        histogram(values, { bins: 9, digits: view.digits, unit: "个模型" }) +
+      "</section>" +
+      (donutBlock ? '<section class="rail-card rail-card--split">' + donutBlock + "</section>" : "") +
+    "</aside>";
+
   const chartBody =
     '<div class="chart-view">' +
     '<figure class="chart-figure">' +
     '<figcaption class="chart-figure__cap"><span>' + esc(primaryCol ? primaryCol.label : primary) + "</span><span>共 " + chartItems.length + " 个模型</span></figcaption>" +
     barRows(chartItems, { color: benchVar(bench.id), digits: view.digits }) +
-    "</figure>" + donutBlock + "</div>";
+    "</figure>" + rail + "</div>";
 
   const body = rows
     .map(function (r, i) {
@@ -909,6 +961,45 @@ function buildModelGroups() {
   return list;
 }
 
+/** Insight block above the model index: totals, coverage matrix, group counts. */
+function renderModelAnalysis() {
+  const host = document.getElementById("model-analysis");
+  if (!host) return;
+  const groups = buildModelGroups();
+  const orgs = {};
+  groups.forEach(function (g) { (g.model.org || []).toString().split(" / ").forEach(function (o) { if (o) orgs[o] = (orgs[o] || 0) + 1; }); });
+  const multi = groups.filter(function (g) { return g.benches.length > 1; }).length;
+  const top = groups.slice().sort(function (a, b) { return b.benches.length - a.benches.length; }).slice(0, 14);
+
+  const cols = state.displayOrder.map(function (id) {
+    const b = { id: id, short: (state.manifest.benchmarks.filter(function (x) { return x.id === id; })[0] || {}).name || id, color: benchVar(id) };
+    return b;
+  });
+  const has = function (g, c) { return g.benches.some(function (b) { return b.id === c.id; }); };
+  const matrix = dotMatrix(
+    top.map(function (g) {
+      const n = g.model.name || "";
+      return { name: n.length > 19 ? n.slice(0, 12) + "…" + n.slice(-5) : n, group: g };
+    }),
+    cols,
+    function (r, c) { return has(r.group, c); },
+    { aria: "上榜最多的模型与所在榜单", cell: 26, labelW: 280, headH: 86 }
+  );
+
+  host.innerHTML =
+    '<div class="analysis-grid">' +
+    '<div class="analysis-tiles">' +
+      '<div class="analysis-tile"><b>' + groups.length + '</b><span>个模型</span></div>' +
+      '<div class="analysis-tile"><b>' + multi + '</b><span>跨 2 个以上榜单</span></div>' +
+      '<div class="analysis-tile"><b>' + Object.keys(orgs).length + '</b><span>家机构</span></div>' +
+    "</div>" +
+    '<div class="analysis-matrix">' +
+      '<h3 class="analysis-matrix__title">谁同时出现在多个榜单上</h3>' +
+      '<p class="analysis-matrix__hint">上榜最多的 14 个模型 × 8 个榜单，实心点表示该模型在该榜有成绩。</p>' +
+      matrix +
+    "</div></div>";
+}
+
 function renderModels() {
   const q = state.modelQuery.trim().toLowerCase();
   const groups = buildModelGroups()
@@ -931,6 +1022,7 @@ function renderModels() {
     });
 
   document.getElementById("model-count").textContent = "显示 " + groups.length + " 个模型";
+  renderModelAnalysis();
   const grid = document.getElementById("models-grid");
   document.getElementById("models-empty").hidden = groups.length > 0;
 
@@ -1048,6 +1140,16 @@ function bindEvents() {
   });
 
   document.addEventListener("click", function (e) {
+    const card = e.target.closest(".bench-card");
+    if (card && !e.target.closest("a")) {
+      e.preventDefault();
+      const id = card.getAttribute("data-bench-id") || (card.querySelector("[data-bench]") || {}).getAttribute?.("data-bench");
+      if (id) {
+        const b = state.benches[id];
+        if (b) { state.view = b.views[0].id; setActive(id); document.getElementById("leaderboards").scrollIntoView({ behavior: "smooth" }); }
+      }
+      return;
+    }
     const jump = e.target.closest("[data-bench]");
     if (jump && jump.classList.contains("bench-chip")) {
       e.preventDefault();

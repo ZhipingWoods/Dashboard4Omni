@@ -173,3 +173,107 @@ function esc(v) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
 }
+
+/** Radial progress ring — the reference's "activation 46.2%" artifact. */
+export function ring(value, opts) {
+  const o = opts || {};
+  const pct = Math.max(0, Math.min(100, value));
+  const R = 30, C = 2 * Math.PI * R;
+  const dash = ((pct / 100) * C).toFixed(2);
+  return (
+    '<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="' + esc(o.aria || pct + " 分") + '">' +
+    '<circle class="ring__track" cx="40" cy="40" r="' + R + '" fill="none" stroke-width="7"/>' +
+    '<circle class="ring__fill" cx="40" cy="40" r="' + R + '" fill="none" stroke-width="7" ' +
+    'stroke-dasharray="' + dash + " " + (C - Number(dash)).toFixed(2) + '" ' +
+    'stroke-linecap="round" transform="rotate(-90 40 40)" ' +
+    'style="--dash:' + dash + ';--full:' + C.toFixed(2) + '"/>' +
+    '<text class="ring__val" x="40" y="45" text-anchor="middle">' + (o.label != null ? o.label : pct.toFixed(1)) + "</text>" +
+    "</svg>"
+  );
+}
+
+/**
+ * A gestural line, not a chart: no axes, no gridlines — the reference's
+ * "activation over Aug–Nov" strip. Used for the rank→score curve.
+ */
+export function curve(values, opts) {
+  const o = opts || {};
+  const w = o.width || 260, h = o.height || 64, pad = 6;
+  const max = Math.max.apply(null, values), min = Math.min.apply(null, values);
+  const span = max - min || 1;
+  const pts = values.map(function (v, i) {
+    const x = pad + (i / Math.max(1, values.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((v - min) / span) * (h - pad * 2);
+    return [x, y];
+  });
+  const d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+  const last = pts[pts.length - 1] || [w - pad, h / 2];
+  const first = pts[0] || [pad, h / 2];
+  return (
+    '<svg class="curve" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.aria || "分数曲线") + '">' +
+    '<path class="curve__area" d="' + d + " L" + last[0].toFixed(1) + " " + h + " L" + first[0].toFixed(1) + " " + h + ' Z"/>' +
+    '<path class="curve__line" d="' + d + '"/>' +
+    '<circle class="curve__dot" cx="' + first[0].toFixed(1) + '" cy="' + first[1].toFixed(1) + '" r="3"/>' +
+    "</svg>"
+  );
+}
+
+/** Score histogram — how crowded the board is at each level. */
+export function histogram(values, opts) {
+  const o = opts || {};
+  const bins = o.bins || 10;
+  const digits = o.digits == null ? 1 : o.digits;
+  const max = Math.max.apply(null, values), min = Math.min.apply(null, values);
+  const span = max - min || 1;
+  const counts = new Array(bins).fill(0);
+  values.forEach(function (v) {
+    const i = Math.min(bins - 1, Math.floor(((v - min) / span) * bins));
+    counts[i] += 1;
+  });
+  const top = Math.max.apply(null, counts) || 1;
+  const bars = counts
+    .map(function (c, i) {
+      const hpct = (c / top) * 100;
+      const lo = min + (span * i) / bins;
+      const hi = min + (span * (i + 1)) / bins;
+      return '<span class="hist__bar" data-h="' + hpct.toFixed(1) + '" style="height:0" title="' +
+        lo.toFixed(digits) + "–" + hi.toFixed(digits) + "：" + c + ' 个模型"></span>';
+    })
+    .join("");
+  return (
+    '<figure class="hist">' + '<div class="hist__plot">' + bars + "</div>" +
+    '<figcaption class="hist__cap"><span>' + min.toFixed(digits) + "</span><span>" + o.unit + "</span><span>" + max.toFixed(digits) + "</span></figcaption>" +
+    "</figure>"
+  );
+}
+
+/**
+ * Dot matrix: models × boards coverage. One dot per cell, filled when the model
+ * appears on that board — the only honest way to show a sparse 160×8 matrix.
+ */
+export function dotMatrix(rows, cols, has, opts) {
+  const o = opts || {};
+  /* built at 1 user unit = 1 px so the labels never get scaled up by CSS */
+  const cell = o.cell || 26;
+  const labelW = o.labelW || 280;
+  const headH = o.headH || 86;
+  const w = labelW + cols.length * cell + 8;
+  const h = headH + rows.length * cell + 6;
+  let heads = "";
+  cols.forEach(function (c, i) {
+    heads += '<g transform="translate(' + (labelW + i * cell + cell / 2) + ' ' + (headH - 10) + ') rotate(-52)">' +
+      '<text class="dm__head" x="0" y="0" text-anchor="start">' + esc(c.short) + "</text></g>";
+  });
+  let body = "";
+  rows.forEach(function (r, ri) {
+    const y = headH + ri * cell + cell / 2;
+    body += '<text class="dm__label" x="0" y="' + (y + 3.5) + '">' + esc(r.name) + "</text>";
+    cols.forEach(function (c, ci) {
+      const on = has(r, c);
+      body += '<circle class="dm__dot' + (on ? " is-on" : "") + '" cx="' + (labelW + ci * cell + cell / 2) + '" cy="' + y + '" r="7"' +
+        (on ? ' style="--c:' + c.color + '"' : "") + "/>";
+    });
+  });
+  return '<svg class="dot-matrix" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(o.aria || "模型与榜单覆盖矩阵") + '">' +
+    heads + body + "</svg>";
+}
