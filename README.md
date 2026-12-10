@@ -117,9 +117,30 @@ index.html                              静态站点 → GitHub Pages
 ├── docs/preview-*.png         各区块预览图
 ├── experiments/astryx-preview/  评估用的 Astryx 试做，**未接入站点**（见其 README）
 ├── .github/workflows/         pages.yml（部署）+ sync.yml（每周同步）
+├── docs/
+│   ├── DATA.md                数据字典（榜单 JSON 与模型注册表逐字段）
+│   ├── ADAPTERS.md            适配器编写指南（新增榜单的完整步骤）
+│   ├── TOOLING.md             工具手册（截图 / 探针 / 链接校验 / 视觉 QA 流程）
+│   └── preview-*.png          各区块预览图
 ├── DESIGN.md                  设计决策记录
+├── CONTRIBUTING.md            贡献指南
+├── CHANGELOG.md               变更日志
+├── AGENTS.md                  给 AI 代理的项目约束
 └── README.md
 ```
+
+## 文档索引
+
+| 文档 | 读它来了解 |
+|---|---|
+| [README.md](README.md) | 项目是什么、怎么跑、怎么部署 |
+| [DESIGN.md](DESIGN.md) | 视觉体系、构件规则、每轮设计决策与取舍 |
+| [docs/DATA.md](docs/DATA.md) | 两类数据产物的逐字段说明、排序与排名规则 |
+| [docs/ADAPTERS.md](docs/ADAPTERS.md) | 如何新增一个榜单（含完整示例与常见坑） |
+| [docs/TOOLING.md](docs/TOOLING.md) | 截图、探针、链接校验、推荐的视觉修改流程 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 三种最快的贡献路径、提交规范、PR 检查单 |
+| [CHANGELOG.md](CHANGELOG.md) | 每个版本改了什么、为什么移除某些东西 |
+| [AGENTS.md](AGENTS.md) | 给 AI 编码代理的硬约束与自检清单 |
 
 ## 部署到 GitHub Pages
 
