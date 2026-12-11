@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T13:44:42.034Z",
-  "elapsedMs": 4602,
+  "generatedAt": "2026-12-11T09:18:06.075Z",
+  "elapsedMs": 762,
   "benchmarks": [
     {
       "id": "daily-omni",
@@ -11,7 +11,7 @@
       "domain": "Omni-modal Understanding",
       "tagline": "Temporal alignment and reasoning across audio and video",
       "tagline_zh": "音视频跨模态时序对齐与推理",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/daily-omni.json",
       "views": [
         {
@@ -86,7 +86,7 @@
       "domain": "Video Temporal Grounding",
       "tagline": "Video temporal grounding with quality-checked data",
       "tagline_zh": "视频时序定位 · 带质量校验的 VTG 基准",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/timelens.json",
       "views": [
         {
@@ -137,7 +137,7 @@
       "domain": "Audio Understanding & Reasoning",
       "tagline": "Large-scale multi-task audio understanding and reasoning",
       "tagline_zh": "大规模多任务音频理解与推理",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/mmau.json",
       "views": [
         {
@@ -183,7 +183,7 @@
       "domain": "Embodied Spatial Understanding",
       "tagline": "Egocentric spatial relations in embodied scenes",
       "tagline_zh": "具身场景下的自我中心空间关系理解",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/embspatial.json",
       "views": [
         {
@@ -219,7 +219,7 @@
       "domain": "Real-world Omni Understanding",
       "tagline": "World knowledge and commonsense from real audio-visual footage",
       "tagline_zh": "真实场景下的音视频世界知识与常识推理",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/worldsense.json",
       "views": [
         {
@@ -267,7 +267,7 @@
       "domain": "Tri-modal (Image + Audio + Text) Understanding",
       "tagline": "Joint understanding of image, audio and text",
       "tagline_zh": "图像、音频、文本三种模态的联合理解",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/omnibench.json",
       "views": [
         {
@@ -330,7 +330,7 @@
       "domain": "Audio General Intelligence",
       "tagline": "The harder successor to MMAU: audio reasoning and specialist skills",
       "tagline_zh": "MMAU 的升级版：更难的音频推理与专项能力",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/mmau-pro.json",
       "views": [
         {
@@ -378,7 +378,7 @@
       "domain": "Audio-Visual Long-Video Understanding",
       "tagline": "Watching and listening at once, pushed to long videos",
       "tagline_zh": "把「看画面」和「听声音」同时推到长视频上",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "file": "data/benchmarks/omnivideobench.json",
       "views": [
         {
