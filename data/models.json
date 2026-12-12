@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T09:18:40.804Z",
+  "generatedAt": "2026-12-12T05:58:27.269Z",
   "models": {
     "abot-omni-preview-agentic-framework": {
       "slug": "abot-omni-preview-agentic-framework",
@@ -267,7 +267,7 @@
       },
       "hf": {
         "repo": "nyu-visionx/Cambrian-S-7B",
-        "downloads": 1303
+        "downloads": 1311
       },
       "note": null,
       "note_zh": null,
@@ -402,7 +402,7 @@
       },
       "hf": {
         "repo": "deepseek-ai/DeepSeek-V3.1",
-        "downloads": 425515
+        "downloads": 443214
       },
       "note": null,
       "note_zh": null,
@@ -1619,7 +1619,7 @@
       },
       "hf": {
         "repo": "XiaomiMiMo/MiMo-VL-7B-RL-2508",
-        "downloads": 5639
+        "downloads": 5513
       },
       "note": null,
       "note_zh": null,
@@ -1841,7 +1841,7 @@
       },
       "hf": {
         "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
-        "downloads": 98989
+        "downloads": 101074
       },
       "note": null,
       "note_zh": null,
@@ -1862,7 +1862,7 @@
       },
       "hf": {
         "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
-        "downloads": 98989
+        "downloads": 101074
       },
       "note": null,
       "note_zh": null,
@@ -1906,7 +1906,7 @@
       },
       "hf": {
         "repo": "nvidia/omnivinci",
-        "downloads": 610
+        "downloads": 608
       },
       "note": null,
       "note_zh": null,
@@ -1965,7 +1965,7 @@
       },
       "hf": {
         "repo": "penginlabs/Pengin-compact-v0.1b",
-        "downloads": 5
+        "downloads": 4
       },
       "note": "Joint audio-text model",
       "note_zh": "音频-文本联合模型",
@@ -2425,7 +2425,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
-        "downloads": 294577
+        "downloads": 293294
       },
       "note": null,
       "note_zh": null,
@@ -2449,7 +2449,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
-        "downloads": 294577
+        "downloads": 293294
       },
       "note": null,
       "note_zh": null,
@@ -2472,7 +2472,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
-        "downloads": 29875
+        "downloads": 29753
       },
       "note": null,
       "note_zh": null,
@@ -2495,7 +2495,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-235B-A22B-Instruct",
-        "downloads": 223430
+        "downloads": 214153
       },
       "note": null,
       "note_zh": null,
@@ -2518,7 +2518,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
-        "downloads": 249203
+        "downloads": 248314
       },
       "note": null,
       "note_zh": null,
@@ -2541,7 +2541,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-4B-Instruct",
-        "downloads": 1238222
+        "downloads": 1218000
       },
       "note": null,
       "note_zh": null,
@@ -2564,7 +2564,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-8B-Instruct",
-        "downloads": 3415342
+        "downloads": 3327790
       },
       "note": null,
       "note_zh": null,
@@ -2587,7 +2587,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-8B-Instruct",
-        "downloads": 3415342
+        "downloads": 3327790
       },
       "note": null,
       "note_zh": null,
@@ -2744,7 +2744,7 @@
       },
       "hf": {
         "repo": "marcoyang/SALMONN-2-8B",
-        "downloads": 766
+        "downloads": 757
       },
       "note": "SALMONN-family audio-language model",
       "note_zh": "SALMONN 系列音频语言模型",
@@ -2856,7 +2856,7 @@
       },
       "hf": {
         "repo": "TencentARC/TimeLens-7B",
-        "downloads": 491
+        "downloads": 485
       },
       "note": null,
       "note_zh": null,
@@ -2880,7 +2880,7 @@
       },
       "hf": {
         "repo": "TencentARC/TimeLens-8B",
-        "downloads": 376
+        "downloads": 378
       },
       "note": null,
       "note_zh": null,
@@ -2903,7 +2903,7 @@
       },
       "hf": {
         "repo": "MCG-NJU/TimeLens2-2B",
-        "downloads": 566
+        "downloads": 582
       },
       "note": null,
       "note_zh": null,
@@ -2949,7 +2949,7 @@
       },
       "hf": {
         "repo": "MCG-NJU/TimeLens2-8B",
-        "downloads": 366
+        "downloads": 365
       },
       "note": null,
       "note_zh": null,
@@ -2994,7 +2994,7 @@
       },
       "hf": {
         "repo": "perplexity-ai/PII-Tracer",
-        "downloads": 9090
+        "downloads": 8999
       },
       "note": "Video temporal grounding; not the PII-Tracer of the same name",
       "note_zh": "视频时序定位，非同名 PII-Tracer",
@@ -3220,7 +3220,7 @@
       },
       "hf": {
         "repo": "tsinghua-ee/video-SALMONN-2-Pro-8B",
-        "downloads": 6009
+        "downloads": 6343
       },
       "note": null,
       "note_zh": null,
