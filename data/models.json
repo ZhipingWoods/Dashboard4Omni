@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T13:37:05.435Z",
+  "generatedAt": "2026-12-14T08:03:04.445Z",
   "models": {
     "abot-omni-preview-agentic-framework": {
       "slug": "abot-omni-preview-agentic-framework",
@@ -246,7 +246,7 @@
       },
       "hf": {
         "repo": "Salesforce/blip2-opt-2.7b",
-        "downloads": 140906
+        "downloads": 131948
       },
       "note": null,
       "note_zh": null,
@@ -1201,7 +1201,7 @@
       },
       "hf": {
         "repo": "HuggingFaceM4/idefics2-8b",
-        "downloads": 3832
+        "downloads": 3786
       },
       "note": null,
       "note_zh": null,
@@ -1246,7 +1246,7 @@
       },
       "hf": {
         "repo": "Salesforce/instructblip-flan-t5-xl",
-        "downloads": 4867
+        "downloads": 4791
       },
       "note": null,
       "note_zh": null,
@@ -1269,7 +1269,7 @@
       },
       "hf": {
         "repo": "OpenGVLab/InternVL2-8B",
-        "downloads": 13556
+        "downloads": 12757
       },
       "note": null,
       "note_zh": null,
@@ -1358,7 +1358,7 @@
       },
       "hf": {
         "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
-        "downloads": 558685
+        "downloads": 556499
       },
       "note": "Llama-3 + strong-caption cascade",
       "note_zh": "Llama-3 + 强 caption 级联",
@@ -1380,7 +1380,7 @@
       },
       "hf": {
         "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
-        "downloads": 558685
+        "downloads": 556499
       },
       "note": "Llama-3 + weak-caption cascade",
       "note_zh": "Llama-3 + 弱 caption 级联",
@@ -1426,7 +1426,7 @@
       },
       "hf": {
         "repo": "llava-hf/llava-v1.6-mistral-7b-hf",
-        "downloads": 138856
+        "downloads": 140236
       },
       "note": null,
       "note_zh": null,
@@ -1450,7 +1450,7 @@
       },
       "hf": {
         "repo": "lmms-lab/LLaVA-OneVision-Qwen2-7B-ov",
-        "downloads": 24838
+        "downloads": 24222
       },
       "note": null,
       "note_zh": null,
@@ -1514,7 +1514,7 @@
       },
       "hf": {
         "repo": "speechbrain/speech-llm-LTU-AS-openasqa",
-        "downloads": 15
+        "downloads": 18
       },
       "note": null,
       "note_zh": null,
@@ -1579,7 +1579,7 @@
       },
       "hf": {
         "repo": "TIGER-Lab/Mantis-8B-Idefics2",
-        "downloads": 222
+        "downloads": 216
       },
       "note": null,
       "note_zh": null,
@@ -1781,7 +1781,7 @@
       },
       "hf": {
         "repo": "MAGAer13/mplug-owl-llama-7b",
-        "downloads": 804
+        "downloads": 832
       },
       "note": null,
       "note_zh": null,
@@ -1820,7 +1820,7 @@
       },
       "hf": {
         "repo": "m-a-p/MusiLingo-short-v1",
-        "downloads": 21
+        "downloads": 26
       },
       "note": null,
       "note_zh": null,
@@ -2034,7 +2034,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen-Audio-Chat",
-        "downloads": 1790
+        "downloads": 1771
       },
       "note": null,
       "note_zh": null,
@@ -2810,7 +2810,7 @@
       },
       "hf": {
         "repo": "shikras/shikra-7b-delta-v1",
-        "downloads": 92
+        "downloads": 89
       },
       "note": null,
       "note_zh": null,
@@ -3199,7 +3199,7 @@
       },
       "hf": {
         "repo": "LanguageBind/Video-LLaVA-7B-hf",
-        "downloads": 8660
+        "downloads": 8663
       },
       "note": null,
       "note_zh": null,
@@ -3339,7 +3339,7 @@
       },
       "hf": {
         "repo": "DAMO-NLP-SG/VideoLLaMA2-7B",
-        "downloads": 222
+        "downloads": 227
       },
       "note": null,
       "note_zh": null,
@@ -3362,7 +3362,7 @@
       },
       "hf": {
         "repo": "DAMO-NLP-SG/VideoLLaMA2-7B",
-        "downloads": 222
+        "downloads": 227
       },
       "note": null,
       "note_zh": null,
@@ -3386,7 +3386,7 @@
       },
       "hf": {
         "repo": "DAMO-NLP-SG/VideoLLaMA2-7B",
-        "downloads": 222
+        "downloads": 227
       },
       "note": null,
       "note_zh": null,
@@ -3455,7 +3455,7 @@
       },
       "hf": {
         "repo": "internlm/internlm-xcomposer2-4khd-7b",
-        "downloads": 1202
+        "downloads": 1471
       },
       "note": null,
       "note_zh": null,
