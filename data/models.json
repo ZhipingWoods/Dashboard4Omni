@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T08:03:04.445Z",
+  "generatedAt": "2026-12-15T10:10:26.944Z",
   "models": {
     "abot-omni-preview-agentic-framework": {
       "slug": "abot-omni-preview-agentic-framework",
@@ -110,7 +110,7 @@
       },
       "hf": {
         "repo": "nvidia/audio-flamingo-3",
-        "downloads": 294
+        "downloads": 286
       },
       "note": null,
       "note_zh": null,
@@ -132,7 +132,7 @@
       },
       "hf": {
         "repo": "nvidia/audio-flamingo-3",
-        "downloads": 294
+        "downloads": 286
       },
       "note": null,
       "note_zh": null,
@@ -172,7 +172,7 @@
       },
       "hf": {
         "repo": "zhifeixie/Audio-Reasoner",
-        "downloads": 436
+        "downloads": 494
       },
       "note": null,
       "note_zh": null,
@@ -246,7 +246,7 @@
       },
       "hf": {
         "repo": "Salesforce/blip2-opt-2.7b",
-        "downloads": 131948
+        "downloads": 123579
       },
       "note": null,
       "note_zh": null,
@@ -267,7 +267,7 @@
       },
       "hf": {
         "repo": "nyu-visionx/Cambrian-S-7B",
-        "downloads": 1206
+        "downloads": 1205
       },
       "note": null,
       "note_zh": null,
@@ -380,7 +380,7 @@
       },
       "hf": {
         "repo": "deepseek-ai/DeepSeek-V3",
-        "downloads": 1075720
+        "downloads": 1085794
       },
       "note": null,
       "note_zh": null,
@@ -402,7 +402,7 @@
       },
       "hf": {
         "repo": "deepseek-ai/DeepSeek-V3.1",
-        "downloads": 456059
+        "downloads": 460280
       },
       "note": null,
       "note_zh": null,
@@ -441,7 +441,7 @@
       },
       "hf": {
         "repo": "DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B",
-        "downloads": 286
+        "downloads": 292
       },
       "note": null,
       "note_zh": null,
@@ -462,7 +462,7 @@
       },
       "hf": {
         "repo": "DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B",
-        "downloads": 286
+        "downloads": 292
       },
       "note": null,
       "note_zh": null,
@@ -521,7 +521,7 @@
       },
       "hf": {
         "repo": "Thanushttk/gama",
-        "downloads": 190
+        "downloads": 196
       },
       "note": "GAMA audio-language model",
       "note_zh": "GAMA 音频语言模型",
@@ -877,7 +877,7 @@
       },
       "hf": {
         "repo": "google/gemma-3n-E2B-it",
-        "downloads": 24430
+        "downloads": 25017
       },
       "note": null,
       "note_zh": null,
@@ -899,7 +899,7 @@
       },
       "hf": {
         "repo": "google/gemma-3n-E4B-it",
-        "downloads": 12353
+        "downloads": 12844
       },
       "note": null,
       "note_zh": null,
@@ -1179,7 +1179,7 @@
       },
       "hf": {
         "repo": "PhilipC/HumanOmniV2",
-        "downloads": 121
+        "downloads": 108
       },
       "note": null,
       "note_zh": null,
@@ -1201,7 +1201,7 @@
       },
       "hf": {
         "repo": "HuggingFaceM4/idefics2-8b",
-        "downloads": 3786
+        "downloads": 3814
       },
       "note": null,
       "note_zh": null,
@@ -1246,7 +1246,7 @@
       },
       "hf": {
         "repo": "Salesforce/instructblip-flan-t5-xl",
-        "downloads": 4791
+        "downloads": 4800
       },
       "note": null,
       "note_zh": null,
@@ -1269,7 +1269,7 @@
       },
       "hf": {
         "repo": "OpenGVLab/InternVL2-8B",
-        "downloads": 12757
+        "downloads": 11454
       },
       "note": null,
       "note_zh": null,
@@ -1292,7 +1292,7 @@
       },
       "hf": {
         "repo": "OpenGVLab/InternVL2_5-8B",
-        "downloads": 14240
+        "downloads": 11977
       },
       "note": null,
       "note_zh": null,
@@ -1314,7 +1314,7 @@
       },
       "hf": {
         "repo": "moonshotai/Kimi-Audio-7B-Instruct",
-        "downloads": 9099
+        "downloads": 9512
       },
       "note": null,
       "note_zh": null,
@@ -1336,7 +1336,7 @@
       },
       "hf": {
         "repo": "moonshotai/Kimi-Audio-7B-Instruct",
-        "downloads": 9099
+        "downloads": 9512
       },
       "note": null,
       "note_zh": null,
@@ -1358,7 +1358,7 @@
       },
       "hf": {
         "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
-        "downloads": 556499
+        "downloads": 554204
       },
       "note": "Llama-3 + strong-caption cascade",
       "note_zh": "Llama-3 + 强 caption 级联",
@@ -1380,7 +1380,7 @@
       },
       "hf": {
         "repo": "meta-llama/Meta-Llama-3-8B-Instruct",
-        "downloads": 556499
+        "downloads": 554204
       },
       "note": "Llama-3 + weak-caption cascade",
       "note_zh": "Llama-3 + 弱 caption 级联",
@@ -1402,7 +1402,7 @@
       },
       "hf": {
         "repo": "meta-llama/Llama-3.2-11B-Vision-Instruct",
-        "downloads": 47325
+        "downloads": 46457
       },
       "note": null,
       "note_zh": null,
@@ -1426,7 +1426,7 @@
       },
       "hf": {
         "repo": "llava-hf/llava-v1.6-mistral-7b-hf",
-        "downloads": 140236
+        "downloads": 139910
       },
       "note": null,
       "note_zh": null,
@@ -1450,7 +1450,7 @@
       },
       "hf": {
         "repo": "lmms-lab/LLaVA-OneVision-Qwen2-7B-ov",
-        "downloads": 24222
+        "downloads": 23889
       },
       "note": null,
       "note_zh": null,
@@ -1472,7 +1472,7 @@
       },
       "hf": {
         "repo": "lmms-lab/LLaVA-Video-7B-Qwen2",
-        "downloads": 5835
+        "downloads": 6074
       },
       "note": null,
       "note_zh": null,
@@ -1514,7 +1514,7 @@
       },
       "hf": {
         "repo": "speechbrain/speech-llm-LTU-AS-openasqa",
-        "downloads": 18
+        "downloads": 22
       },
       "note": null,
       "note_zh": null,
@@ -1535,7 +1535,7 @@
       },
       "hf": {
         "repo": "strakajk/LynxV4-MegaDescriptor-v2-T-256",
-        "downloads": 24961
+        "downloads": 25364
       },
       "note": "Lynx vision-language model",
       "note_zh": "Lynx 视觉语言模型",
@@ -1579,7 +1579,7 @@
       },
       "hf": {
         "repo": "TIGER-Lab/Mantis-8B-Idefics2",
-        "downloads": 216
+        "downloads": 215
       },
       "note": null,
       "note_zh": null,
@@ -1619,7 +1619,7 @@
       },
       "hf": {
         "repo": "XiaomiMiMo/MiMo-VL-7B-RL-2508",
-        "downloads": 5223
+        "downloads": 5088
       },
       "note": null,
       "note_zh": null,
@@ -1641,7 +1641,7 @@
       },
       "hf": {
         "repo": "inclusionAI/Ming-Lite-Omni-1.5",
-        "downloads": 3912
+        "downloads": 3891
       },
       "note": null,
       "note_zh": null,
@@ -1664,7 +1664,7 @@
       },
       "hf": {
         "repo": "openbmb/MiniCPM-o-2_6",
-        "downloads": 40225
+        "downloads": 40337
       },
       "note": null,
       "note_zh": null,
@@ -1687,7 +1687,7 @@
       },
       "hf": {
         "repo": "openbmb/MiniCPM-o-2_6",
-        "downloads": 40225
+        "downloads": 40337
       },
       "note": null,
       "note_zh": null,
@@ -1759,7 +1759,7 @@
       },
       "hf": {
         "repo": "mPLUG/mPLUG-Owl3-7B-240728",
-        "downloads": 106
+        "downloads": 108
       },
       "note": null,
       "note_zh": null,
@@ -1781,7 +1781,7 @@
       },
       "hf": {
         "repo": "MAGAer13/mplug-owl-llama-7b",
-        "downloads": 832
+        "downloads": 796
       },
       "note": null,
       "note_zh": null,
@@ -1820,7 +1820,7 @@
       },
       "hf": {
         "repo": "m-a-p/MusiLingo-short-v1",
-        "downloads": 26
+        "downloads": 27
       },
       "note": null,
       "note_zh": null,
@@ -1841,7 +1841,7 @@
       },
       "hf": {
         "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
-        "downloads": 101750
+        "downloads": 102416
       },
       "note": null,
       "note_zh": null,
@@ -1862,7 +1862,7 @@
       },
       "hf": {
         "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
-        "downloads": 101750
+        "downloads": 102416
       },
       "note": null,
       "note_zh": null,
@@ -1885,7 +1885,7 @@
       },
       "hf": {
         "repo": "THUdyh/Ola-7b",
-        "downloads": 166
+        "downloads": 164
       },
       "note": null,
       "note_zh": null,
@@ -1906,7 +1906,7 @@
       },
       "hf": {
         "repo": "nvidia/omnivinci",
-        "downloads": 517
+        "downloads": 482
       },
       "note": null,
       "note_zh": null,
@@ -1987,7 +1987,7 @@
       },
       "hf": {
         "repo": "microsoft/Phi-4-multimodal-instruct",
-        "downloads": 77729
+        "downloads": 81452
       },
       "note": null,
       "note_zh": null,
@@ -2010,7 +2010,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-Omni-7B",
-        "downloads": 135287
+        "downloads": 134784
       },
       "note": null,
       "note_zh": null,
@@ -2034,7 +2034,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen-Audio-Chat",
-        "downloads": 1771
+        "downloads": 1785
       },
       "note": null,
       "note_zh": null,
@@ -2077,7 +2077,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2-Audio-7B-Instruct",
-        "downloads": 141812
+        "downloads": 142911
       },
       "note": null,
       "note_zh": null,
@@ -2101,7 +2101,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2-Audio-7B-Instruct",
-        "downloads": 141812
+        "downloads": 142911
       },
       "note": null,
       "note_zh": null,
@@ -2125,7 +2125,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2-Audio-7B-Instruct",
-        "downloads": 141812
+        "downloads": 142911
       },
       "note": null,
       "note_zh": null,
@@ -2148,7 +2148,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2-VL-7B-Instruct",
-        "downloads": 291115
+        "downloads": 268206
       },
       "note": null,
       "note_zh": null,
@@ -2171,7 +2171,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2-VL-7B-Instruct",
-        "downloads": 291115
+        "downloads": 268206
       },
       "note": null,
       "note_zh": null,
@@ -2194,7 +2194,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-14B-Instruct",
-        "downloads": 325881
+        "downloads": 323552
       },
       "note": null,
       "note_zh": null,
@@ -2218,7 +2218,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-Omni-7B",
-        "downloads": 135287
+        "downloads": 134784
       },
       "note": null,
       "note_zh": null,
@@ -2240,7 +2240,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-Omni-3B",
-        "downloads": 97977
+        "downloads": 98142
       },
       "note": null,
       "note_zh": null,
@@ -2264,7 +2264,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-Omni-3B",
-        "downloads": 97977
+        "downloads": 98142
       },
       "note": null,
       "note_zh": null,
@@ -2286,7 +2286,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-Omni-7B",
-        "downloads": 135287
+        "downloads": 134784
       },
       "note": null,
       "note_zh": null,
@@ -2310,7 +2310,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-Omni-7B",
-        "downloads": 135287
+        "downloads": 134784
       },
       "note": null,
       "note_zh": null,
@@ -2332,7 +2332,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
-        "downloads": 3008200
+        "downloads": 2962969
       },
       "note": null,
       "note_zh": null,
@@ -2355,7 +2355,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
-        "downloads": 1930594
+        "downloads": 1948458
       },
       "note": null,
       "note_zh": null,
@@ -2378,7 +2378,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
-        "downloads": 3008200
+        "downloads": 2962969
       },
       "note": null,
       "note_zh": null,
@@ -2401,7 +2401,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
-        "downloads": 3008200
+        "downloads": 2962969
       },
       "note": null,
       "note_zh": null,
@@ -2425,7 +2425,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
-        "downloads": 284703
+        "downloads": 286641
       },
       "note": null,
       "note_zh": null,
@@ -2449,7 +2449,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
-        "downloads": 284703
+        "downloads": 286641
       },
       "note": null,
       "note_zh": null,
@@ -2472,7 +2472,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
-        "downloads": 29142
+        "downloads": 29116
       },
       "note": null,
       "note_zh": null,
@@ -2495,7 +2495,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-235B-A22B-Instruct",
-        "downloads": 195632
+        "downloads": 177343
       },
       "note": null,
       "note_zh": null,
@@ -2518,7 +2518,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
-        "downloads": 238305
+        "downloads": 237646
       },
       "note": null,
       "note_zh": null,
@@ -2541,7 +2541,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-4B-Instruct",
-        "downloads": 1188899
+        "downloads": 1184239
       },
       "note": null,
       "note_zh": null,
@@ -2564,7 +2564,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-8B-Instruct",
-        "downloads": 3181137
+        "downloads": 3075225
       },
       "note": null,
       "note_zh": null,
@@ -2587,7 +2587,7 @@
       },
       "hf": {
         "repo": "Qwen/Qwen3-VL-8B-Instruct",
-        "downloads": 3181137
+        "downloads": 3075225
       },
       "note": null,
       "note_zh": null,
@@ -2682,7 +2682,7 @@
       },
       "hf": {
         "repo": "mispeech/r1-aqa",
-        "downloads": 2289
+        "downloads": 2189
       },
       "note": null,
       "note_zh": null,
@@ -2744,7 +2744,7 @@
       },
       "hf": {
         "repo": "marcoyang/SALMONN-2-8B",
-        "downloads": 746
+        "downloads": 737
       },
       "note": "SALMONN-family audio-language model",
       "note_zh": "SALMONN 系列音频语言模型",
@@ -2810,7 +2810,7 @@
       },
       "hf": {
         "repo": "shikras/shikra-7b-delta-v1",
-        "downloads": 89
+        "downloads": 88
       },
       "note": null,
       "note_zh": null,
@@ -2832,7 +2832,7 @@
       },
       "hf": {
         "repo": "Boshenxx/Time-R1-7B",
-        "downloads": 190
+        "downloads": 185
       },
       "note": "Open weights linked from the project page",
       "note_zh": "开源权重见项目主页",
@@ -2856,7 +2856,7 @@
       },
       "hf": {
         "repo": "TencentARC/TimeLens-7B",
-        "downloads": 483
+        "downloads": 485
       },
       "note": null,
       "note_zh": null,
@@ -2880,7 +2880,7 @@
       },
       "hf": {
         "repo": "TencentARC/TimeLens-8B",
-        "downloads": 396
+        "downloads": 414
       },
       "note": null,
       "note_zh": null,
@@ -2903,7 +2903,7 @@
       },
       "hf": {
         "repo": "MCG-NJU/TimeLens2-2B",
-        "downloads": 499
+        "downloads": 510
       },
       "note": null,
       "note_zh": null,
@@ -2926,7 +2926,7 @@
       },
       "hf": {
         "repo": "MCG-NJU/TimeLens2-4B",
-        "downloads": 662
+        "downloads": 643
       },
       "note": null,
       "note_zh": null,
@@ -2949,7 +2949,7 @@
       },
       "hf": {
         "repo": "MCG-NJU/TimeLens2-8B",
-        "downloads": 340
+        "downloads": 333
       },
       "note": null,
       "note_zh": null,
@@ -2994,7 +2994,7 @@
       },
       "hf": {
         "repo": "perplexity-ai/PII-Tracer",
-        "downloads": 8656
+        "downloads": 8859
       },
       "note": "Video temporal grounding; not the PII-Tracer of the same name",
       "note_zh": "视频时序定位，非同名 PII-Tracer",
@@ -3016,7 +3016,7 @@
       },
       "hf": {
         "repo": "Yongxin-Guo/trace-uni",
-        "downloads": 27
+        "downloads": 30
       },
       "note": null,
       "note_zh": null,
@@ -3199,7 +3199,7 @@
       },
       "hf": {
         "repo": "LanguageBind/Video-LLaVA-7B-hf",
-        "downloads": 8663
+        "downloads": 8746
       },
       "note": null,
       "note_zh": null,
@@ -3220,7 +3220,7 @@
       },
       "hf": {
         "repo": "tsinghua-ee/video-SALMONN-2-Pro-8B",
-        "downloads": 6859
+        "downloads": 7141
       },
       "note": null,
       "note_zh": null,
@@ -3292,7 +3292,7 @@
       },
       "hf": {
         "repo": "OpenGVLab/VideoChat-Flash-Qwen2-7B_res448",
-        "downloads": 1508
+        "downloads": 1425
       },
       "note": null,
       "note_zh": null,
@@ -3316,7 +3316,7 @@
       },
       "hf": {
         "repo": "OpenGVLab/VideoChat-R1_7B",
-        "downloads": 218
+        "downloads": 215
       },
       "note": null,
       "note_zh": null,
@@ -3339,7 +3339,7 @@
       },
       "hf": {
         "repo": "DAMO-NLP-SG/VideoLLaMA2-7B",
-        "downloads": 227
+        "downloads": 226
       },
       "note": null,
       "note_zh": null,
@@ -3362,7 +3362,7 @@
       },
       "hf": {
         "repo": "DAMO-NLP-SG/VideoLLaMA2-7B",
-        "downloads": 227
+        "downloads": 226
       },
       "note": null,
       "note_zh": null,
@@ -3386,7 +3386,7 @@
       },
       "hf": {
         "repo": "DAMO-NLP-SG/VideoLLaMA2-7B",
-        "downloads": 227
+        "downloads": 226
       },
       "note": null,
       "note_zh": null,
@@ -3434,7 +3434,7 @@
       },
       "hf": {
         "repo": "VITA-MLLM/VITA-1.5",
-        "downloads": 139
+        "downloads": 136
       },
       "note": null,
       "note_zh": null,
@@ -3455,7 +3455,7 @@
       },
       "hf": {
         "repo": "internlm/internlm-xcomposer2-4khd-7b",
-        "downloads": 1471
+        "downloads": 2032
       },
       "note": null,
       "note_zh": null,
