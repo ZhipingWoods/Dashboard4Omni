@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T22:42:25.501Z",
+  "generatedAt": "2026-12-29T07:24:26.685Z",
   "models": {
     "abot-omni-preview-agentic-framework": {
       "slug": "abot-omni-preview-agentic-framework",
@@ -246,7 +246,7 @@
       },
       "hf": {
         "repo": "Salesforce/blip2-opt-2.7b",
-        "downloads": 71945
+        "downloads": 71536
       },
       "note": null,
       "note_zh": null,
